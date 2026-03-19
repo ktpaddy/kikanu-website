@@ -1,0 +1,527 @@
+# =============================================================
+#  KIKANU GROUP — DECAP CMS CONFIGURATION
+#  File: admin/config.yml
+#
+#  This powers the no-code editor at yoursite.com/admin
+#  Every field here maps to a piece of real text or image on
+#  the live site. Edit → Save → site updates automatically.
+# =============================================================
+
+# ── BACKEND ────────────────────────────────────────────────
+# Uses your GitHub repository. Netlify Identity handles login.
+backend:
+  name: git-gateway
+  branch: main          # change to "master" if that is your branch name
+
+# ── MEDIA UPLOADS ──────────────────────────────────────────
+# Images you upload here are stored in /images/ in your repo
+media_folder: "images"
+public_folder: "/images"
+
+# ── EDITORIAL WORKFLOW ─────────────────────────────────────
+# Adds Draft / In Review / Ready states before publishing
+publish_mode: editorial_workflow
+
+
+# =============================================================
+#  COLLECTIONS
+#  Each collection = one "section" in the left sidebar of the
+#  editor. Fields = the boxes you fill in.
+# =============================================================
+collections:
+
+
+  # -----------------------------------------------------------
+  #  1. HOMEPAGE — kikanu.com (index.html)
+  #     Edit the main group homepage text
+  # -----------------------------------------------------------
+  - name: "homepage"
+    label: "🏛  Homepage (kikanu.com)"
+    files:
+
+      - name: "hero"
+        label: "Hero Section — the big opening screen"
+        file: "_data/homepage/hero.json"
+        fields:
+          - { label: "Eyebrow text (small line above headline)",
+              name: eyebrow, widget: string,
+              default: "Kampala · East Africa · Est. 2022" }
+          - { label: "Main headline (line 1)",
+              name: headline_1, widget: string,
+              default: "Building tomorrow's" }
+          - { label: "Main headline (line 2, italic gold)",
+              name: headline_2, widget: string,
+              default: "East Africa." }
+          - { label: "Sub-headline paragraph",
+              name: subheadline, widget: text,
+              default: "A disciplined conglomerate spanning law, capital, philanthropy, agriculture, real estate, and logistics." }
+          - { label: "Primary button text",
+              name: btn_primary, widget: string, default: "Explore Our Portfolio" }
+          - { label: "Secondary button text",
+              name: btn_secondary, widget: string, default: "Meet the Founder" }
+          - label: "Stats bar (4 numbers shown below headline)"
+            name: stats
+            widget: list
+            max: 4
+            fields:
+              - { label: "Number (e.g. 6, 2022, 4+)", name: num, widget: string }
+              - { label: "Label (e.g. Subsidiaries)",  name: label, widget: string }
+
+      - name: "about"
+        label: "About / Founder Section"
+        file: "_data/homepage/about.json"
+        fields:
+          - { label: "Section label (small caps above title)",
+              name: section_label, widget: string, default: "The Holding" }
+          - { label: "Section title",
+              name: title, widget: string,
+              default: "A disciplined East African conglomerate." }
+          - { label: "Body paragraph 1", name: body_1, widget: text }
+          - { label: "Body paragraph 2", name: body_2, widget: text }
+          - { label: "Pull-quote text",  name: quote,  widget: text }
+          - { label: "Founder name",     name: founder_name,  widget: string, default: "Kikanu" }
+          - { label: "Founder title",    name: founder_title, widget: string,
+              default: "Founder & Group Chairman" }
+          - { label: "Founder photo",    name: founder_photo, widget: image,
+              required: false }
+
+      - name: "vision"
+        label: "Vision / Philosophy Section"
+        file: "_data/homepage/vision.json"
+        fields:
+          - { label: "Section title", name: title, widget: string }
+          - { label: "Body text",     name: body,  widget: text }
+          - label: "Three pillars"
+            name: pillars
+            widget: list
+            max: 3
+            fields:
+              - { label: "Icon (emoji)", name: icon,  widget: string }
+              - { label: "Title",        name: title, widget: string }
+              - { label: "Description",  name: desc,  widget: text }
+
+      - name: "contact"
+        label: "Contact Section"
+        file: "_data/homepage/contact.json"
+        fields:
+          - { label: "Section title",   name: title,   widget: string }
+          - { label: "Office address",  name: address, widget: text }
+          - { label: "Phone number",    name: phone,   widget: string }
+          - { label: "General email",   name: email,   widget: string,
+              default: "group@kikanu.com" }
+          - { label: "Working hours",   name: hours,   widget: string,
+              default: "Monday – Friday, 8 am – 6 pm EAT" }
+
+
+  # -----------------------------------------------------------
+  #  2. KIKANU CAPITAL — kikanucapital.com
+  # -----------------------------------------------------------
+  - name: "capital"
+    label: "💰  Kikanu Capital"
+    files:
+
+      - name: "hero"
+        label: "Hero Section"
+        file: "_data/capital/hero.json"
+        fields:
+          - { label: "Headline (line 1)", name: headline_1, widget: string }
+          - { label: "Headline (line 2, gold)", name: headline_2, widget: string }
+          - { label: "Sub-paragraph",     name: sub,        widget: text }
+
+      - name: "services"
+        label: "Services (the 4 offering cards)"
+        file: "_data/capital/services.json"
+        fields:
+          - label: "Services"
+            name: items
+            widget: list
+            max: 6
+            fields:
+              - { label: "Service name",    name: name,    widget: string }
+              - { label: "Description",     name: desc,    widget: text }
+              - { label: "Icon (emoji)",    name: icon,    widget: string }
+
+      - name: "founder"
+        label: "Leadership / Founder"
+        file: "_data/capital/founder.json"
+        fields:
+          - { label: "Name",         name: name,    widget: string, default: "Kikanu" }
+          - { label: "Role title",   name: title,   widget: string }
+          - { label: "Bio paragraph 1", name: bio_1, widget: text }
+          - { label: "Bio paragraph 2", name: bio_2, widget: text }
+          - { label: "Photo",        name: photo,   widget: image, required: false }
+          - { label: "Bar admission",  name: bar,   widget: string,
+              default: "High Court of Uganda, 2026" }
+          - { label: "Lions Club role", name: lions, widget: string,
+              default: "2nd Vice President, Leo Club of Kampala East" }
+
+
+  # -----------------------------------------------------------
+  #  3. KIKANU & CO. ADVOCATES — kikanuadvocates.com
+  # -----------------------------------------------------------
+  - name: "advocates"
+    label: "⚖️  Kikanu & Co. Advocates"
+    files:
+
+      - name: "hero"
+        label: "Hero Section"
+        file: "_data/advocates/hero.json"
+        fields:
+          - { label: "Headline", name: headline, widget: string }
+          - { label: "Sub-paragraph", name: sub, widget: text }
+
+      - name: "practice_areas"
+        label: "Practice Areas (the 8 legal specialties)"
+        file: "_data/advocates/practice.json"
+        fields:
+          - label: "Practice Areas"
+            name: items
+            widget: list
+            max: 12
+            fields:
+              - { label: "Area name",    name: name,    widget: string }
+              - { label: "Description",  name: desc,    widget: text }
+              - { label: "Icon (emoji)", name: icon,    widget: string }
+              - { label: "Tag / badge",  name: tag,     widget: string,
+                  required: false }
+
+      - name: "articles"
+        label: "Legal Insights Articles"
+        file: "_data/advocates/articles.json"
+        fields:
+          - label: "Articles"
+            name: items
+            widget: list
+            fields:
+              - { label: "Article title",   name: title,    widget: string }
+              - { label: "Series name",     name: series,   widget: string,
+                  hint: "e.g. Land Law in Uganda" }
+              - { label: "Author",          name: author,   widget: string,
+                  default: "Kikanu" }
+              - { label: "Date",            name: date,     widget: datetime,
+                  format: "YYYY-MM-DD", date_format: "DD MMM YYYY",
+                  time_format: false }
+              - { label: "Summary / teaser", name: teaser,  widget: text }
+              - { label: "Full article body", name: body,   widget: markdown }
+              - { label: "Tags (comma-separated)", name: tags, widget: string,
+                  required: false }
+              - { label: "Category",        name: category, widget: select,
+                  options: ["Commercial Law", "Land Law", "Employment",
+                            "Corporate Governance", "Litigation",
+                            "Intellectual Property", "Tax", "Family Law"] }
+
+
+  # -----------------------------------------------------------
+  #  4. KIKANU AGRO-FARMS — kikanuagro.com
+  # -----------------------------------------------------------
+  - name: "agro"
+    label: "🌱  Kikanu Agro-Farms"
+    files:
+
+      - name: "hero"
+        label: "Hero Section"
+        file: "_data/agro/hero.json"
+        fields:
+          - { label: "Headline", name: headline, widget: string }
+          - { label: "Sub-paragraph", name: sub, widget: text }
+
+      - name: "products"
+        label: "Products (Moo, Sips, Cafrica, Kashu)"
+        file: "_data/agro/products.json"
+        fields:
+          - label: "Product Brands"
+            name: brands
+            widget: list
+            max: 8
+            fields:
+              - { label: "Brand name",  name: brand,  widget: string,
+                  hint: "e.g. Moo, Sips, Cafrica, Kashu" }
+              - { label: "Tagline",     name: tagline, widget: string }
+              - { label: "Description", name: desc,    widget: text }
+              - { label: "Brand image", name: image,   widget: image,
+                  required: false }
+              - label: "Variants / flavours"
+                name: variants
+                widget: list
+                fields:
+                  - { label: "Variant name", name: name, widget: string,
+                      hint: "e.g. Chocolate, Mango, Dark Roast" }
+
+      - name: "estates"
+        label: "Farm Estates (the 3 estate cards)"
+        file: "_data/agro/estates.json"
+        fields:
+          - label: "Estates"
+            name: items
+            widget: list
+            max: 6
+            fields:
+              - { label: "Estate name",  name: name,     widget: string }
+              - { label: "Location",     name: location, widget: string }
+              - { label: "Subtitle",     name: subtitle, widget: string }
+              - { label: "Description",  name: desc,     widget: text }
+              - { label: "Hectares",     name: hectares, widget: string }
+              - { label: "Estate photo", name: image,    widget: image,
+                  required: false }
+
+      - name: "sustainability"
+        label: "Sustainability / Impact"
+        file: "_data/agro/sustainability.json"
+        fields:
+          - { label: "Section title", name: title, widget: string }
+          - { label: "Body text",     name: body,  widget: text }
+          - label: "Impact figures"
+            name: figures
+            widget: list
+            max: 4
+            fields:
+              - { label: "Number / stat", name: num,   widget: string }
+              - { label: "Label",         name: label, widget: string }
+
+
+  # -----------------------------------------------------------
+  #  5. KIKANU REAL ESTATE — kikanuproperties.com
+  # -----------------------------------------------------------
+  - name: "realestate"
+    label: "🏢  Kikanu Real Estate"
+    files:
+
+      - name: "hero"
+        label: "Hero Section"
+        file: "_data/realestate/hero.json"
+        fields:
+          - { label: "Headline", name: headline, widget: string }
+          - { label: "Sub-paragraph", name: sub, widget: text }
+
+      - name: "developments"
+        label: "Developments / Properties"
+        file: "_data/realestate/developments.json"
+        fields:
+          - label: "Developments"
+            name: items
+            widget: list
+            fields:
+              - { label: "Property name",  name: name,     widget: string }
+              - { label: "Location",       name: location, widget: string }
+              - { label: "Type",           name: type,     widget: select,
+                  options: ["Residential", "Commercial", "Mixed-Use",
+                            "Industrial", "Land"] }
+              - { label: "Status",         name: status,   widget: select,
+                  options: ["Available", "Under Construction",
+                            "Sold Out", "Coming Soon"] }
+              - { label: "Price / range",  name: price,    widget: string,
+                  required: false }
+              - { label: "Description",    name: desc,     widget: text }
+              - { label: "Property photo", name: image,    widget: image,
+                  required: false }
+              - { label: "Bedrooms",       name: beds,     widget: string,
+                  required: false }
+              - { label: "ROI estimate",   name: roi,      widget: string,
+                  required: false }
+
+      - name: "gallery"
+        label: "Gallery Images"
+        file: "_data/realestate/gallery.json"
+        fields:
+          - label: "Gallery"
+            name: images
+            widget: list
+            fields:
+              - { label: "Image",   name: image,   widget: image }
+              - { label: "Caption", name: caption, widget: string,
+                  required: false }
+
+
+  # -----------------------------------------------------------
+  #  6. KIKANU FOUNDATION — kikanufoundation.org
+  # -----------------------------------------------------------
+  - name: "foundation"
+    label: "🌍  Kikanu Foundation"
+    files:
+
+      - name: "hero"
+        label: "Hero Section"
+        file: "_data/foundation/hero.json"
+        fields:
+          - { label: "Headline (line 1)", name: headline_1, widget: string }
+          - { label: "Headline (line 2, italic gold)", name: headline_2,
+              widget: string }
+          - { label: "Sub-paragraph", name: sub, widget: text }
+
+      - name: "pillars"
+        label: "What We Do — 6 Programme Pillars"
+        file: "_data/foundation/pillars.json"
+        fields:
+          - label: "Pillars"
+            name: items
+            widget: list
+            max: 8
+            fields:
+              - { label: "Icon (emoji)",   name: icon,   widget: string }
+              - { label: "Pillar name",    name: name,   widget: string }
+              - { label: "Description",    name: desc,   widget: text }
+              - { label: "Impact figure",  name: impact, widget: string,
+                  hint: "e.g. 1,200 students supported",
+                  required: false }
+
+      - name: "impact"
+        label: "Impact Counters (the 4 big numbers)"
+        file: "_data/foundation/impact.json"
+        fields:
+          - label: "Counters"
+            name: counters
+            widget: list
+            max: 4
+            fields:
+              - { label: "Icon (emoji)",   name: icon,  widget: string }
+              - { label: "Number",         name: num,   widget: string,
+                  hint: "e.g. 3200" }
+              - { label: "Label",          name: label, widget: string,
+                  hint: "e.g. Lives Impacted" }
+
+      - name: "stories"
+        label: "Stories of Change"
+        file: "_data/foundation/stories.json"
+        fields:
+          - label: "Stories"
+            name: items
+            widget: list
+            fields:
+              - { label: "Beneficiary name",  name: name,     widget: string }
+              - { label: "Location",          name: location, widget: string }
+              - { label: "Programme area",    name: category, widget: select,
+                  options: ["Education", "Health", "Community",
+                            "Sports & Youth", "Startups", "Wildlife"] }
+              - { label: "Quote / story",     name: quote,    widget: text }
+
+      - name: "grants"
+        label: "Grants Programme"
+        file: "_data/foundation/grants.json"
+        fields:
+          - { label: "Section intro paragraph", name: intro, widget: text }
+          - label: "Grant focus areas"
+            name: areas
+            widget: list
+            max: 6
+            fields:
+              - { label: "Area name",    name: name, widget: string }
+              - { label: "Description", name: desc,  widget: text }
+
+
+  # -----------------------------------------------------------
+  #  7. KIKANU MERIDIAN LOGISTICS — kikanumeridian.com
+  # -----------------------------------------------------------
+  - name: "meridian"
+    label: "🚢  Kikanu Meridian Logistics"
+    files:
+
+      - name: "hero"
+        label: "Hero Section"
+        file: "_data/meridian/hero.json"
+        fields:
+          - { label: "Headline (line 1)", name: headline_1, widget: string }
+          - { label: "Headline (line 2, teal)", name: headline_2,
+              widget: string }
+          - { label: "Sub-paragraph", name: sub, widget: text }
+
+      - name: "services"
+        label: "Logistics Services (6 service cards)"
+        file: "_data/meridian/services.json"
+        fields:
+          - label: "Services"
+            name: items
+            widget: list
+            max: 8
+            fields:
+              - { label: "Service code", name: code, widget: string,
+                  hint: "e.g. SVC-001" }
+              - { label: "Service name", name: name, widget: string }
+              - { label: "Description",  name: desc, widget: text }
+              - label: "Bullet points"
+                name: bullets
+                widget: list
+                fields:
+                  - { label: "Point", name: text, widget: string }
+
+      - name: "routes"
+        label: "Route Map Entries"
+        file: "_data/meridian/routes.json"
+        fields:
+          - label: "Routes"
+            name: items
+            widget: list
+            fields:
+              - { label: "Route code",  name: code,   widget: string,
+                  hint: "e.g. KML-001" }
+              - { label: "Route name",  name: name,   widget: string }
+              - { label: "Details",     name: detail, widget: string }
+
+      - name: "sustainability"
+        label: "Sustainability Section"
+        file: "_data/meridian/sustainability.json"
+        fields:
+          - { label: "Section title", name: title, widget: string }
+          - { label: "Body text",     name: body,  widget: text }
+          - label: "Sustainability cards"
+            name: cards
+            widget: list
+            max: 4
+            fields:
+              - { label: "Icon (emoji)", name: icon,  widget: string }
+              - { label: "Stat / number", name: num,  widget: string }
+              - { label: "Title",         name: title, widget: string }
+              - { label: "Description",   name: desc,  widget: string }
+
+
+  # -----------------------------------------------------------
+  #  8. SITE-WIDE SETTINGS
+  #     Things that appear on every page
+  # -----------------------------------------------------------
+  - name: "settings"
+    label: "⚙️  Site-Wide Settings"
+    files:
+
+      - name: "contact_details"
+        label: "Contact Details (appear on all pages)"
+        file: "_data/settings/contact.json"
+        fields:
+          - { label: "Office address",      name: address,  widget: text }
+          - { label: "Phone",               name: phone,    widget: string }
+          - { label: "General email",       name: email,    widget: string,
+              default: "group@kikanu.com" }
+          - { label: "Capital email",       name: capital,  widget: string,
+              default: "capital@kikanu.com" }
+          - { label: "Advocates email",     name: advocates,widget: string,
+              default: "advocates@kikanu.com" }
+          - { label: "Agro email",          name: agro,     widget: string,
+              default: "agro@kikanu.com" }
+          - { label: "Real Estate email",   name: realestate,widget: string,
+              default: "realestate@kikanu.com" }
+          - { label: "Foundation email",    name: foundation,widget: string,
+              default: "foundation@kikanu.com" }
+          - { label: "Logistics email",     name: logistics, widget: string,
+              default: "logistics@kikanu.com" }
+
+      - name: "social"
+        label: "Social Media Links"
+        file: "_data/settings/social.json"
+        fields:
+          - { label: "LinkedIn URL",  name: linkedin,  widget: string,
+              required: false }
+          - { label: "Twitter / X",   name: twitter,   widget: string,
+              required: false }
+          - { label: "Instagram URL", name: instagram, widget: string,
+              required: false }
+          - { label: "Facebook URL",  name: facebook,  widget: string,
+              required: false }
+
+      - name: "seo"
+        label: "SEO / Meta Tags"
+        file: "_data/settings/seo.json"
+        fields:
+          - { label: "Site name",        name: site_name,    widget: string,
+              default: "Kikanu Group" }
+          - { label: "Default description (homepage)",
+              name: description, widget: text }
+          - { label: "OG / share image", name: og_image,     widget: image,
+              required: false }

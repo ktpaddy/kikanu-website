@@ -1,0 +1,1585 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-page="agro-farms">
+<head>
+  <!-- Anti-flash: runs before render, prevents theme flicker -->
+  <script>
+    (function(){
+      var t = localStorage.getItem('kikanu-theme');
+      if(t) document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kikanu Agro-Farms | Regenerative Ugandan Agriculture &amp; Premium Products</title>
+  <meta name="description" content="Kikanu Agro-Farms — sustainable investments in dairy, fruits, coffee and nuts from Uganda's heartland. Home of Moo milk, Sips juices, Cafrica coffee, and Kashu cashews."/>
+  <meta property="og:title" content="Kikanu Agro-Farms"/>
+  <meta property="og:description" content="Regenerative excellence from Uganda's heartland. Premium dairy, fruit, coffee and nut production."/>
+  <meta property="og:url" content="https://www.kikanu.com/agro-farms"/>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Organization","name":"Kikanu Agro-Farms","url":"https://www.kikanu.com/agro-farms","description":"Sustainable investments in dairy, fruits, coffee and nuts from Uganda's heartland. Home of Moo milk, Sips juices, Cafrica coffee, and Kashu cashews."}
+  </script>
+  <!-- Fonts: Cormorant Garamond + DM Serif Display for Agro-Farms -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Syne:wght@400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet"/>
+  <!-- Shared design system -->
+  <link rel="stylesheet" href="./css/main.css"/>
+  <!-- Page-specific styles -->
+  <style>
+
+    /* ================================================================
+       KIKANU AGRO-FARMS — PAGE-SPECIFIC STYLES
+       Theme: Regenerative luxury — forest greens, earth ambers, warm ivory
+       Shared tokens/nav/footer/reveal/cursor in css/main.css.
+       Only Agro-unique rules here.
+    ================================================================ */
+
+    /* ── Agro nature palette (extends main.css :root) ─────────── */
+    :root {
+      --obsidian-3:  #161a14;
+      --obsidian-4:  #1e2419;
+      --forest:      #2d4a22;
+      --forest-mid:  #3d6130;
+      --forest-light:#5a8a45;
+      --sage:        #7a9e6a;
+      --sage-light:  rgba(122,158,106,0.18);
+      --earth:       #8b6914;
+      --earth-light: #c4962a;
+      --amber:       #d4870a;
+      --cream:       #f8f2e4;
+      --brown:       #5c3d1e;
+      --rust:        #b5451b;
+      --leaf:        rgba(90,138,69,0.12);
+      --display:     'DM Serif Display', Georgia, serif;
+      --shadow-green:0 8px 48px rgba(45,74,34,0.4);
+    }
+    [data-theme="light"] {
+      --obsidian-3:  #ddd8cd;
+      --obsidian-4:  #d0cab8;
+      --forest:      #2d5a1e;
+      --forest-light:#4a7a35;
+      --sage:        #5a8040;
+      --sage-light:  rgba(90,128,64,0.12);
+      --leaf:        rgba(90,138,69,0.08);
+    }
+
+    /* ── Section label — Agro uses --sage instead of --gold ──── */
+    .section-label {
+      color:var(--sage); position:relative; overflow:hidden;
+    }
+    .section-label::before { background:var(--sage); }
+    /* Shimmer sweep on section labels */
+    .section-label::after {
+      content:''; position:absolute; top:0; left:-100%; width:60%; height:100%;
+      background:linear-gradient(90deg,transparent,rgba(122,158,106,0.35),transparent);
+      animation:shimmer 3.2s ease-in-out infinite; pointer-events:none;
+    }
+    @keyframes shimmer { 0%{left:-100%} 50%{left:150%} 100%{left:150%} }
+
+    /* Section title uses --display and .gold-em class */
+    .section-title { font-family:var(--display); }
+    .section-title em      { color:var(--sage); }
+    .section-title .gold-em{ font-style:italic; color:var(--gold); }
+
+    /* ── Agro buttons (override shared: use forest/sage colours) */
+    .btn-primary {
+      display:inline-flex; align-items:center; gap:.65rem;
+      padding:.85rem 2rem; background:var(--forest-mid); color:var(--ivory);
+      font-family:var(--sans); font-size:.68rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase;
+      border:none; cursor:pointer; overflow:hidden;
+      transition:background var(--fast), transform var(--fast), box-shadow var(--fast);
+    }
+    .btn-primary:hover { background:var(--forest-light); transform:translateY(-2px); box-shadow:var(--shadow-green); }
+    .btn-gold {
+      display:inline-flex; align-items:center; gap:.65rem;
+      padding:.85rem 2rem; background:var(--gold); color:var(--obsidian);
+      font-family:var(--sans); font-size:.68rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase;
+      border:none; cursor:pointer; overflow:hidden;
+      transition:background var(--fast), transform var(--fast);
+    }
+    .btn-gold:hover { background:var(--gold-light); transform:translateY(-2px); }
+    .btn-outline {
+      display:inline-flex; align-items:center; gap:.65rem;
+      padding:.85rem 2rem; background:transparent; color:var(--ivory);
+      font-family:var(--sans); font-size:.68rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase;
+      border:1px solid var(--border); cursor:pointer; overflow:hidden;
+      transition:border-color var(--fast), color var(--fast);
+    }
+    .btn-outline:hover { border-color:var(--sage); color:var(--sage); }
+
+    /* ── Progress bar — Agro: forest-to-gold gradient ─────────── */
+    #progress-bar { background:linear-gradient(90deg,var(--forest-light),var(--gold)) !important; }
+
+    /* ── Nav underline uses --sage ────────────────────────────── */
+    .nav-links a::after { background:var(--sage); }
+    .nav-back:hover { border-color:var(--sage); color:var(--sage); }
+    .theme-toggle:hover { border-color:var(--sage); }
+    .nav-mobile a:hover { color:var(--sage); }
+    /* Scrolled nav background */
+    nav.scrolled { background:rgba(10,10,10,.92) !important; }
+    [data-theme="light"] nav.scrolled { background:rgba(242,240,234,.92) !important; }
+
+    /* ── Cursor uses sage colour ──────────────────────────────── */
+    .cursor-dot  { background:var(--sage); }
+    .cursor-ring { border-color:rgba(122,158,106,.5); }
+
+    /* ── Marquee — Agro: forest gradient bg, light text ──────── */
+    .marquee-wrap  { background:linear-gradient(90deg,var(--forest),var(--forest-mid)); }
+    .marquee-track { animation-duration:30s; }
+    .marquee-item  { color:rgba(245,240,232,.7); }
+    .marquee-dot   { background:var(--sage); }
+
+    /* ── Button ripple ────────────────────────────────────────── */
+    .btn-ripple {
+      position:absolute; border-radius:50%; background:rgba(255,255,255,0.18);
+      width:10px; height:10px; transform:scale(0);
+      animation:ripple .55s ease-out forwards; pointer-events:none;
+    }
+    @keyframes ripple { to{transform:scale(22);opacity:0} }
+
+    /* ── HERO ─────────────────────────────────────────────────── */
+    #hero {
+      min-height:100vh; display:flex; flex-direction:column;
+      align-items:center; justify-content:center; text-align:center;
+      padding:9rem 2rem 6rem; position:relative; overflow:hidden;
+    }
+    #hero::before {
+      content:''; position:absolute; inset:0; pointer-events:none;
+      background:
+        radial-gradient(ellipse 100% 80% at 50% 0%, rgba(45,74,34,0.55) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 10% 90%, rgba(61,97,48,0.3) 0%, transparent 55%),
+        radial-gradient(ellipse 50% 50% at 90% 80%, rgba(201,168,76,0.08) 0%, transparent 55%),
+        linear-gradient(180deg, rgba(10,10,10,0) 0%, var(--obsidian) 95%);
+    }
+    #hero::after {
+      content:''; position:absolute; inset:0; pointer-events:none;
+      background-image:
+        linear-gradient(rgba(90,138,69,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(90,138,69,0.04) 1px, transparent 1px);
+      background-size:60px 60px;
+      mask-image:radial-gradient(ellipse at 50% 40%, rgba(0,0,0,.5) 0%, transparent 70%);
+      -webkit-mask-image:radial-gradient(ellipse at 50% 40%, rgba(0,0,0,.5) 0%, transparent 70%);
+    }
+    /* Leaf particle */
+    .leaf-particle {
+      position:absolute; pointer-events:none; opacity:0; z-index:1;
+      animation:leafFloat linear infinite;
+    }
+    @keyframes leafFloat {
+      0%  {opacity:0;transform:translateY(0) rotate(0deg) scale(.8);}
+      10% {opacity:.35;}
+      90% {opacity:.2;}
+      100%{opacity:0;transform:translateY(-120vh) rotate(360deg) scale(1.1);}
+    }
+    .hero-lockup {
+      display:flex; flex-direction:column; align-items:center; gap:.9rem;
+      margin-bottom:2.2rem; opacity:0; animation:fadeUp 1s .2s forwards; position:relative; z-index:2;
+    }
+    .hero-k {
+      width:76px; height:auto; display:block;
+      animation:kGlow 5s ease-in-out infinite alternate;
+    }
+    @keyframes kGlow {
+      0%  {filter:drop-shadow(0 0 0px rgba(122,158,106,0));}
+      100%{filter:drop-shadow(0 0 12px rgba(122,158,106,0.22));}
+    }
+    .hero-wordmark-wrap { display:flex; align-items:center; gap:1rem; }
+    .hero-wm-line   { width:26px; height:1px; background:var(--sage); opacity:.6; }
+    .hero-wordmark  { font-family:var(--display); font-size:.75rem; letter-spacing:.3em; text-transform:uppercase; color:var(--sage); }
+    .hero-eyebrow {
+      display:inline-flex; align-items:center; gap:.8rem;
+      font-size:.62rem; letter-spacing:.3em; text-transform:uppercase; color:var(--sage-light);
+      margin-bottom:1.4rem; position:relative; z-index:2;
+      opacity:0; animation:fadeUp 1s .4s forwards;
+    }
+    .hero-eyebrow::before,.hero-eyebrow::after { content:''; display:block; width:26px; height:1px; background:var(--sage); opacity:.4; }
+    .hero-headline {
+      font-family:var(--display); font-size:clamp(2.5rem,5.5vw,5.6rem);
+      font-weight:400; line-height:1.06; color:var(--ivory); margin-bottom:1.3rem; max-width:920px;
+      position:relative; z-index:2; opacity:0; animation:fadeUp 1.1s .58s forwards;
+    }
+    .hero-headline em { font-style:italic; color:var(--sage); }
+    .hero-sub {
+      font-size:clamp(.82rem,1.4vw,.98rem); color:var(--ivory-dim); max-width:560px; line-height:1.88;
+      margin-bottom:3rem; position:relative; z-index:2; opacity:0; animation:fadeUp 1.1s .75s forwards;
+    }
+    .hero-ctas {
+      display:flex; gap:1.2rem; flex-wrap:wrap; justify-content:center;
+      position:relative; z-index:2; opacity:0; animation:fadeUp 1.1s .92s forwards; margin-bottom:4.5rem;
+    }
+    .hero-trust {
+      display:flex; gap:2rem; flex-wrap:wrap; justify-content:center;
+      position:relative; z-index:2; opacity:0; animation:fadeUp 1s 1.15s forwards;
+      border-top:1px solid var(--border-faint); padding-top:2rem; width:100%; max-width:700px;
+    }
+    .trust-item { display:flex; align-items:center; gap:.55rem; font-size:.6rem; letter-spacing:.16em; text-transform:uppercase; color:var(--ivory-dim); }
+    .trust-dot  { width:6px; height:6px; border-radius:50%; background:var(--sage); flex-shrink:0; animation:pulse 2.5s ease-in-out infinite; }
+    .hero-trust .trust-item:nth-child(2) .trust-dot { animation-delay:.4s; }
+    .hero-trust .trust-item:nth-child(3) .trust-dot { animation-delay:.8s; }
+    .hero-trust .trust-item:nth-child(4) .trust-dot { animation-delay:1.2s; }
+    @keyframes pulse { 0%,100%{box-shadow:0 0 0 0 rgba(122,158,106,.5);}50%{box-shadow:0 0 0 6px rgba(122,158,106,0);} }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(22px)} to{opacity:1;transform:translateY(0)} }
+
+    /* ── POLISH ANIMATIONS ─────────────────────────────────────── */
+    /* Golden hour ambient on overview */
+    #overview { animation:goldenHour 14s ease-in-out infinite alternate; }
+    @keyframes goldenHour { 0%{background:var(--obsidian)} 100%{background:#0c0e0a} }
+
+    /* Section title wipe-in */
+    .section-title.wipe-in { animation:wipeIn 0.9s cubic-bezier(0.16,1,0.3,1) forwards; }
+    @keyframes wipeIn { from{clip-path:inset(0 100% 0 0);opacity:.3} to{clip-path:inset(0 0% 0 0);opacity:1} }
+
+    /* Nature graphic breathing */
+    .ng-emoji { animation:breathe 4s ease-in-out infinite; display:inline-block; }
+    @keyframes breathe { 0%,100%{transform:scale(1) rotate(-2deg)} 50%{transform:scale(1.1) rotate(2deg)} }
+
+    /* Metric card spring hover */
+    .metric-card {
+      transition:transform 0.3s cubic-bezier(0.34,1.56,0.64,1), background var(--fast), box-shadow 0.3s;
+    }
+    .metric-card:hover { transform:translateY(-4px) scale(1.03); background:var(--obsidian-3); box-shadow:0 6px 28px rgba(90,138,69,0.18); }
+    .metric-num { transition:color 0.3s; }
+    .metric-card:hover .metric-num { color:rgba(160,200,144,1); text-shadow:0 0 20px rgba(90,138,69,0.35); }
+
+    /* Impact card left border */
+    .impact-card { border-left:2px solid transparent; transition:background var(--fast), border-color var(--transition), padding-left var(--transition); }
+    .impact-card:hover { border-left-color:var(--sage); padding-left:2.2rem; }
+    .impact-num { transition:transform 0.4s cubic-bezier(0.34,1.56,0.64,1); }
+    .impact-card:hover .impact-num { transform:scale(1.08); }
+
+    /* Timeline entries slide in */
+    .tl-entry { opacity:0; transform:translateX(-18px); transition:opacity 0.6s ease, transform 0.6s cubic-bezier(0.16,1,0.3,1); }
+    .tl-entry.tl-visible { opacity:1; transform:translateX(0); }
+    .tl-dot { transition:background 0.3s, box-shadow 0.3s, transform 0.3s cubic-bezier(0.34,1.56,0.64,1); }
+    .tl-entry.tl-visible .tl-dot { box-shadow:0 0 0 4px rgba(90,138,69,0.2); }
+    .tl-entry:hover .tl-dot { transform:scale(1.2); background:rgba(90,138,69,0.35); }
+
+    /* Product card SVG float */
+    .product-visual svg,.product-visual-inner { transition:transform .5s cubic-bezier(.16,1,.3,1), filter .4s; }
+    .product-card:hover .product-visual svg { filter:drop-shadow(0 8px 18px rgba(90,138,69,0.25)); }
+
+    /* Estate visual shimmer */
+    .estate-visual::after {
+      content:''; position:absolute; top:0; left:-120%; width:60%; height:100%;
+      background:linear-gradient(105deg,transparent,rgba(255,255,255,0.05),transparent);
+      transition:none; pointer-events:none;
+    }
+    .estate-visual:hover::after { animation:estateShimmer .8s ease forwards; }
+    @keyframes estateShimmer { from{left:-120%} to{left:150%} }
+
+    /* Map pin sway */
+    .estate-pin text { animation:pinSway 3s ease-in-out infinite alternate; transform-origin:center; }
+    @keyframes pinSway { from{opacity:.75} to{opacity:1} }
+
+    /* Product badge pop */
+    .product-card.reveal.visible .product-badges .p-badge { animation:badgePop 0.4s cubic-bezier(0.34,1.56,0.64,1) both; }
+    .product-card.reveal.visible .p-badge:nth-child(1){animation-delay:.05s}
+    .product-card.reveal.visible .p-badge:nth-child(2){animation-delay:.12s}
+    .product-card.reveal.visible .p-badge:nth-child(3){animation-delay:.19s}
+    @keyframes badgePop { from{opacity:0;transform:scale(.75)} to{opacity:1;transform:scale(1)} }
+
+    /* Overview quote reveal */
+    .overview-quote { opacity:0; transform:translateX(-12px); transition:opacity .9s ease, transform .9s cubic-bezier(.16,1,.3,1), border-left-color .6s; }
+    .overview-quote.visible { opacity:1; transform:translateX(0); }
+
+    /* Tour card border pulse */
+    .tour-card { animation:borderPulse 4s ease-in-out infinite; }
+    @keyframes borderPulse { 0%,100%{border-color:rgba(90,138,69,.25)} 50%{border-color:rgba(90,138,69,.55);box-shadow:0 0 20px rgba(90,138,69,.08)} }
+
+    /* ── OVERVIEW ──────────────────────────────────────────────── */
+    #overview { padding:7rem 0; }
+    .overview-grid { display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:center; }
+    .overview-body { font-size:1rem; line-height:1.92; color:var(--ivory-dim); margin-bottom:1.3rem; text-align:justify; hyphens:auto; }
+    .overview-body strong { color:var(--ivory); }
+    .overview-quote { border-left:2px solid var(--sage); padding-left:1.5rem; margin:2.5rem 0; }
+    .overview-quote blockquote { font-family:var(--display); font-size:1.3rem; font-style:italic; line-height:1.5; color:var(--ivory); }
+    .overview-quote cite { display:block; margin-top:.7rem; font-size:.6rem; letter-spacing:.2em; text-transform:uppercase; color:var(--sage); font-style:normal; }
+    .agro-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--border-faint); }
+    .a-stat { background:var(--obsidian-2); padding:1.5rem 1.2rem; text-align:center; }
+    .a-stat-num { font-family:var(--display); font-size:2rem; color:var(--sage); display:block; line-height:1; }
+    .a-stat-label { font-size:.58rem; letter-spacing:.16em; text-transform:uppercase; color:var(--ivory-dim); margin-top:.4rem; display:block; }
+    .nature-graphic { background:var(--obsidian-3); border:1px solid rgba(90,138,69,.2); aspect-ratio:4/3; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1.5rem; position:relative; overflow:hidden; }
+    .nature-graphic::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at 50% 30%, rgba(45,74,34,.4) 0%, transparent 70%); }
+    .ng-emoji { font-size:4rem; position:relative; z-index:2; }
+    .ng-label { font-size:.62rem; letter-spacing:.2em; text-transform:uppercase; color:var(--sage); opacity:.7; position:relative; z-index:2; }
+
+    /* ── ESTATES ───────────────────────────────────────────────── */
+    #estates { padding:0; }
+    .estate-section { padding:6rem 0; position:relative; overflow:hidden; }
+    .estate-section:nth-child(even) { background:var(--obsidian-2); }
+    .estate-section:nth-child(odd)  { background:var(--obsidian); }
+    .estate-section::before { content:''; position:absolute; inset:0; pointer-events:none; background:radial-gradient(ellipse 60% 50% at 80% 50%, rgba(45,74,34,.12) 0%, transparent 65%); }
+    .estate-section:nth-child(even)::before { background:radial-gradient(ellipse 60% 50% at 20% 50%, rgba(201,168,76,.06) 0%, transparent 65%); }
+    .estate-grid { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:center; }
+    .estate-grid.reverse { direction:rtl; }
+    .estate-grid.reverse > * { direction:ltr; }
+    .estate-badge { display:inline-flex; align-items:center; gap:.6rem; font-size:.58rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; padding:.35rem .8rem; border:1px solid rgba(90,138,69,.35); color:var(--sage); background:var(--sage-light); margin-bottom:1.2rem; }
+    .estate-title { font-family:var(--display); font-size:clamp(2rem,4vw,3.2rem); font-weight:400; line-height:1.1; color:var(--ivory); margin-bottom:.8rem; }
+    .estate-title em { font-style:italic; color:var(--sage); }
+    .estate-subtitle { font-size:.65rem; letter-spacing:.22em; text-transform:uppercase; color:var(--gold); margin-bottom:1.5rem; }
+    .estate-body { font-size:.88rem; line-height:1.88; color:var(--ivory-dim); margin-bottom:1.4rem; text-align:justify; hyphens:auto; }
+    .estate-body strong { color:var(--ivory); }
+    .estate-visual { background:var(--obsidian-3); border:1px solid rgba(90,138,69,.15); aspect-ratio:4/3; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1.2rem; position:relative; overflow:hidden; cursor:default; }
+    .estate-visual::before { content:''; position:absolute; inset:0; transition:opacity .5s; }
+    .emerald-visual::before { background:radial-gradient(ellipse at 50% 40%, rgba(45,74,34,.6) 0%, rgba(10,10,10,.8) 100%); }
+    .pearl-visual::before   { background:radial-gradient(ellipse at 50% 40%, rgba(201,168,76,.25) 0%, rgba(10,10,10,.8) 100%); }
+    .itungo-visual::before  { background:radial-gradient(ellipse at 50% 40%, rgba(92,61,30,.6) 0%, rgba(10,10,10,.8) 100%); }
+    .estate-visual:hover::before { opacity:.7; }
+    .ev-icon     { font-size:4rem; position:relative; z-index:2; }
+    .ev-label    { font-size:.62rem; letter-spacing:.2em; text-transform:uppercase; color:var(--sage); opacity:.8; position:relative; z-index:2; }
+    .ev-sublabel { font-size:.55rem; letter-spacing:.15em; text-transform:uppercase; color:var(--ivory-dim); opacity:.5; position:relative; z-index:2; }
+    .metrics-row { display:grid; grid-template-columns:repeat(3,1fr); gap:.8rem; margin:1.5rem 0; }
+    .metric-card { background:var(--obsidian-4); border:1px solid var(--border-faint); padding:1rem .9rem; display:flex; flex-direction:column; gap:.25rem; }
+    .metric-num  { font-family:var(--display); font-size:1.4rem; color:var(--sage); line-height:1; }
+    .metric-label{ font-size:.56rem; letter-spacing:.14em; text-transform:uppercase; color:var(--ivory-dim); opacity:.7; }
+    .estate-tabs { display:flex; gap:.4rem; flex-wrap:wrap; margin-bottom:1.8rem; }
+    .etab { padding:.32rem .8rem; border:1px solid var(--border-faint); font-size:.58rem; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--ivory-dim); background:transparent; cursor:pointer; transition:all var(--fast); }
+    .etab.active,.etab:hover { border-color:var(--sage); color:var(--sage); background:var(--sage-light); }
+    .etab-content { display:none; animation:fadeIn .4s; }
+    .etab-content.active { display:block; }
+    @keyframes fadeIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+
+    /* ── PRODUCTS ──────────────────────────────────────────────── */
+    #products { padding:7rem 0; background:var(--obsidian-2); }
+    .products-filter { display:flex; gap:.4rem; flex-wrap:wrap; margin-bottom:3rem; }
+    .pf-btn { padding:.38rem 1rem; border:1px solid var(--border-faint); font-size:.6rem; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--ivory-dim); background:transparent; cursor:pointer; transition:all var(--fast); }
+    .pf-btn.active,.pf-btn:hover { border-color:var(--sage); color:var(--sage); background:var(--sage-light); }
+    .products-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1.5rem; }
+    .product-card { background:var(--obsidian-3); border:1px solid var(--border-faint); display:flex; flex-direction:column; overflow:hidden; transition:transform .3s cubic-bezier(.16,1,.3,1), box-shadow .3s; cursor:pointer; position:relative; }
+    .product-card:hover { transform:translateY(-5px); box-shadow:var(--shadow-gold); z-index:2; }
+    .product-card.hidden { display:none !important; opacity:1 !important; transform:none !important; }
+    .product-visual { aspect-ratio:3/4; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:.8rem; padding:1.5rem; position:relative; overflow:hidden; }
+    .product-card:hover .product-visual-inner { transform:scale(1.04); }
+    .product-visual-inner { transition:transform .5s cubic-bezier(.16,1,.3,1); width:100%; height:100%; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:.8rem; }
+    .moo-carton  { width:90px; height:130px; position:relative; }
+    .sips-bottle { width:70px; height:130px; position:relative; }
+    .product-info   { padding:1.2rem 1.4rem; }
+    .product-brand  { font-size:.6rem; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:var(--sage); margin-bottom:.3rem; }
+    .product-name   { font-family:var(--display); font-size:1rem; color:var(--ivory); margin-bottom:.3rem; }
+    .product-flavor { font-size:.7rem; color:var(--ivory-dim); margin-bottom:.8rem; }
+    .product-badges { display:flex; gap:.4rem; flex-wrap:wrap; }
+    .p-badge { font-size:.5rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; padding:.18rem .5rem; border:1px solid rgba(90,138,69,.3); color:var(--sage); background:var(--sage-light); }
+    .product-popup { position:absolute; inset:0; background:rgba(10,10,10,.92); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.8rem; padding:1.5rem; opacity:0; transition:opacity .3s; pointer-events:none; }
+    .product-card:hover .product-popup { opacity:1; pointer-events:all; }
+    .popup-title { font-family:var(--display); font-size:1.2rem; color:var(--ivory); text-align:center; }
+    .popup-desc  { font-size:.75rem; color:var(--ivory-dim); text-align:center; line-height:1.7; }
+    .popup-badge { font-size:.55rem; letter-spacing:.14em; text-transform:uppercase; color:var(--sage); padding:.2rem .6rem; border:1px solid var(--sage); }
+
+    /* ── SUSTAINABILITY ────────────────────────────────────────── */
+    #sustainability { padding:7rem 0; }
+    .sustain-grid { display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:start; }
+    .impact-cards { display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--border-faint); }
+    .impact-card  { background:var(--obsidian-2); padding:2rem 1.8rem; display:flex; flex-direction:column; gap:.8rem; }
+    .impact-card:hover { background:var(--obsidian-3); }
+    .impact-icon  { font-size:1.8rem; }
+    .impact-num   { font-family:var(--display); font-size:2.2rem; color:var(--sage); line-height:1; }
+    .impact-title { font-size:.7rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--ivory); }
+    .impact-desc  { font-size:.78rem; line-height:1.7; color:var(--ivory-dim); text-align:justify; hyphens:auto; }
+    .timeline-wrap  { margin-top:1rem; }
+    .timeline-title { font-family:var(--display); font-size:1.5rem; color:var(--ivory); margin-bottom:1.5rem; }
+    .tl-entry { display:flex; gap:1.2rem; padding:1.1rem 0; border-bottom:1px solid var(--border-faint); position:relative; }
+    .tl-entry::before { content:''; position:absolute; left:16px; top:0; bottom:0; width:1px; background:linear-gradient(to bottom,var(--sage),transparent); pointer-events:none; }
+    .tl-dot   { width:32px; height:32px; border-radius:50%; background:var(--sage-light); border:1px solid rgba(90,138,69,.4); display:flex; align-items:center; justify-content:center; font-size:.9rem; flex-shrink:0; }
+    .tl-content { padding-left:.4rem; }
+    .tl-step  { font-size:.58rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--sage); }
+    .tl-label { font-family:var(--display); font-size:1rem; color:var(--ivory); }
+    .tl-desc  { font-size:.75rem; color:var(--ivory-dim); line-height:1.65; }
+
+    /* ── UGANDA MAP SECTION ────────────────────────────────────── */
+    #estates-map { padding:5rem 0; background:var(--obsidian-3); }
+    .map-container { display:grid; grid-template-columns:1fr 1.4fr; gap:4rem; align-items:center; }
+    .map-visual { background:var(--obsidian-4); border:1px solid rgba(90,138,69,.2); aspect-ratio:3/4; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden; }
+    .map-visual svg { width:100%; height:100%; }
+    .estate-pin { cursor:pointer; transition:transform .2s; }
+    .estate-pin:hover { transform:scale(1.2); }
+    .map-legend   { display:flex; flex-direction:column; gap:1.5rem; }
+    .map-entry    { display:flex; gap:1.2rem; padding:1.2rem 0; border-bottom:1px solid var(--border-faint); }
+    .map-entry-dot{ width:12px; height:12px; border-radius:50%; flex-shrink:0; margin-top:4px; }
+    .map-entry h4 { font-family:var(--display); font-size:1.1rem; color:var(--ivory); margin-bottom:.3rem; }
+    .map-entry p  { font-size:.78rem; color:var(--ivory-dim); line-height:1.65; }
+    .map-entry-region { font-size:.58rem; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); margin-top:.3rem; }
+
+    /* ── INVEST ────────────────────────────────────────────────── */
+    #invest { padding:7rem 0; background:var(--obsidian-2); }
+    .invest-grid { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:start; }
+    .invest-form { display:flex; flex-direction:column; gap:.85rem; }
+    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:.85rem; }
+    .f-input,.f-select,.f-textarea { background:var(--ivory-faint); border:1px solid var(--border-faint); color:var(--ivory); padding:.85rem 1.1rem; font-family:var(--sans); font-size:.76rem; outline:none; transition:border-color var(--fast); width:100%; border-radius:0; }
+    .f-input::placeholder,.f-textarea::placeholder { color:var(--ivory-dim); opacity:.45; }
+    .f-input:focus,.f-select:focus,.f-textarea:focus { border-color:var(--sage); }
+    .f-textarea { resize:vertical; min-height:110px; }
+    .f-select option { background:var(--obsidian-2); }
+    .secure-badge { display:inline-flex; align-items:center; gap:.55rem; font-size:.58rem; letter-spacing:.14em; text-transform:uppercase; color:var(--sage); padding:.38rem .75rem; border:1px solid rgba(90,138,69,.3); background:var(--sage-light); }
+    .invest-info { display:flex; flex-direction:column; gap:2rem; }
+    .ii-item h5 { font-size:.6rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--sage); margin-bottom:.5rem; }
+    .ii-item p  { font-size:.84rem; color:var(--ivory-dim); line-height:1.7; }
+    .ii-item a  { color:var(--gold); opacity:.85; transition:opacity var(--fast); }
+    .ii-item a:hover { opacity:1; }
+    .tour-card  { border:1px solid rgba(90,138,69,.25); background:var(--obsidian-3); padding:1.8rem; display:flex; flex-direction:column; gap:1rem; margin-top:1.5rem; }
+    .tour-card h4 { font-family:var(--display); font-size:1.2rem; color:var(--ivory); }
+    .tour-card p  { font-size:.8rem; color:var(--ivory-dim); line-height:1.7; }
+
+    /* ── FOOTER ────────────────────────────────────────────────── */
+    footer { background:#060606; padding:3.5rem 0 1.5rem; border-top:1px solid var(--border-faint); }
+    [data-theme="light"] footer { background:var(--obsidian-4); }
+    .footer-top { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1.5rem; padding-bottom:2rem; border-bottom:1px solid var(--border-faint); margin-bottom:1.5rem; }
+    .footer-brand { display:flex; align-items:center; gap:1.4rem; flex-wrap:wrap; }
+    .footer-sep { width:1px; height:26px; background:var(--border-faint); }
+    .footer-group-link { font-size:.62rem; letter-spacing:.2em; text-transform:uppercase; color:var(--ivory-dim); transition:color var(--fast); }
+    .footer-group-link:hover { color:var(--sage); }
+    .footer-nav-links { display:flex; gap:1.8rem; flex-wrap:wrap; }
+    .footer-nav-links a { font-size:.65rem; letter-spacing:.1em; color:var(--ivory-dim); opacity:.5; transition:opacity var(--fast), color var(--fast); }
+    .footer-nav-links a:hover { opacity:1; color:var(--sage); }
+    .footer-bottom { padding-bottom:1.2rem; border-bottom:1px solid var(--border-faint); }
+    .footer-copy { font-size:.65rem; color:var(--ivory-dim); opacity:.4; }
+    .footer-disclaimer { margin-top:1.4rem; padding:1.2rem; background:var(--ivory-faint); border-left:2px solid rgba(90,138,69,.2); font-size:.65rem; line-height:1.75; color:var(--ivory-dim); opacity:.52; }
+    .footer-legal-bar { margin-top:1.2rem; padding-top:1rem; border-top:1px solid var(--border-faint); display:flex; justify-content:center; gap:1.5rem; flex-wrap:wrap; }
+    .footer-legal-bar a { font-size:.62rem; color:var(--ivory-dim); opacity:.32; transition:opacity var(--fast); }
+    .footer-legal-bar a:hover { opacity:.8; color:var(--sage); }
+
+    /* ── RESPONSIVE — Agro breakpoints ────────────────────────── */
+    @media(max-width:1024px){
+      .overview-grid,.estate-grid,.sustain-grid,.map-container,.invest-grid { grid-template-columns:1fr; gap:3rem; }
+      .estate-grid.reverse { direction:ltr; }
+      .products-grid { grid-template-columns:repeat(2,1fr); }
+      .impact-cards  { grid-template-columns:1fr 1fr; }
+    }
+    @media(max-width:768px){
+      .products-grid { grid-template-columns:1fr 1fr; }
+      .metrics-row   { grid-template-columns:1fr 1fr; }
+      .footer-top    { flex-direction:column; align-items:flex-start; }
+    }
+    @media(max-width:480px){
+      .products-grid { grid-template-columns:1fr; }
+      .hero-ctas     { flex-direction:column; }
+      .btn-primary,.btn-gold,.btn-outline { width:100%; justify-content:center; }
+    }
+
+  </style>
+  <!-- Shared JS (theme, nav, progress bar, reveal, cursor, ripple — deferred) -->
+  <script src="./js/main.js" defer></script>
+</head>
+<body>
+
+<!-- Progress bar (id="progress-bar") -->
+<div id="progress-bar" role="progressbar" aria-hidden="true"></div>
+<!-- Cursor (class="cursor-dot"/"cursor-ring" + id="cd"/"cr" — main.js targets both) -->
+<div class="cursor-dot" id="cd" aria-hidden="true"></div>
+<div class="cursor-ring" id="cr" aria-hidden="true"></div>
+
+<!-- Floating leaf particles (spawned by JS) -->
+<div id="leaves-container" aria-hidden="true"></div>
+
+<!-- Header injected by fetch -->
+<div id="header-container"></div>
+
+<!-- ================================================================
+     PAGE CONTENT
+================================================================ -->
+<!-- ================================================================
+     HERO
+================================================================ -->
+<section id="hero" aria-labelledby="hero-headline">
+  <div class="hero-lockup">
+    <!-- Official k mark extracted from brand logo -->
+    <img src="data:image/png;base64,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" alt="Kikanu k monogram" class="hero-k"/>
+    <div class="hero-wordmark-wrap">
+      <span class="hero-wm-line"></span>
+      <span class="hero-wordmark">Kikanu Agro-Farms</span>
+      <span class="hero-wm-line"></span>
+    </div>
+  </div>
+  <div class="hero-eyebrow">Uganda · Regenerative Agriculture · Est. 2022</div>
+  <h1 class="hero-headline" id="hero-headline">
+    Regenerative <em>excellence</em><br>from Uganda's heartland.
+  </h1>
+  <p class="hero-sub">
+    Sustainable investments in dairy, fruits, coffee &amp; nuts — nourishing land, communities, and futures from three estates across Western, Northern, and South-Western Uganda.
+  </p>
+  <div class="hero-ctas">
+    <!-- Add lush Ugandan landscape background image to #hero via CSS -->
+    <a href="#estates" class="btn-primary">
+      Explore Our Estates
+      <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    </a>
+    <a href="#invest" class="btn-outline">Investment Opportunities</a>
+  </div>
+  <div class="hero-trust" aria-label="Credentials">
+    <div class="trust-item"><span class="trust-dot"></span>Regenerative Certified</div>
+    <div class="trust-item"><span class="trust-dot"></span>Proudly Ugandan</div>
+    <div class="trust-item"><span class="trust-dot"></span>3 Active Estates</div>
+    <div class="trust-item"><span class="trust-dot"></span>Zero Waste Processing</div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap" aria-hidden="true">
+  <div class="marquee-track">
+    <span class="marquee-item">The Emerald Dairy Ranch <span class="marquee-dot"></span></span>
+    <span class="marquee-item">The Pearl Juice Farm <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Itungo Ranch <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Moo Premium Milk <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Sips Fresh Juices <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Cafrica Single-Origin Coffee <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Kashu Premium Cashews <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Regenerative Farming <span class="marquee-dot"></span></span>
+    <span class="marquee-item">The Emerald Dairy Ranch <span class="marquee-dot"></span></span>
+    <span class="marquee-item">The Pearl Juice Farm <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Itungo Ranch <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Moo Premium Milk <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Sips Fresh Juices <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Cafrica Single-Origin Coffee <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Kashu Premium Cashews <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Regenerative Farming <span class="marquee-dot"></span></span>
+  </div>
+</div>
+<div class="divider"></div>
+
+<!-- ================================================================
+     OVERVIEW / OUR STORY
+================================================================ -->
+<section id="overview" aria-labelledby="overview-title">
+  <div class="inner" style="padding-top:7rem;padding-bottom:7rem;">
+    <div class="overview-grid">
+      <div>
+        <p class="section-label reveal">Our Story</p>
+        <h2 class="section-title reveal rd1" id="overview-title">
+          Where soil,<br><em>story, and scale</em> meet.
+        </h2>
+        <p class="overview-body reveal rd2">
+          Kikanu Agro-Farms is the <strong>regenerative agricultural arm</strong> of Kikanu Group — a deliberate, long-horizon investment in Uganda's land, its people, and the food systems that will define East Africa's next generation. We do not farm for volume. We farm for <strong>permanence</strong>.
+        </p>
+        <p class="overview-body reveal rd3">
+          Across three distinct estates — <strong>The Emerald</strong> dairy ranch in Western Uganda, <strong>The Pearl</strong> juice farm in the North, and <strong>Itungo Ranch</strong> in the South-West — we practice regenerative agriculture that heals rather than depletes: rebuilding soil carbon, restoring biodiversity corridors, conserving water, and creating dignified livelihoods in the communities that surround us.
+        </p>
+        <p class="overview-body reveal rd4">
+          Our brands — <strong>Moo</strong> milk, <strong>Sips</strong> juices, <strong>Cafrica</strong> coffee, and <strong>Kashu</strong> cashews — carry the honest promise of Ugandan origin, full traceability, and a farming philosophy that measures success not only in yield but in the health of the ecosystem we return to each season.
+        </p>
+        <div class="overview-quote reveal rd5">
+          <blockquote>"We inherited this soil from those who farmed it before us. We owe it back to those who will farm it after."</blockquote>
+          <cite>— Farming Philosophy, Kikanu Agro-Farms</cite>
+        </div>
+        <div style="display:flex;gap:1rem;flex-wrap:wrap;" class="reveal rd5">
+          <a href="#estates" class="btn-primary">
+            Discover the Estates
+            <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </a>
+          <a href="#products" class="btn-outline">View Our Products</a>
+        </div>
+      </div>
+      <div>
+        <!-- Replace with actual aerial farm photography -->
+        <div class="nature-graphic reveal rd2">
+          <span class="ng-emoji">🌿</span>
+          <span class="ng-label">Aerial Farm View</span>
+          <span style="font-size:.55rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ivory-dim);opacity:.4;position:relative;z-index:2;"><!-- Add lush Ugandan landscape photo here --></span>
+        </div>
+        <div class="agro-stats reveal rd3" style="margin-top:1px;">
+          <div class="a-stat"><span class="a-stat-num">3</span><span class="a-stat-label">Active Estates</span></div>
+          <div class="a-stat"><span class="a-stat-num">4</span><span class="a-stat-label">Product Brands</span></div>
+          <div class="a-stat"><span class="a-stat-num">∞</span><span class="a-stat-label">Generational Vision</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- ================================================================
+     ESTATES
+================================================================ -->
+<section id="estates" aria-label="Our estates">
+
+  <!-- ── THE EMERALD — Western Uganda dairy ranch ── -->
+  <div class="estate-section" id="emerald" aria-labelledby="emerald-title">
+    <div class="inner">
+      <div class="estate-grid">
+        <div>
+          <span class="estate-badge reveal">🐄 Estate 01 — Western Uganda</span>
+          <h2 class="estate-title reveal rd1" id="emerald-title">The <em>Emerald</em></h2>
+          <div class="estate-subtitle reveal rd1">Multi-Million Acre Dairy Ranch · Western Uganda</div>
+
+          <!-- Sub-tabs -->
+          <div class="estate-tabs reveal rd2">
+            <button class="etab active" onclick="switchTab(this,'emerald')">Our Story</button>
+            <button class="etab" onclick="switchTab(this,'emerald')">Meet the Herd</button>
+            <button class="etab" onclick="switchTab(this,'emerald')">Regenerative Practice</button>
+            <button class="etab" onclick="switchTab(this,'emerald')">Our Dairy Factory</button>
+          </div>
+
+          <div id="emerald-tab-0" class="etab-content active">
+            <p class="estate-body">The Emerald was born from a vision that Western Uganda's <strong>fertile highlands</strong> could support a dairy enterprise of national consequence — one that did not choose between commercial ambition and ecological responsibility. Nestled in the rolling grasslands fed by Great Lakes watershed rainfall, The Emerald covers a <strong>vast multi-million acre expanse</strong> of regeneratively managed pasture, riparian forests, and on-farm wetland buffers. It is not merely a farm. It is a landscape-scale commitment.</p>
+          </div>
+          <div id="emerald-tab-1" class="etab-content">
+            <p class="estate-body">At The Emerald, <strong>our cows are our MVPs</strong>. Each animal is tracked, named in our farm management system, and managed under a welfare protocol that prioritises spacious pasture rotation, natural forage, stress-free handling, and veterinary care that exceeds national standards. Happy, healthy cows produce superior milk — and superior milk is the foundation of everything that carries the <strong>Moo</strong> name. Our herd grazes on biodiverse pasture mixes that restore soil health with every rotation.<!-- Add happy herd photography here --></p>
+          </div>
+          <div id="emerald-tab-2" class="etab-content">
+            <p class="estate-body">The Emerald practices <strong>holistic planned grazing</strong> — a regenerative system that mimics the natural movement of wild herbivores across grasslands. Pastures are rested and recovered; soil carbon builds season by season; watercourses are buffered by permanent vegetation; and synthetic inputs are systematically eliminated in favour of compost, biological soil amendments, and planned diversity. We measure what we manage: soil organic matter, water infiltration rates, and biodiversity indices are tracked annually.</p>
+          </div>
+          <div id="emerald-tab-3" class="etab-content">
+            <p class="estate-body">The Emerald's <strong>on-site dairy processing facility</strong> closes the farm-to-consumer chain without compromise. Fresh milk moves from herd to pasteuriser within hours, eliminating the cold-chain losses that plague Ugandan dairy. Our factory produces the full <strong>Moo</strong> range — plain, chocolate, vanilla, and seasonal flavours — under UNBS-certified food safety standards, with packaging that reflects the premium quality of what's inside.</p>
+          </div>
+
+          <div class="metrics-row reveal rd3">
+            <div class="metric-card"><span class="metric-num">10K+</span><span class="metric-label">Litres Daily</span></div>
+            <div class="metric-card"><span class="metric-num">100%</span><span class="metric-label">Grass-Fed Herd</span></div>
+            <div class="metric-card"><span class="metric-num">4</span><span class="metric-label">Moo Variants</span></div>
+          </div>
+        </div>
+
+        <!-- Replace with lush Western Uganda dairy farm photography -->
+        <div class="estate-visual emerald-visual reveal rd2">
+          <div class="ev-icon">🐄</div>
+          <div class="ev-label">The Emerald Dairy Ranch</div>
+          <div class="ev-sublabel">Western Uganda · Add farm photography here</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── THE PEARL — Northern Uganda juice farm ── -->
+  <div class="estate-section" id="pearl" aria-labelledby="pearl-title">
+    <div class="inner">
+      <div class="estate-grid reverse">
+        <!-- Replace with vibrant Northern Uganda orchard photography -->
+        <div class="estate-visual pearl-visual reveal">
+          <div class="ev-icon">🍍</div>
+          <div class="ev-label">The Pearl Juice Farm</div>
+          <div class="ev-sublabel">Northern Uganda · Add orchard photography here</div>
+        </div>
+
+        <div>
+          <span class="estate-badge reveal">🍊 Estate 02 — Northern Uganda</span>
+          <h2 class="estate-title reveal rd1" id="pearl-title">The <em>Pearl</em></h2>
+          <div class="estate-subtitle reveal rd1">200-Acre Fruit Orchard &amp; Juice Processing Farm · Northern Uganda</div>
+
+          <div class="estate-tabs reveal rd2">
+            <button class="etab active" onclick="switchTab(this,'pearl')">From Orchard to Bottle</button>
+            <button class="etab" onclick="switchTab(this,'pearl')">Sustainable Harvest</button>
+            <button class="etab" onclick="switchTab(this,'pearl')">Zero-Waste Processing</button>
+          </div>
+
+          <div id="pearl-tab-0" class="etab-content active">
+            <p class="estate-body">The Pearl occupies <strong>200 acres of Northern Uganda</strong> — a region whose distinctive climate and laterite soils produce some of East Africa's most flavourful tropical fruits. Mango, pineapple, passion fruit, and citrus grow in interplanted rows that support biodiversity while maximising land use. From tree to bottle, the <strong>Sips</strong> journey takes no shortcuts: fruit is harvested at peak ripeness, cold-stored on-farm, and processed within 24 hours in our dedicated juicing facility.</p>
+          </div>
+          <div id="pearl-tab-1" class="etab-content">
+            <p class="estate-body">Harvesting at The Pearl follows <strong>strict ripeness protocols</strong> developed to ensure that every bottle of Sips reflects the full flavour potential of the fruit. Our teams are trained in selective harvesting — taking only what is ready, leaving what is not — and all harvest activities are recorded against individual tree blocks for full traceability. Post-harvest, fruit is sorted, washed in chlorine-free water systems, and graded before processing.</p>
+          </div>
+          <div id="pearl-tab-2" class="etab-content">
+            <p class="estate-body">The Pearl's processing facility runs on a <strong>zero-waste mandate</strong>: fruit pulp becomes composted soil amendment returned to the orchards; wastewater is biodigested and used for drip irrigation; packaging waste is segregated and partnered for recycling. We publish annual waste-diversion metrics. The <strong>Sips</strong> range — mango, pineapple, passion, citrus, and blends — is produced without artificial preservatives, using only cold-press and flash-pasteurisation techniques.</p>
+          </div>
+
+          <div class="metrics-row reveal rd3">
+            <div class="metric-card"><span class="metric-num">200ac</span><span class="metric-label">Orchard Area</span></div>
+            <div class="metric-card"><span class="metric-num">4</span><span class="metric-label">Fruit Varieties</span></div>
+            <div class="metric-card"><span class="metric-num">0</span><span class="metric-label">Artificial Additives</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── ITUNGO RANCH — South-Western Uganda ── -->
+  <div class="estate-section" id="itungo" aria-labelledby="itungo-title">
+    <div class="inner">
+      <div class="estate-grid">
+        <div>
+          <span class="estate-badge reveal">☕ Estate 03 — South-Western Uganda</span>
+          <h2 class="estate-title reveal rd1" id="itungo-title">Itungo <em>Ranch</em></h2>
+          <div class="estate-subtitle reveal rd1">Single-Origin Coffee &amp; Cashew Farm · South-Western Uganda</div>
+
+          <div class="estate-tabs reveal rd2">
+            <button class="etab active" onclick="switchTab(this,'itungo')">Cultivation &amp; Craft</button>
+            <button class="etab" onclick="switchTab(this,'itungo')">Value Addition</button>
+            <button class="etab" onclick="switchTab(this,'itungo')">Traceable Excellence</button>
+          </div>
+
+          <div id="itungo-tab-0" class="etab-content active">
+            <p class="estate-body">Itungo Ranch sits in the <strong>coffee-ideal highlands of South-Western Uganda</strong> — a region whose altitude, rainfall, and volcanic soil complexity produce exceptional single-origin arabica with distinctive cupping characteristics. Alongside coffee, Itungo cultivates premium cashew nut groves under an agroforestry model that enhances coffee shade, improves soil nitrogen, and generates a second premium harvest. Cultivation is entirely <strong>shade-grown and hand-picked</strong> — a quality commitment that cannot be replicated at industrial scale.</p>
+          </div>
+          <div id="itungo-tab-1" class="etab-content">
+            <p class="estate-body">At Itungo, raw commodity becomes <strong>branded artisan product</strong>. Our on-farm processing facility handles every stage of the value chain: wet-processing, drying, hulling, grading, roasting (for <strong>Cafrica</strong>), and shelling and dry-roasting (for <strong>Kashu</strong>). Value addition at source — rather than export of raw green beans or raw nuts — is our economic and ethical commitment: maximum value stays in Uganda, maximum employment is generated locally, and the final product reflects the full artisanship of Ugandan origin.</p>
+          </div>
+          <div id="itungo-tab-2" class="etab-content">
+            <p class="estate-body"><strong>Cafrica</strong> and <strong>Kashu</strong> are copyrighted, proprietary Kikanu brands built on the principle of <strong>full farm-to-shelf traceability</strong>. Every batch of Cafrica coffee carries a harvest lot number traceable to specific Itungo blocks and processing dates. Kashu cashew pouches carry QR codes linking to the specific harvest season, drying protocol, and roast profile. This transparency — unusual in African agro-processing — is the foundation of the premium positioning that commands the retail and export margins our brands deserve.</p>
+          </div>
+
+          <div class="metrics-row reveal rd3">
+            <div class="metric-card"><span class="metric-num">100%</span><span class="metric-label">Single-Origin</span></div>
+            <div class="metric-card"><span class="metric-num">2</span><span class="metric-label">Premium Brands</span></div>
+            <div class="metric-card"><span class="metric-num">SW</span><span class="metric-label">Uganda Highlands</span></div>
+          </div>
+        </div>
+
+        <!-- Replace with South-Western Uganda coffee & cashew farm photography -->
+        <div class="estate-visual itungo-visual reveal rd2">
+          <div class="ev-icon">☕</div>
+          <div class="ev-label">Itungo Ranch</div>
+          <div class="ev-sublabel">South-Western Uganda · Add coffee/cashew photography here</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- ================================================================
+     UGANDA ESTATE MAP
+================================================================ -->
+<section id="estates-map" aria-labelledby="map-title">
+  <div class="inner" style="padding-top:5rem;padding-bottom:5rem;">
+    <p class="section-label reveal">Estate Locations</p>
+    <h2 class="section-title reveal rd1" id="map-title">Three estates.<br><em>One Uganda.</em></h2>
+    <div class="map-container">
+      <div class="map-legend">
+        <div class="map-entry reveal rd1">
+          <div class="map-entry-dot" style="background:#5a8a45;"></div>
+          <div>
+            <h4>The Emerald</h4>
+            <p>Multi-million acre dairy ranch producing the Moo milk range — grass-fed, regeneratively managed.</p>
+            <div class="map-entry-region">Western Uganda · Dairy &amp; Milk</div>
+          </div>
+        </div>
+        <div class="map-entry reveal rd2">
+          <div class="map-entry-dot" style="background:#c9a84c;"></div>
+          <div>
+            <h4>The Pearl</h4>
+            <p>200-acre tropical fruit orchard and juice processing facility producing the Sips range.</p>
+            <div class="map-entry-region">Northern Uganda · Fruits &amp; Juices</div>
+          </div>
+        </div>
+        <div class="map-entry reveal rd3">
+          <div class="map-entry-dot" style="background:#8b4513;"></div>
+          <div>
+            <h4>Itungo Ranch</h4>
+            <p>Highland coffee and cashew estate producing Cafrica single-origin coffee and Kashu premium cashews.</p>
+            <div class="map-entry-region">South-Western Uganda · Coffee &amp; Cashews</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Simplified Uganda SVG map with estate pins -->
+      <div class="map-visual reveal rd2">
+        <svg viewBox="0 0 300 360" xmlns="http://www.w3.org/2000/svg" aria-label="Map of Uganda showing Kikanu Agro-Farms estate locations">
+          <defs>
+            <pattern id="mapGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+              <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(90,138,69,0.06)" stroke-width="0.5"/>
+            </pattern>
+            <filter id="glow"><feGaussianBlur stdDeviation="2" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <rect width="300" height="360" fill="url(#mapGrid)"/>
+          <!-- Simplified Uganda outline -->
+          <path d="M 90 30 L 130 22 L 175 28 L 210 45 L 225 80 L 228 120 L 220 155 L 215 190 L 220 225 L 218 260 L 200 290 L 175 310 L 148 320 L 120 308 L 95 285 L 75 255 L 65 220 L 62 185 L 70 150 L 68 115 L 75 80 L 88 50 Z"
+            fill="rgba(45,74,34,0.25)" stroke="rgba(90,138,69,0.5)" stroke-width="1.5"/>
+          <!-- Lake Victoria hint -->
+          <ellipse cx="195" cy="295" rx="30" ry="22" fill="rgba(100,160,200,0.15)" stroke="rgba(100,160,200,0.3)" stroke-width="1"/>
+          <text x="188" y="298" font-family="Syne,sans-serif" font-size="5" fill="rgba(100,160,200,0.5)">L. Victoria</text>
+          <!-- Lake Albert -->
+          <ellipse cx="68" cy="145" rx="12" ry="28" fill="rgba(100,160,200,0.12)" stroke="rgba(100,160,200,0.25)" stroke-width="1"/>
+
+          <!-- Estate pins -->
+          <!-- The Emerald — Western Uganda -->
+          <g class="estate-pin" onclick="highlightEstate('emerald')" aria-label="The Emerald — Western Uganda">
+            <circle cx="95" cy="165" r="10" fill="rgba(90,138,69,0.3)" stroke="none"/>
+            <circle cx="95" cy="165" r="7" fill="#5a8a45" filter="url(#glow)"/>
+            <circle cx="95" cy="165" r="14" fill="none" stroke="#5a8a45" stroke-width="1" opacity="0.4">
+              <animate attributeName="r" values="10;18;10" dur="2.5s" repeatCount="indefinite"/>
+              <animate attributeName="opacity" values="0.4;0;0.4" dur="2.5s" repeatCount="indefinite"/>
+            </circle>
+            <text x="108" y="162" font-family="Syne,sans-serif" font-size="7" fill="rgba(245,240,232,0.8)" font-weight="600">The Emerald</text>
+            <text x="108" y="172" font-family="Syne,sans-serif" font-size="5.5" fill="rgba(90,138,69,0.8)">Western · Dairy</text>
+          </g>
+
+          <!-- The Pearl — Northern Uganda -->
+          <g class="estate-pin" onclick="highlightEstate('pearl')" aria-label="The Pearl — Northern Uganda">
+            <circle cx="155" cy="60" r="7" fill="#c9a84c" filter="url(#glow)"/>
+            <circle cx="155" cy="60" r="14" fill="none" stroke="#c9a84c" stroke-width="1" opacity="0.4">
+              <animate attributeName="r" values="10;18;10" dur="3s" repeatCount="indefinite"/>
+              <animate attributeName="opacity" values="0.4;0;0.4" dur="3s" repeatCount="indefinite"/>
+            </circle>
+            <text x="168" y="57" font-family="Syne,sans-serif" font-size="7" fill="rgba(245,240,232,0.8)" font-weight="600">The Pearl</text>
+            <text x="168" y="67" font-family="Syne,sans-serif" font-size="5.5" fill="rgba(201,168,76,0.8)">Northern · Fruits</text>
+          </g>
+
+          <!-- Itungo Ranch — South-Western Uganda -->
+          <g class="estate-pin" onclick="highlightEstate('itungo')" aria-label="Itungo Ranch — South-Western Uganda">
+            <circle cx="110" cy="255" r="7" fill="#8b4513" filter="url(#glow)"/>
+            <circle cx="110" cy="255" r="14" fill="none" stroke="#8b4513" stroke-width="1" opacity="0.4">
+              <animate attributeName="r" values="10;18;10" dur="2.8s" repeatCount="indefinite"/>
+              <animate attributeName="opacity" values="0.4;0;0.4" dur="2.8s" repeatCount="indefinite"/>
+            </circle>
+            <text x="123" y="252" font-family="Syne,sans-serif" font-size="7" fill="rgba(245,240,232,0.8)" font-weight="600">Itungo Ranch</text>
+            <text x="123" y="262" font-family="Syne,sans-serif" font-size="5.5" fill="rgba(139,69,19,0.9)">SW · Coffee &amp; Cashew</text>
+          </g>
+
+          <!-- Uganda label -->
+          <text x="150" y="195" font-family="Georgia,serif" font-size="9" fill="rgba(245,240,232,0.18)" text-anchor="middle" letter-spacing="4" font-style="italic">UGANDA</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- ================================================================
+     PRODUCTS
+================================================================ -->
+<section id="products" aria-labelledby="products-title">
+  <div style="padding:7rem 0;background:var(--obsidian-2);">
+    <div class="inner">
+      <p class="section-label reveal">Our Products</p>
+      <h2 class="section-title reveal rd1" id="products-title">
+        Crafted in Uganda.<br><em class="gold-em">Certified. Traceable. Yours.</em>
+      </h2>
+      <p class="body-text reveal rd2" style="max-width:560px;margin-bottom:3rem;">Four copyrighted brands. Every product carries the Kikanu promise of regenerative origin, Ugandan craftsmanship, and uncompromising quality.</p>
+
+      <!-- Product filter -->
+      <div class="products-filter reveal rd3" role="group" aria-label="Filter products by brand">
+        <button class="pf-btn active" data-pf="all">All Products</button>
+        <button class="pf-btn" data-pf="moo">Moo Milk</button>
+        <button class="pf-btn" data-pf="sips">Sips Juices</button>
+        <button class="pf-btn" data-pf="cafrica">Cafrica Coffee</button>
+        <button class="pf-btn" data-pf="kashu">Kashu Cashews</button>
+      </div>
+
+      <div class="products-grid" id="products-grid" role="list">
+
+        <!-- ── MOO PLAIN ── -->
+        <div class="product-card reveal" data-pf="moo" role="listitem" tabindex="0">
+          <!-- Replace SVG with real Moo Plain product photo when available -->
+          <div class="product-visual" style="background:linear-gradient(145deg,#0a1a3a,#0d2855);">
+            <div class="product-visual-inner">
+              <svg viewBox="0 0 80 120" width="80" height="120" xmlns="http://www.w3.org/2000/svg" aria-label="Moo Plain milk carton mockup">
+                <rect x="10" y="20" width="60" height="85" rx="3" fill="#1a3a6e"/>
+                <rect x="10" y="20" width="60" height="85" rx="3" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+                <polygon points="10,20 40,5 70,20" fill="#152d57"/>
+                <ellipse cx="28" cy="70" rx="10" ry="8" fill="rgba(255,255,255,0.08)"/>
+                <ellipse cx="55" cy="85" rx="7" ry="9" fill="rgba(0,0,0,0.12)"/>
+                <text x="40" y="52" font-family="Georgia,serif" font-size="18" font-weight="700" fill="white" text-anchor="middle" font-style="italic">moo</text>
+                <text x="40" y="65" font-family="Arial,sans-serif" font-size="6" fill="rgba(255,255,255,0.6)" text-anchor="middle" letter-spacing="2">PLAIN MILK</text>
+                <text x="40" y="92" font-size="12" text-anchor="middle" font-family="Arial">🐄</text>
+                <rect x="10" y="94" width="60" height="11" rx="0" fill="rgba(30,80,180,0.5)"/>
+                <text x="40" y="102" font-family="Arial,sans-serif" font-size="5" fill="rgba(255,255,255,0.5)" text-anchor="middle" letter-spacing="1">KIKANU AGRO-FARMS</text>
+                <text x="62" y="102" font-family="Georgia,serif" font-size="8" font-style="italic" fill="rgba(255,255,255,0.07)" text-anchor="middle">k</text>
+              </svg>
+            </div>
+          </div>
+          <div class="product-info">
+            <div class="product-brand">Moo</div>
+            <div class="product-name">Plain Whole Milk</div>
+            <div class="product-flavor">Fresh · Full-Cream · Grass-Fed</div>
+            <div class="product-badges"><span class="p-badge">Regenerative</span><span class="p-badge">Ugandan Origin</span></div>
+          </div>
+          <div class="product-popup">
+            <div class="popup-title">Moo Plain</div>
+            <div class="popup-desc">Full-cream whole milk from The Emerald's grass-fed herd. Pasteurised on-farm within hours of milking. No additives, no powder reconstitution — just real Ugandan milk.</div>
+            <span class="popup-badge">Grass-Fed · UNBS Certified</span>
+          </div>
+        </div>
+
+        <!-- ── MOO CHOCOLATE ── -->
+        <div class="product-card reveal rd1" data-pf="moo" role="listitem" tabindex="0">
+          <div class="product-visual" style="background:linear-gradient(145deg,#1a0a03,#3d1a08);">
+            <div class="product-visual-inner">
+              <svg viewBox="0 0 80 120" width="80" height="120" xmlns="http://www.w3.org/2000/svg" aria-label="Moo Chocolate milk carton mockup">
+                <rect x="10" y="20" width="60" height="85" rx="3" fill="#3d1a08"/>
+                <rect x="10" y="20" width="60" height="85" rx="3" fill="none" stroke="rgba(201,168,76,0.2)" stroke-width="1"/>
+                <polygon points="10,20 40,5 70,20" fill="#2d1205"/>
+                <ellipse cx="30" cy="72" rx="10" ry="8" fill="rgba(100,50,10,0.2)"/>
+                <ellipse cx="55" cy="58" rx="6" ry="8" fill="rgba(60,20,5,0.2)"/>
+                <text x="40" y="52" font-family="Georgia,serif" font-size="18" font-weight="700" fill="#c9a84c" text-anchor="middle" font-style="italic">moo</text>
+                <text x="40" y="65" font-family="Arial,sans-serif" font-size="6" fill="rgba(201,168,76,0.7)" text-anchor="middle" letter-spacing="2">CHOCOLATE</text>
+                <text x="40" y="90" font-size="12" text-anchor="middle" font-family="Arial">🍫</text>
+                <rect x="10" y="94" width="60" height="11" rx="0" fill="rgba(100,40,5,0.6)"/>
+                <text x="40" y="102" font-family="Arial,sans-serif" font-size="5" fill="rgba(201,168,76,0.4)" text-anchor="middle" letter-spacing="1">KIKANU AGRO-FARMS</text>
+                <text x="62" y="102" font-family="Georgia,serif" font-size="8" font-style="italic" fill="rgba(201,168,76,0.07)" text-anchor="middle">k</text>
+              </svg>
+            </div>
+          </div>
+          <div class="product-info">
+            <div class="product-brand">Moo</div>
+            <div class="product-name">Chocolate Milk</div>
+            <div class="product-flavor">Rich · Velvety · Naturally Sweetened</div>
+            <div class="product-badges"><span class="p-badge">Regenerative</span><span class="p-badge">No Artificial Colours</span></div>
+          </div>
+          <div class="product-popup">
+            <div class="popup-title">Moo Chocolate</div>
+            <div class="popup-desc">Our grass-fed whole milk blended with premium West African cocoa. Naturally sweetened, no artificial colours or flavours — chocolate milk done honestly.</div>
+            <span class="popup-badge">Natural Cocoa · Grass-Fed</span>
+          </div>
+        </div>
+
+        <!-- ── MOO VANILLA ── -->
+        <div class="product-card reveal rd2" data-pf="moo" role="listitem" tabindex="0">
+          <div class="product-visual" style="background:linear-gradient(145deg,#2a2000,#4a3800);">
+            <div class="product-visual-inner">
+              <svg viewBox="0 0 80 120" width="80" height="120" xmlns="http://www.w3.org/2000/svg" aria-label="Moo Vanilla milk carton mockup">
+                <rect x="10" y="20" width="60" height="85" rx="3" fill="#4a3800"/>
+                <rect x="10" y="20" width="60" height="85" rx="3" fill="none" stroke="rgba(245,240,232,0.15)" stroke-width="1"/>
+                <polygon points="10,20 40,5 70,20" fill="#382c00"/>
+                <ellipse cx="28" cy="70" rx="10" ry="7" fill="rgba(245,240,232,0.06)"/>
+                <text x="40" y="52" font-family="Georgia,serif" font-size="18" font-weight="700" fill="#f5f0e8" text-anchor="middle" font-style="italic">moo</text>
+                <text x="40" y="65" font-family="Arial,sans-serif" font-size="6" fill="rgba(245,240,232,0.65)" text-anchor="middle" letter-spacing="2">VANILLA</text>
+                <text x="40" y="90" font-size="12" text-anchor="middle" font-family="Arial">🌾</text>
+                <rect x="10" y="94" width="60" height="11" rx="0" fill="rgba(180,150,0,0.3)"/>
+                <text x="40" y="102" font-family="Arial,sans-serif" font-size="5" fill="rgba(245,240,232,0.3)" text-anchor="middle" letter-spacing="1">KIKANU AGRO-FARMS</text>
+                <text x="62" y="102" font-family="Georgia,serif" font-size="8" font-style="italic" fill="rgba(245,240,232,0.07)" text-anchor="middle">k</text>
+              </svg>
+            </div>
+          </div>
+          <div class="product-info">
+            <div class="product-brand">Moo</div>
+            <div class="product-name">Vanilla Milk</div>
+            <div class="product-flavor">Warm · Creamy · Madagascan Vanilla</div>
+            <div class="product-badges"><span class="p-badge">Regenerative</span><span class="p-badge">Natural Vanilla</span></div>
+          </div>
+          <div class="product-popup">
+            <div class="popup-title">Moo Vanilla</div>
+            <div class="popup-desc">Whole milk infused with real Madagascan vanilla extract. Subtly sweet, deeply creamy — a daily indulgence that carries the flavour of somewhere extraordinary.</div>
+            <span class="popup-badge">Real Vanilla · Grass-Fed</span>
+          </div>
+        </div>
+
+        <!-- ── MOO STRAWBERRY ── -->
+        <div class="product-card reveal rd3" data-pf="moo" role="listitem" tabindex="0">
+          <div class="product-visual" style="background:linear-gradient(145deg,#2a0010,#5a1028);">
+            <div class="product-visual-inner">
+              <svg viewBox="0 0 80 120" width="80" height="120" xmlns="http://www.w3.org/2000/svg" aria-label="Moo Strawberry milk carton mockup">
+                <rect x="10" y="20" width="60" height="85" rx="3" fill="#5a1028"/>
+                <rect x="10" y="20" width="60" height="85" rx="3" fill="none" stroke="rgba(255,150,180,0.15)" stroke-width="1"/>
+                <polygon points="10,20 40,5 70,20" fill="#420c1e"/>
+                <text x="40" y="52" font-family="Georgia,serif" font-size="18" font-weight="700" fill="#ffb3cc" text-anchor="middle" font-style="italic">moo</text>
+                <text x="40" y="65" font-family="Arial,sans-serif" font-size="6" fill="rgba(255,179,204,0.7)" text-anchor="middle" letter-spacing="2">STRAWBERRY</text>
+                <text x="40" y="90" font-size="12" text-anchor="middle" font-family="Arial">🍓</text>
+                <rect x="10" y="94" width="60" height="11" rx="0" fill="rgba(180,20,60,0.4)"/>
+                <text x="40" y="102" font-family="Arial,sans-serif" font-size="5" fill="rgba(255,179,204,0.3)" text-anchor="middle" letter-spacing="1">KIKANU AGRO-FARMS</text>
+                <text x="62" y="102" font-family="Georgia,serif" font-size="8" font-style="italic" fill="rgba(255,179,204,0.07)" text-anchor="middle">k</text>
+              </svg>
+            </div>
+          </div>
+          <div class="product-info">
+            <div class="product-brand">Moo</div>
+            <div class="product-name">Strawberry Milk</div>
+            <div class="product-flavor">Sweet · Fruity · Real Strawberry</div>
+            <div class="product-badges"><span class="p-badge">No Artificial Colours</span><span class="p-badge">Ugandan Origin</span></div>
+          </div>
+          <div class="product-popup">
+            <div class="popup-title">Moo Strawberry</div>
+            <div class="popup-desc">Real strawberry puree blended with our grass-fed whole milk. Vibrant, naturally coloured, made without artificial preservatives. The family favourite.</div>
+            <span class="popup-badge">Real Fruit · No Preservatives</span>
+          </div>
+        </div>
+
+        <!-- ── SIPS MANGO ── -->
+        <div class="product-card reveal" data-pf="sips" role="listitem" tabindex="0">
+          <div class="product-visual" style="background:linear-gradient(145deg,#2a1a00,#5a3a00);">
+            <div class="product-visual-inner">
+              <svg viewBox="0 0 70 130" width="70" height="130" xmlns="http://www.w3.org/2000/svg" aria-label="Sips Mango juice bottle mockup">
+                <path d="M 25 20 Q 15 30 15 55 L 15 105 Q 15 118 35 118 Q 55 118 55 105 L 55 55 Q 55 30 45 20 Z" fill="#c97d00"/>
+                <path d="M 25 20 Q 15 30 15 55 L 15 105 Q 15 118 35 118 Q 55 118 55 105 L 55 55 Q 55 30 45 20 Z" fill="none" stroke="rgba(255,200,50,0.2)" stroke-width="1"/>
+                <rect x="28" y="10" width="14" height="12" rx="2" fill="#a06000"/>
+                <text x="35" y="72" font-family="Georgia,serif" font-size="12" font-weight="700" fill="#fff8e0" text-anchor="middle" font-style="italic">sips</text>
+                <text x="35" y="85" font-family="Arial,sans-serif" font-size="5.5" fill="rgba(255,248,224,0.65)" text-anchor="middle" letter-spacing="1">MANGO</text>
+                <text x="35" y="55" font-size="14" text-anchor="middle" font-family="Arial">🥭</text>
+                <path d="M 33 96 Q 33 103 35 103 Q 37 103 37 96 Q 37 90 35 88 Q 33 90 33 96 Z" fill="rgba(255,248,224,0.3)"/>
+                <text x="49" y="114" font-family="Georgia,serif" font-size="7" font-style="italic" fill="rgba(255,248,224,0.07)" text-anchor="middle">k</text>
+              </svg>
+            </div>
+          </div>
+          <div class="product-info">
+            <div class="product-brand">Sips</div>
+            <div class="product-name">Mango Juice</div>
+            <div class="product-flavor">Cold-Pressed · No Added Sugar · The Pearl</div>
+            <div class="product-badges"><span class="p-badge">Zero-Waste</span><span class="p-badge">Cold-Pressed</span></div>
+          </div>
+          <div class="product-popup">
+            <div class="popup-title">Sips Mango</div>
+            <div class="popup-desc">Cold-pressed from The Pearl's Alphonso mango groves — harvested at peak ripeness, processed within 24 hours. Pure Northern Ugandan mango, nothing else.</div>
+            <span class="popup-badge">Cold-Pressed · Northern Uganda</span>
+          </div>
+        </div>
+
+        <!-- ── SIPS PINEAPPLE ── -->
+        <div class="product-card reveal rd1" data-pf="sips" role="listitem" tabindex="0">
+          <div class="product-visual" style="background:linear-gradient(145deg,#1a2200,#3a4800);">
+            <div class="product-visual-inner">
+              <svg viewBox="0 0 70 130" width="70" height="130" xmlns="http://www.w3.org/2000/svg" aria-label="Sips Pineapple juice bottle mockup">
+                <path d="M 25 20 Q 15 30 15 55 L 15 105 Q 15 118 35 118 Q 55 118 55 105 L 55 55 Q 55 30 45 20 Z" fill="#3a5a00"/>
+                <path d="M 25 20 Q 15 30 15 55 L 15 105 Q 15 118 35 118 Q 55 118 55 105 L 55 55 Q 55 30 45 20 Z" fill="none" stroke="rgba(200,220,50,0.2)" stroke-width="1"/>
+                <rect x="28" y="10" width="14" height="12" rx="2" fill="#2a4000"/>
+                <text x="35" y="72" font-family="Georgia,serif" font-size="12" font-weight="700" fill="#e8f5a0" text-anchor="middle" font-style="italic">sips</text>
+                <text x="35" y="85" font-family="Arial,sans-serif" font-size="5" fill="rgba(232,245,160,0.65)" text-anchor="middle" letter-spacing="1">PINEAPPLE</text>
+                <text x="35" y="55" font-size="14" text-anchor="middle" font-family="Arial">🍍</text>
+                <text x="49" y="114" font-family="Georgia,serif" font-size="7" font-style="italic" fill="rgba(232,245,160,0.07)" text-anchor="middle">k</text>
+              </svg>
+            </div>
+          </div>
+          <div class="product-info">
+            <div class="product-brand">Sips</div>
+            <div class="product-name">Pineapple Juice</div>
+            <div class="product-flavor">Tropical · Tangy · No Preservatives</div>
+            <div class="product-badges"><span class="p-badge">Zero-Waste</span><span class="p-badge">Northern Uganda</span></div>
+          </div>
+          <div class="product-popup">
+            <div class="popup-title">Sips Pineapple</div>
+            <div class="popup-desc">Sweet, tangy Ugandan pineapple — cold-pressed from The Pearl's MD2 pineapple rows. No preservatives, no added sugar. Tropical Uganda in a bottle.</div>
+            <span class="popup-badge">MD2 Variety · Cold-Pressed</span>
+          </div>
+        </div>
+
+        <!-- ── SIPS PASSION ── -->
+        <div class="product-card reveal rd2" data-pf="sips" role="listitem" tabindex="0">
+          <div class="product-visual" style="background:linear-gradient(145deg,#200020,#480048);">
+            <div class="product-visual-inner">
+              <svg viewBox="0 0 70 130" width="70" height="130" xmlns="http://www.w3.org/2000/svg" aria-label="Sips Passion fruit juice bottle mockup">
+                <path d="M 25 20 Q 15 30 15 55 L 15 105 Q 15 118 35 118 Q 55 118 55 105 L 55 55 Q 55 30 45 20 Z" fill="#6a0a6a"/>
+                <path d="M 25 20 Q 15 30 15 55 L 15 105 Q 15 118 35 118 Q 55 118 55 105 L 55 55 Q 55 30 45 20 Z" fill="none" stroke="rgba(220,120,220,0.2)" stroke-width="1"/>
+                <rect x="28" y="10" width="14" height="12" rx="2" fill="#500850"/>
+                <text x="35" y="72" font-family="Georgia,serif" font-size="12" font-weight="700" fill="#f0b0f0" text-anchor="middle" font-style="italic">sips</text>
+                <text x="35" y="85" font-family="Arial,sans-serif" font-size="5" fill="rgba(240,176,240,0.6)" text-anchor="middle" letter-spacing="1">PASSION</text>
+                <text x="35" y="55" font-size="14" text-anchor="middle" font-family="Arial">💜</text>
+                <text x="49" y="114" font-family="Georgia,serif" font-size="7" font-style="italic" fill="rgba(240,176,240,0.07)" text-anchor="middle">k</text>
+              </svg>
+            </div>
+          </div>
+          <div class="product-info">
+            <div class="product-brand">Sips</div>
+            <div class="product-name">Passion Fruit Juice</div>
+            <div class="product-flavor">Exotic · Tart · Vitamin-Rich</div>
+            <div class="product-badges"><span class="p-badge">Zero-Waste</span><span class="p-badge">Cold-Pressed</span></div>
+          </div>
+          <div class="product-popup">
+            <div class="popup-title">Sips Passion</div>
+            <div class="popup-desc">Uganda's finest passion fruit — tart, aromatic, extraordinarily flavourful. Cold-pressed at The Pearl and bottled within 24 hours of harvest. Nothing artificial, ever.</div>
+            <span class="popup-badge">Passion Fruit · Uganda</span>
+          </div>
+        </div>
+
+        <!-- ── SIPS APPLE ── -->
+        <div class="product-card reveal rd3" data-pf="sips" role="listitem" tabindex="0">
+          <div class="product-visual" style="background:linear-gradient(145deg,#0e2a08,#1e5010);">
+            <div class="product-visual-inner">
+              <svg viewBox="0 0 70 130" width="70" height="130" xmlns="http://www.w3.org/2000/svg" aria-label="Sips Apple juice bottle mockup">
+                <path d="M 25 20 Q 15 30 15 55 L 15 105 Q 15 118 35 118 Q 55 118 55 105 L 55 55 Q 55 30 45 20 Z" fill="#286e14"/>
+                <path d="M 25 20 Q 15 30 15 55 L 15 105 Q 15 118 35 118 Q 55 118 55 105 L 55 55 Q 55 30 45 20 Z" fill="none" stroke="rgba(160,240,100,0.2)" stroke-width="1"/>
+                <rect x="28" y="10" width="14" height="12" rx="2" fill="#1a4e0a"/>
+                <text x="35" y="72" font-family="Georgia,serif" font-size="12" font-weight="700" fill="#c8f5a0" text-anchor="middle" font-style="italic">sips</text>
+                <text x="35" y="85" font-family="Arial,sans-serif" font-size="5" fill="rgba(200,245,160,0.65)" text-anchor="middle" letter-spacing="1">APPLE</text>
+                <text x="35" y="55" font-size="14" text-anchor="middle" font-family="Arial">🍏</text>
+                <path d="M 33 96 Q 33 103 35 103 Q 37 103 37 96 Q 37 90 35 88 Q 33 90 33 96 Z" fill="rgba(200,245,160,0.2)"/>
+                <text x="49" y="114" font-family="Georgia,serif" font-size="7" font-style="italic" fill="rgba(200,245,160,0.07)" text-anchor="middle">k</text>
+              </svg>
+            </div>
+          </div>
+          <div class="product-info">
+            <div class="product-brand">Sips</div>
+            <div class="product-name">Apple Juice</div>
+            <div class="product-flavor">Crisp · Sweet · Cold-Pressed</div>
+            <div class="product-badges"><span class="p-badge">Zero-Waste</span><span class="p-badge">No Added Sugar</span></div>
+          </div>
+          <div class="product-popup">
+            <div class="popup-title">Sips Apple</div>
+            <div class="popup-desc">Crisp, clean cold-pressed apple juice from The Pearl's highland orchards. Naturally sweet, perfectly balanced — refreshing simplicity at its finest. No preservatives.</div>
+            <span class="popup-badge">Cold-Pressed · No Preservatives</span>
+          </div>
+        </div>
+
+        <!-- ── CAFRICA COFFEE ── -->
+        <div class="product-card reveal rd3" data-pf="cafrica" role="listitem" tabindex="0">
+          <div class="product-visual" style="background:linear-gradient(145deg,#0a0500,#2a1800);">
+            <div class="product-visual-inner">
+              <svg viewBox="0 0 90 120" width="90" height="120" xmlns="http://www.w3.org/2000/svg" aria-label="Cafrica single-origin coffee bag mockup">
+                <rect x="8" y="18" width="74" height="88" rx="4" fill="#1a0c04"/>
+                <rect x="8" y="18" width="74" height="88" rx="4" fill="none" stroke="rgba(201,168,76,0.35)" stroke-width="1.5"/>
+                <polygon points="45,28 55,38 45,48 35,38" fill="none" stroke="rgba(201,168,76,0.25)" stroke-width="1"/>
+                <polygon points="45,28 55,38 45,48 35,38" fill="rgba(201,168,76,0.05)"/>
+                <rect x="8" y="86" width="74" height="20" rx="0" fill="rgba(201,168,76,0.12)"/>
+                <text x="45" y="66" font-family="Georgia,serif" font-size="14" font-weight="700" fill="#c9a84c" text-anchor="middle" letter-spacing="1">CAFRICA</text>
+                <text x="45" y="78" font-family="Arial,sans-serif" font-size="5" fill="rgba(201,168,76,0.55)" text-anchor="middle" letter-spacing="2">SINGLE ORIGIN</text>
+                <text x="45" y="97" font-family="Arial,sans-serif" font-size="5" fill="rgba(201,168,76,0.4)" text-anchor="middle" letter-spacing="1">ITUNGO RANCH · SW UGANDA</text>
+                <rect x="25" y="10" width="40" height="10" rx="2" fill="#120800"/>
+                <rect x="25" y="10" width="40" height="10" rx="2" fill="none" stroke="rgba(201,168,76,0.2)"/>
+                <text x="72" y="97" font-family="Georgia,serif" font-size="8" font-style="italic" fill="rgba(201,168,76,0.07)" text-anchor="middle">k</text>
+              </svg>
+            </div>
+          </div>
+          <div class="product-info">
+            <div class="product-brand">Cafrica</div>
+            <div class="product-name">Single-Origin Coffee</div>
+            <div class="product-flavor">Itungo Arabica · SW Uganda Highlands</div>
+            <div class="product-badges"><span class="p-badge">Traceable</span><span class="p-badge">Hand-Picked</span><span class="p-badge">Copyrighted™</span></div>
+          </div>
+          <div class="product-popup">
+            <div class="popup-title">Cafrica Coffee</div>
+            <div class="popup-desc">Single-origin arabica from Itungo Ranch's highland groves. Shade-grown, hand-picked, wet-processed. Every bag carries a harvest lot number traceable to specific Itungo field blocks.</div>
+            <span class="popup-badge">Lot-Traceable · SW Uganda</span>
+          </div>
+        </div>
+
+        <!-- ── CAFRICA DARK ROAST ── -->
+        <div class="product-card reveal rd4" data-pf="cafrica" role="listitem" tabindex="0">
+          <div class="product-visual" style="background:linear-gradient(145deg,#060300,#180900);">
+            <div class="product-visual-inner">
+              <svg viewBox="0 0 90 120" width="90" height="120" xmlns="http://www.w3.org/2000/svg" aria-label="Cafrica Dark Roast coffee bag mockup">
+                <rect x="8" y="18" width="74" height="88" rx="4" fill="#100800"/>
+                <rect x="8" y="18" width="74" height="88" rx="4" fill="none" stroke="rgba(139,105,20,0.3)" stroke-width="1.5"/>
+                <polygon points="45,28 55,38 45,48 35,38" fill="none" stroke="rgba(139,105,20,0.2)" stroke-width="1"/>
+                <polygon points="45,28 55,38 45,48 35,38" fill="rgba(139,105,20,0.04)"/>
+                <rect x="8" y="86" width="74" height="20" rx="0" fill="rgba(139,105,20,0.10)"/>
+                <text x="45" y="66" font-family="Georgia,serif" font-size="14" font-weight="700" fill="#8b6914" text-anchor="middle" letter-spacing="1">CAFRICA</text>
+                <text x="45" y="78" font-family="Arial,sans-serif" font-size="5" fill="rgba(139,105,20,0.55)" text-anchor="middle" letter-spacing="2">DARK ROAST</text>
+                <text x="45" y="97" font-family="Arial,sans-serif" font-size="5" fill="rgba(139,105,20,0.4)" text-anchor="middle" letter-spacing="1">ITUNGO HIGHLAND BLEND</text>
+                <rect x="25" y="10" width="40" height="10" rx="2" fill="#0a0500"/>
+                <rect x="25" y="10" width="40" height="10" rx="2" fill="none" stroke="rgba(139,105,20,0.18)"/>
+                <text x="72" y="97" font-family="Georgia,serif" font-size="8" font-style="italic" fill="rgba(139,105,20,0.07)" text-anchor="middle">k</text>
+              </svg>
+            </div>
+          </div>
+          <div class="product-info">
+            <div class="product-brand">Cafrica</div>
+            <div class="product-name">Dark Roast Blend</div>
+            <div class="product-flavor">Itungo Highland Blend · Bold &amp; Smoky</div>
+            <div class="product-badges"><span class="p-badge">Traceable</span><span class="p-badge">Artisan Roast</span><span class="p-badge">Copyrighted™</span></div>
+          </div>
+          <div class="product-popup">
+            <div class="popup-title">Cafrica Dark Roast</div>
+            <div class="popup-desc">A bold, deeply smoky blend of Itungo arabica roasted to a rich dark profile. Thick crema, notes of dark chocolate and cedar. Uganda's most characterful cup.</div>
+            <span class="popup-badge">Dark Roast · Highland Blend</span>
+          </div>
+        </div>
+
+        <!-- ── KASHU NATURAL ── -->
+        <div class="product-card reveal" data-pf="kashu" role="listitem" tabindex="0">
+          <div class="product-visual" style="background:linear-gradient(145deg,#1a0f00,#3a2500);">
+            <div class="product-visual-inner">
+              <svg viewBox="0 0 90 120" width="90" height="120" xmlns="http://www.w3.org/2000/svg" aria-label="Kashu premium cashew pouch mockup">
+                <rect x="8" y="15" width="74" height="95" rx="6" fill="#2a1800"/>
+                <rect x="8" y="15" width="74" height="95" rx="6" fill="none" stroke="rgba(180,130,50,0.3)" stroke-width="1.5"/>
+                <circle cx="45" cy="38" r="16" fill="none" stroke="rgba(180,130,50,0.15)" stroke-width="1"/>
+                <circle cx="45" cy="38" r="10" fill="rgba(180,130,50,0.07)"/>
+                <rect x="8" y="88" width="74" height="22" rx="0" fill="rgba(180,130,50,0.1)"/>
+                <text x="45" y="65" font-family="Georgia,serif" font-size="16" font-weight="700" fill="#b48232" text-anchor="middle" letter-spacing="1">KASHU</text>
+                <text x="45" y="77" font-family="Arial,sans-serif" font-size="5" fill="rgba(180,130,50,0.5)" text-anchor="middle" letter-spacing="2">PREMIUM CASHEWS</text>
+                <text x="45" y="99" font-family="Arial,sans-serif" font-size="4.5" fill="rgba(180,130,50,0.35)" text-anchor="middle" letter-spacing="1">ITUNGO RANCH · SW UGANDA</text>
+                <text x="45" y="38" font-size="14" text-anchor="middle" font-family="Arial" dominant-baseline="middle">🥜</text>
+                <text x="72" y="99" font-family="Georgia,serif" font-size="8" font-style="italic" fill="rgba(180,130,50,0.07)" text-anchor="middle">k</text>
+              </svg>
+            </div>
+          </div>
+          <div class="product-info">
+            <div class="product-brand">Kashu</div>
+            <div class="product-name">Premium Natural Cashews</div>
+            <div class="product-flavor">Dry-Roasted · Itungo Ranch · SW Uganda</div>
+            <div class="product-badges"><span class="p-badge">QR Traceable</span><span class="p-badge">Copyrighted™</span></div>
+          </div>
+          <div class="product-popup">
+            <div class="popup-title">Kashu Natural</div>
+            <div class="popup-desc">Premium dry-roasted cashews from Itungo Ranch's agroforestry groves. Each pouch carries a QR code linking to the harvest season, drying protocol, and roast profile.</div>
+            <span class="popup-badge">QR Traceable · SW Uganda</span>
+          </div>
+        </div>
+
+        <!-- ── KASHU SPICED ── -->
+        <div class="product-card reveal rd1" data-pf="kashu" role="listitem" tabindex="0">
+          <div class="product-visual" style="background:linear-gradient(145deg,#1a0808,#361010);">
+            <div class="product-visual-inner">
+              <svg viewBox="0 0 90 120" width="90" height="120" xmlns="http://www.w3.org/2000/svg" aria-label="Kashu Spiced cashew pouch mockup">
+                <rect x="8" y="15" width="74" height="95" rx="6" fill="#2a1010"/>
+                <rect x="8" y="15" width="74" height="95" rx="6" fill="none" stroke="rgba(192,80,32,0.3)" stroke-width="1.5"/>
+                <circle cx="45" cy="38" r="16" fill="none" stroke="rgba(192,80,32,0.15)" stroke-width="1"/>
+                <circle cx="45" cy="38" r="10" fill="rgba(192,80,32,0.07)"/>
+                <rect x="8" y="88" width="74" height="22" rx="0" fill="rgba(192,80,32,0.1)"/>
+                <text x="45" y="65" font-family="Georgia,serif" font-size="16" font-weight="700" fill="#c05020" text-anchor="middle" letter-spacing="1">KASHU</text>
+                <text x="45" y="77" font-family="Arial,sans-serif" font-size="5" fill="rgba(192,80,32,0.55)" text-anchor="middle" letter-spacing="2">SPICED CASHEWS</text>
+                <text x="45" y="99" font-family="Arial,sans-serif" font-size="4.5" fill="rgba(192,80,32,0.35)" text-anchor="middle" letter-spacing="1">CHILLI · LIME · ITUNGO</text>
+                <text x="45" y="38" font-size="14" text-anchor="middle" font-family="Arial" dominant-baseline="middle">🌶️</text>
+                <text x="72" y="99" font-family="Georgia,serif" font-size="8" font-style="italic" fill="rgba(192,80,32,0.07)" text-anchor="middle">k</text>
+              </svg>
+            </div>
+          </div>
+          <div class="product-info">
+            <div class="product-brand">Kashu</div>
+            <div class="product-name">Spiced Cashews</div>
+            <div class="product-flavor">Chilli &amp; Lime · Bold · Artisan</div>
+            <div class="product-badges"><span class="p-badge">QR Traceable</span><span class="p-badge">Artisan Spice</span></div>
+          </div>
+          <div class="product-popup">
+            <div class="popup-title">Kashu Spiced</div>
+            <div class="popup-desc">Itungo's premium cashews seasoned with East African chilli and fresh lime. A bold, artisan snack that carries the heat and brightness of Ugandan terroir.</div>
+            <span class="popup-badge">Chilli &amp; Lime · Itungo Ranch</span>
+          </div>
+        </div>
+
+      </div>/div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- ================================================================
+     SUSTAINABILITY & IMPACT
+================================================================ -->
+<section id="sustainability" aria-labelledby="sustain-title">
+  <div class="inner" style="padding-top:7rem;padding-bottom:7rem;">
+    <p class="section-label reveal">Regenerative Impact</p>
+    <h2 class="section-title reveal rd1" id="sustain-title">
+      Farming that gives<br><em>back more than it takes.</em>
+    </h2>
+    <div class="sustain-grid">
+      <div>
+        <div class="impact-cards reveal rd1">
+          <div class="impact-card">
+            <span class="impact-icon">🌱</span>
+            <span class="impact-num">+40%</span>
+            <div class="impact-title">Soil Carbon Recovery</div>
+            <p class="impact-desc">Measured across all three estates since initiating regenerative practices — soil organic matter increasing annually through holistic grazing, cover cropping, and compost application.</p>
+          </div>
+          <div class="impact-card">
+            <span class="impact-icon">💧</span>
+            <span class="impact-num">35%</span>
+            <div class="impact-title">Water Use Reduction</div>
+            <p class="impact-desc">Through precision drip irrigation at The Pearl, riparian buffer restoration at The Emerald, and biodigester water recycling systems installed across all processing facilities.</p>
+          </div>
+          <div class="impact-card">
+            <span class="impact-icon">👥</span>
+            <span class="impact-num">200+</span>
+            <div class="impact-title">Community Jobs Created</div>
+            <p class="impact-desc">Direct permanent employment across farming, processing, and logistics operations — with living wages, health coverage, and farmer training programmes for surrounding communities.</p>
+          </div>
+          <div class="impact-card">
+            <span class="impact-icon">🦋</span>
+            <span class="impact-num">×3</span>
+            <div class="impact-title">Biodiversity Index</div>
+            <p class="impact-desc">Pollinators, birds, and soil microorganism diversity have tripled since establishing regenerative corridors and eliminating synthetic pesticides and herbicides across all estate operations.</p>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="timeline-wrap reveal rd2">
+          <h3 class="timeline-title">From Soil to Shelf</h3>
+          <div class="tl-entry">
+            <div class="tl-dot">🌱</div>
+            <div class="tl-content">
+              <div class="tl-step">Step 01</div>
+              <div class="tl-label">Regenerative Cultivation</div>
+              <p class="tl-desc">Holistic grazing, agroforestry systems, and cover cropping rebuild soil health and ecosystem function across all three estates — production starts with the health of the land, not the yield targets.</p>
+            </div>
+          </div>
+          <div class="tl-entry">
+            <div class="tl-dot">🌾</div>
+            <div class="tl-content">
+              <div class="tl-step">Step 02</div>
+              <div class="tl-label">Ethical Harvest</div>
+              <p class="tl-desc">Hand-picking for coffee and cashews; selective fruit harvesting at peak ripeness; humane milking protocols for dairy — every harvest decision prioritises quality over speed and animal/plant welfare over volume.</p>
+            </div>
+          </div>
+          <div class="tl-entry">
+            <div class="tl-dot">🏭</div>
+            <div class="tl-content">
+              <div class="tl-step">Step 03</div>
+              <div class="tl-label">On-Farm Value Addition</div>
+              <p class="tl-desc">Processing at source — our on-farm factories for dairy, juice, coffee, and cashews capture maximum value in Uganda, minimise post-harvest losses, and ensure cold-chain integrity from production to product.</p>
+            </div>
+          </div>
+          <div class="tl-entry">
+            <div class="tl-dot">📦</div>
+            <div class="tl-content">
+              <div class="tl-step">Step 04</div>
+              <div class="tl-label">Traceable Packaging</div>
+              <p class="tl-desc">Every product is lot-coded and QR-traceable to estate, harvest date, and processing batch. Packaging is sustainably sourced; all production waste is composted or biodigested back into the farm system.</p>
+            </div>
+          </div>
+          <div class="tl-entry">
+            <div class="tl-dot">🛒</div>
+            <div class="tl-content">
+              <div class="tl-step">Step 05</div>
+              <div class="tl-label">Premium Shelf</div>
+              <p class="tl-desc">Moo, Sips, Cafrica, and Kashu reach retail and foodservice channels carrying the full story of their origin — enabling conscious consumers to buy Ugandan with confidence, traceability, and pride.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- ================================================================
+     INVEST / CONTACT
+================================================================ -->
+<section id="invest" aria-labelledby="invest-title">
+  <div style="padding:7rem 0;background:var(--obsidian-2);">
+    <div class="inner">
+      <div class="invest-grid">
+        <div>
+          <p class="section-label reveal">Partner With Us</p>
+          <h2 class="section-title reveal rd1" id="invest-title">
+            Invest in<br><em>regenerative futures.</em>
+          </h2>
+          <p class="body-text reveal rd2" style="margin-bottom:2rem;">
+            Kikanu Agro-Farms offers a compelling entry point for investors who understand that the next generation of premium food brands will be built on environmental and social credibility, not just yield. We welcome conversations with strategic investors, development finance institutions, impact funds, and agribusiness partners.
+          </p>
+          <div class="invest-info reveal rd3">
+            <div class="ii-item">
+              <h5>Investment Enquiries</h5>
+              <p><a href="/cdn-cgi/l/email-protection#f49593869bb49f9d9f959a81da979b99"><span class="__cf_email__" data-cfemail="8aebedf8e5cae1e3e1ebe4ffa4e9e5e7">[email&#160;protected]</span></a></p>
+            </div>
+            <div class="ii-item">
+              <h5>Group Parent</h5>
+              <p><a href="./index.html">Kikanu Group — kikanu.com</a></p>
+            </div>
+            <div class="ii-item">
+              <h5>Headquarters</h5>
+              <p>Kampala, Uganda · Estates across Western, Northern &amp; South-Western Uganda</p>
+            </div>
+          </div>
+          <!-- Farm tour card -->
+          <div class="tour-card reveal rd4">
+            <h4>🌿 Farm Tour &amp; Visitor Experience</h4>
+            <p>Experience regenerative agriculture first-hand. We offer curated estate tours for investors, institutional partners, and agribusiness professionals — combining on-farm immersion with detailed operational briefings. <!-- Expand with full booking form in future iteration --></p>
+            <a href="#invest-form" class="btn-outline" style="align-self:flex-start;">
+              Request a Tour
+              <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div id="invest-form" class="reveal rd2">
+          <div style="display:flex;gap:.8rem;margin-bottom:1.5rem;flex-wrap:wrap;">
+            <span class="secure-badge">✓ Secure &amp; Impactful Investment</span>
+            <span class="secure-badge">✓ Ugandan Registered</span>
+          </div>
+          <form class="invest-form" onsubmit="handleInvest(event)" aria-label="Investment enquiry form">
+            <div class="form-row">
+              <input class="f-input" type="text" placeholder="Full Name" required aria-label="Full name" autocomplete="name"/>
+              <input class="f-input" type="email" placeholder="Email Address" required aria-label="Email" autocomplete="email"/>
+            </div>
+            <div class="form-row">
+              <input class="f-input" type="text" placeholder="Organisation" aria-label="Organisation"/>
+              <input class="f-input" type="tel" placeholder="Phone (optional)" aria-label="Phone"/>
+            </div>
+            <select class="f-input f-select" aria-label="Area of interest">
+              <option value="" disabled selected>Area of Interest</option>
+              <option>Dairy Investment — The Emerald</option>
+              <option>Fruit &amp; Juice Investment — The Pearl</option>
+              <option>Coffee &amp; Cashew Investment — Itungo Ranch</option>
+              <option>Product Distribution Partnership</option>
+              <option>Farm Tour / Visit</option>
+              <option>General Agribusiness Partnership</option>
+            </select>
+            <textarea class="f-textarea" placeholder="Tell us about your investment thesis or partnership interest..." aria-label="Message"></textarea>
+            <div style="display:flex;align-items:center;gap:1.4rem;flex-wrap:wrap;">
+              <button class="btn-gold" type="submit">
+                Submit Enquiry
+                <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              </button>
+              <p style="font-size:.65rem;color:var(--ivory-dim);opacity:.5;line-height:1.6;">Responses within 2 business days. All communications confidential.</p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     FOOTER
+================================================================ -->
+
+<!-- Footer injected by fetch -->
+<div id="footer-container"></div>
+
+<!-- ================================================================
+     PAGE-SPECIFIC JAVASCRIPT
+================================================================ -->
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+
+  /* ================================================================
+     KIKANU AGRO-FARMS — PAGE-SPECIFIC JAVASCRIPT
+     Shared logic (theme, nav, progress bar, reveal, cursor, ripple)
+     is handled by js/main.js (deferred).
+     Note: Agro-Farms uses id="cd"/"cr" for cursor elements;
+     main.js targets both class="cursor-dot"|#cd and class="cursor-ring"|#cr.
+  ================================================================ */
+
+  /* ── ESTATE TABS ─────────────────────────────────────────── */
+  function switchTab(btn, estate) {
+    const tabs = btn.parentElement.querySelectorAll('.etab');
+    const idx  = Array.from(tabs).indexOf(btn);
+    tabs.forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    const prefix = estate + '-tab-';
+    for (let i = 0; i < 4; i++) {
+      const tc = document.getElementById(prefix + i);
+      if (tc) tc.classList.remove('active');
+    }
+    const target = document.getElementById(prefix + idx);
+    if (target) target.classList.add('active');
+  }
+
+  /* ── MAP ESTATE HIGHLIGHT ────────────────────────────────── */
+  function highlightEstate(id) {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({behavior:'smooth', block:'center'});
+  }
+
+  /* ── LEAF PARTICLES ──────────────────────────────────────── */
+  const leafContainer = document.getElementById('leaves-container');
+  const leafEmojis    = ['\u{1F343}','\u{1F33F}','\u2618\uFE0F','\u{1F340}'];
+  function spawnLeaf() {
+    if (!leafContainer) return;
+    const leaf = document.createElement('div');
+    leaf.className = 'leaf-particle';
+    leaf.textContent = leafEmojis[Math.floor(Math.random() * leafEmojis.length)];
+    leaf.style.cssText = `left:${Math.random()*100}vw;bottom:-40px;font-size:${10+Math.random()*14}px;animation-duration:${12+Math.random()*12}s;animation-delay:${Math.random()*4}s;`;
+    leafContainer.appendChild(leaf);
+    setTimeout(() => leaf.remove(), 28000);
+  }
+  setInterval(spawnLeaf, 3500);
+  for (let i = 0; i < 4; i++) setTimeout(spawnLeaf, i * 1200);
+
+  /* ── INVEST FORM handler ─────────────────────────────────── */
+  function handleInvest(e) {
+    e.preventDefault();
+    const form   = e.target;
+    const inputs = form.querySelectorAll('input,select,textarea');
+    let body = 'Kikanu Agro-Farms \u2014 Investment Enquiry\n\n';
+    inputs.forEach(inp => {
+      if (inp.type === 'submit' || !inp.value) return;
+      const label = inp.placeholder || inp.getAttribute('aria-label') || inp.name || inp.id || 'Field';
+      body += label + ': ' + inp.value + '\n';
+    });
+    const mailto = 'mailto:agro@kikanu.com?subject='
+      + encodeURIComponent('Kikanu Agro-Farms \u2014 Investment Enquiry')
+      + '&body=' + encodeURIComponent(body);
+    window.location.href = mailto;
+    const btn = form.querySelector('button[type="submit"]');
+    if (btn) {
+      btn.setAttribute('data-orig', btn.textContent);
+      btn.textContent = 'Opening email client...';
+      btn.style.opacity = '.7';
+      setTimeout(() => { btn.textContent = 'Sent \u2713'; btn.style.opacity = '1'; }, 2500);
+    }
+  }
+
+  /* ── SECTION TITLE WIPE-IN ───────────────────────────────── */
+  const titleObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('wipe-in'); titleObs.unobserve(e.target); }
+    });
+  }, {threshold:0.2});
+  document.querySelectorAll('.section-title').forEach(el => titleObs.observe(el));
+
+  /* ── TIMELINE STAGGER ────────────────────────────────────── */
+  const tlObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const wrap    = e.target.closest('.timeline-wrap');
+        const entries2 = wrap ? wrap.querySelectorAll('.tl-entry') : [e.target];
+        entries2.forEach((el, i) => setTimeout(() => el.classList.add('tl-visible'), i * 120));
+        tlObs.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.15});
+  document.querySelectorAll('.timeline-wrap').forEach(el => tlObs.observe(el));
+
+  /* ── ANIMATED STAT COUNTERS ──────────────────────────────── */
+  function animateCounter(el, target, duration) {
+    if (isNaN(parseInt(target))) return;
+    const suffix = target.toString().replace(/[0-9]/g,'');
+    const num    = parseInt(target);
+    const start  = performance.now();
+    function step(now) {
+      const progress = Math.min((now - start) / duration, 1);
+      const ease = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.round(ease * num) + suffix;
+      if (progress < 1) requestAnimationFrame(step);
+      else el.textContent = target;
+    }
+    requestAnimationFrame(step);
+  }
+  const statObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('.a-stat-num, .metric-num, .impact-num').forEach(el => {
+          animateCounter(el, el.textContent.trim(), 1400);
+        });
+        statObs.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.3});
+  document.querySelectorAll('.agro-stats, .metrics-row, .impact-cards').forEach(el => statObs.observe(el));
+
+  /* ── HERO PARALLAX ───────────────────────────────────────── */
+  window.addEventListener('scroll', () => {
+    const hero = document.getElementById('hero');
+    if (!hero) return;
+    const scrolled = window.scrollY;
+    if (scrolled < window.innerHeight) {
+      hero.style.backgroundPositionY = (scrolled * 0.3) + 'px';
+      const lockup   = hero.querySelector('.hero-lockup');
+      const headline = hero.querySelector('.hero-headline');
+      if (lockup)   lockup.style.transform   = `translateY(${scrolled * 0.12}px)`;
+      if (headline) headline.style.transform = `translateY(${scrolled * 0.08}px)`;
+    }
+  }, {passive:true});
+
+  /* ── OVERVIEW QUOTE REVEAL ───────────────────────────────── */
+  const quoteObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); quoteObs.unobserve(e.target); }
+    });
+  }, {threshold:0.3});
+  document.querySelectorAll('.overview-quote').forEach(el => quoteObs.observe(el));
+
+  /* ── PRODUCT CARD FILTER — smooth fade ───────────────────── */
+  document.querySelectorAll('.pf-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.pf-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.pf;
+      document.querySelectorAll('.product-card').forEach(card => {
+        if (filter !== 'all' && card.dataset.pf !== filter) {
+          card.style.opacity = '0';
+          card.style.transform = 'translateY(8px) scale(0.97)';
+          setTimeout(() => { card.classList.add('hidden'); card.style.opacity=''; card.style.transform=''; }, 220);
+        } else {
+          card.classList.remove('hidden');
+          card.style.opacity = '0';
+          card.style.transform = 'translateY(8px) scale(0.97)';
+          setTimeout(() => { card.style.opacity='1'; card.style.transform='translateY(0) scale(1)'; }, 30);
+          setTimeout(() => { card.style.opacity=''; card.style.transform=''; }, 460);
+        }
+      });
+    });
+  });
+
+  /* ── ESTATE ENTRANCE HIGHLIGHT ───────────────────────────── */
+  const estateObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const badge = e.target.querySelector('.estate-badge');
+        if (badge) {
+          badge.style.transition = 'background 0.5s, box-shadow 0.5s';
+          badge.style.background = 'rgba(90,138,69,0.32)';
+          badge.style.boxShadow  = '0 0 16px rgba(90,138,69,0.22)';
+          setTimeout(() => { badge.style.background=''; badge.style.boxShadow=''; }, 1200);
+        }
+        estateObs.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.25});
+  document.querySelectorAll('.estate-section').forEach(el => estateObs.observe(el));
+
+</script>
+
+
+<!-- ================================================================
+     HEADER + FOOTER INJECTION
+================================================================ -->
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    fetch('./header.html')
+      .then(function(r) { return r.text(); })
+      .then(function(html) {
+        document.getElementById('header-container').innerHTM
