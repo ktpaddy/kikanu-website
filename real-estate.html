@@ -1,0 +1,1445 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-page="real-estate">
+<head>
+  <!-- Anti-flash: real estate defaults light; respects saved preference -->
+  <script>
+    (function(){
+      var t = localStorage.getItem('kikanu-theme');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+      /* no else — html already has data-theme="light" */
+    })();
+  </script>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kikanu Real Estate | Luxury Developments in Kampala &amp; Nairobi Expansion</title>
+  <meta name="description" content="Kikanu Real Estate — premium residential developments, strategic hospitality investments, and expert property management across Uganda and beyond."/>
+  <meta property="og:title" content="Kikanu Real Estate"/>
+  <meta property="og:url" content="https://www.kikanu.com/real-estate"/>
+  <!-- Schema.org -->
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"RealEstateAgent","name":"Kikanu Real Estate","url":"https://www.kikanu.com/real-estate","description":"Premium residential developments, Airbnb management, boutique hospitality, and full property management in Uganda and Kenya.","areaServed":[{"@type":"City","name":"Kampala"},{"@type":"City","name":"Nairobi"}]}
+  </script>
+  <!-- Fonts: DM Serif Display is the primary display face for this page -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Syne:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet"/>
+  <!-- Shared design system -->
+  <link rel="stylesheet" href="./css/main.css"/>
+  <!-- Page-specific styles -->
+  <style>
+
+    /* ================================================================
+       KIKANU REAL ESTATE — PAGE-SPECIFIC STYLES
+       Theme: Warm Architectural Vellum (light-first)
+       Shared tokens/nav/footer/reveal/marquee live in css/main.css.
+       Only Real-Estate-unique rules here.
+    ================================================================ */
+
+    /* ── Real Estate palette — uses --bg/--ink/--slate vars ──── */
+    :root {
+      --bg:           #F7F3EC;
+      --bg-2:         #F0EBE1;
+      --bg-3:         #E8E1D5;
+      --bg-4:         #DDD5C6;
+      --ink:          #1C1A17;
+      --ink-mid:      rgba(28,26,23,0.65);
+      --ink-faint:    rgba(28,26,23,0.12);
+      --ink-ghost:    rgba(28,26,23,0.06);
+      --gold:         #B8963E;
+      --gold-light:   #D4AF6A;
+      --gold-dim:     rgba(184,150,62,0.14);
+      --slate:        #4A5568;
+      --slate-light:  #718096;
+      --slate-dim:    rgba(74,85,104,0.12);
+      --border:       rgba(184,150,62,0.22);
+      --border-faint: rgba(28,26,23,0.09);
+      --serif:        'DM Serif Display', Georgia, serif;
+      --italic:       'Cormorant Garamond', Georgia, serif;
+      --sans:         'Syne', sans-serif;
+      --transition:   0.45s cubic-bezier(0.16,1,0.3,1);
+      --fast:         0.22s ease;
+      --shadow:       0 4px 32px rgba(28,26,23,0.10);
+      --shadow-gold:  0 8px 48px rgba(184,150,62,0.18);
+      --shadow-deep:  0 24px 80px rgba(28,26,23,0.18);
+    }
+    [data-theme="dark"] {
+      --bg:           #0f0e0c;
+      --bg-2:         #161410;
+      --bg-3:         #1e1b16;
+      --bg-4:         #28241e;
+      --ink:          #F7F3EC;
+      --ink-mid:      rgba(247,243,236,0.62);
+      --ink-faint:    rgba(247,243,236,0.10);
+      --ink-ghost:    rgba(247,243,236,0.05);
+      --gold:         #c9a84c;
+      --gold-light:   #e4c97e;
+      --gold-dim:     rgba(201,168,76,0.15);
+      --slate:        #94a3b8;
+      --slate-light:  #cbd5e1;
+      --slate-dim:    rgba(148,163,184,0.12);
+      --border:       rgba(201,168,76,0.18);
+      --border-faint: rgba(247,243,236,0.07);
+      --shadow:       0 4px 32px rgba(0,0,0,0.4);
+      --shadow-gold:  0 8px 48px rgba(201,168,76,0.12);
+      --shadow-deep:  0 24px 80px rgba(0,0,0,0.7);
+    }
+
+    /* ── Body: use --bg/--ink instead of main.css --obsidian/--ivory ── */
+    body { background:var(--bg); color:var(--ink); }
+    /* Subtle paper texture (overrides main.css grain) */
+    body::before {
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      opacity:0.3;
+    }
+
+    /* ── RE-specific section-title colour uses --ink not --ivory ── */
+    .section-title { color:var(--ink); }
+    .body-text { color:var(--ink-mid); }
+
+    /* ── RE-specific buttons ─────────────────────────────────── */
+    .btn-ink {
+      display:inline-flex; align-items:center; gap:.65rem;
+      padding:.9rem 2.2rem; background:var(--ink); color:var(--bg);
+      font-family:var(--sans); font-size:.68rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase;
+      border:none; cursor:pointer; position:relative; overflow:hidden;
+      transition:background var(--fast), transform var(--fast), box-shadow var(--fast);
+    }
+    .btn-ink:hover { background:var(--gold); transform:translateY(-2px); box-shadow:var(--shadow-gold); }
+    .btn-gold {
+      display:inline-flex; align-items:center; gap:.65rem;
+      padding:.9rem 2.2rem; background:var(--gold); color:var(--bg);
+      font-family:var(--sans); font-size:.68rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase;
+      border:none; cursor:pointer; position:relative; overflow:hidden;
+      transition:background var(--fast), transform var(--fast);
+    }
+    .btn-gold:hover { background:var(--gold-light); transform:translateY(-2px); }
+
+    /* ── RE cursor classes (uses .cd/.cr not #cd/#cr) ────────── */
+    .cd { position:fixed; width:7px; height:7px; border-radius:50%; background:var(--gold); pointer-events:none; z-index:9998; transform:translate(-50%,-50%); opacity:0; transition:opacity .3s; }
+    .cr { position:fixed; width:36px; height:36px; border-radius:50%; border:1px solid rgba(184,150,62,.4); pointer-events:none; z-index:9997; transform:translate(-50%,-50%); transition:all .15s ease; opacity:0; }
+    body:hover .cd, body:hover .cr { opacity:1; }
+    @media(hover:none){ .cd,.cr{display:none;} }
+
+    /* ── Progress bar (RE uses id=pb not #progress-bar) ─────── */
+    #pb { position:fixed; top:0; left:0; height:2px; background:linear-gradient(90deg,var(--gold),var(--gold-light)); z-index:200; width:0%; transition:width .1s linear; }
+
+    /* ── Nav (RE uses --ink/--bg colours not --ivory/--obsidian) */
+    nav#navbar.scrolled {
+      background:rgba(247,243,236,.94);
+    }
+    [data-theme="dark"] nav#navbar.scrolled { background:rgba(15,14,12,.94); }
+    .nav-logo-mark  { color:var(--ink); }
+    .nav-logo-group { font-family:var(--italic); color:var(--gold); }
+    .nav-links a    { color:var(--ink-mid); }
+    .nav-links a:hover { color:var(--ink); }
+    .nav-ham span   { background:var(--ink); }
+    .nav-mobile     { background:var(--bg); }
+    .nav-mobile a   { color:var(--ink); }
+    .theme-toggle   { background:var(--ink-faint); }
+    /* RE starts light — thumb starts at right (light position) */
+    .theme-thumb { transform:translateX(24px); }
+    [data-theme="dark"] .theme-thumb { transform:translateX(0); }
+
+    /* ── RE marquee (inverted: dark strip on light page) ─────── */
+    .marquee-wrap { background:var(--ink); }
+    [data-theme="dark"] .marquee-wrap { background:var(--bg-4); border-top:1px solid var(--border-faint); border-bottom:1px solid var(--border-faint); }
+    .marquee-item { color:var(--bg); }
+    [data-theme="dark"] .marquee-item { color:var(--ink-mid); }
+    .marquee-sep  { background:var(--gold); }
+    @keyframes marquee{ from{transform:translateX(0)} to{transform:translateX(-50%)} }
+    .marquee-track { animation-name:marquee; animation-duration:28s; }
+
+    /* ── HERO ────────────────────────────────────────────────── */
+    #hero {
+      min-height:100vh; position:relative; overflow:hidden;
+      display:flex; align-items:flex-end; padding-bottom:6rem;
+      background:var(--bg-2);
+    }
+    .hero-diagonal {
+      position:absolute; top:0; right:0; width:45%; height:100%; pointer-events:none;
+      background:linear-gradient(135deg, transparent 55%, var(--bg-3) 55%); z-index:1;
+    }
+    [data-theme="dark"] .hero-diagonal { background:linear-gradient(135deg, transparent 55%, var(--bg-2) 55%); }
+    .hero-ghost-num {
+      position:absolute; right:-0.02em; top:50%; transform:translateY(-50%);
+      font-family:var(--serif); font-size:clamp(16rem,28vw,32rem); font-weight:400;
+      color:transparent; -webkit-text-stroke:1px rgba(184,150,62,0.09);
+      letter-spacing:-0.04em; line-height:1; pointer-events:none; user-select:none; z-index:0;
+      opacity:0; animation:ghostIn 1.5s 0.5s forwards;
+    }
+    @keyframes ghostIn { from{opacity:0;transform:translateY(-45%) scale(0.98)} to{opacity:1;transform:translateY(-50%) scale(1)} }
+    .hero-content { position:relative; z-index:3; padding:0 3rem; max-width:1240px; margin:0 auto; width:100%; }
+    .hero-side-label {
+      position:absolute; left:1.5rem; bottom:10rem; z-index:3;
+      writing-mode:vertical-rl; text-orientation:mixed; transform:rotate(180deg);
+      font-size:.58rem; letter-spacing:.3em; text-transform:uppercase; color:var(--ink-mid); opacity:.55;
+    }
+    .hero-lockup { display:flex; flex-direction:column; gap:.8rem; margin-bottom:2rem; opacity:0; animation:fadeUp 1s .3s forwards; }
+    .hero-k { width:64px; height:auto; display:block; }
+    .hero-wordmark-wrap { display:flex; align-items:center; gap:1rem; }
+    .hero-wm-line  { width:28px; height:1px; background:var(--gold); opacity:.6; }
+    .hero-wordmark { font-family:var(--sans); font-size:.62rem; letter-spacing:.32em; text-transform:uppercase; color:var(--gold); }
+    .hero-eyebrow {
+      display:inline-flex; align-items:center; gap:.8rem;
+      font-size:.62rem; letter-spacing:.28em; text-transform:uppercase; color:var(--gold);
+      opacity:0; animation:fadeUp 1s .5s forwards;
+    }
+    .hero-eyebrow::before,.hero-eyebrow::after { content:''; display:block; width:22px; height:1px; background:var(--gold); opacity:.5; }
+    .hero-headline {
+      font-family:var(--serif); font-size:clamp(3rem,7vw,7.5rem);
+      font-weight:400; line-height:0.98; color:var(--ink);
+      max-width:820px; letter-spacing:-0.02em;
+      opacity:0; animation:fadeUp 1.1s .65s forwards;
+    }
+    .hero-headline em { font-style:italic; color:var(--gold); }
+    .hero-sub { font-size:clamp(.85rem,1.4vw,1rem); color:var(--ink-mid); max-width:520px; line-height:1.88; margin-top:1.5rem; opacity:0; animation:fadeUp 1.1s .82s forwards; }
+    .hero-ctas { display:flex; gap:1rem; flex-wrap:wrap; margin-top:2.5rem; opacity:0; animation:fadeUp 1s 1s forwards; }
+    .hero-trust { display:flex; gap:2.5rem; flex-wrap:wrap; margin-top:3.5rem; border-top:1px solid var(--border-faint); padding-top:2rem; opacity:0; animation:fadeUp 1s 1.2s forwards; }
+    .trust-item { display:flex; align-items:center; gap:.6rem; font-size:.6rem; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-mid); }
+    .trust-dot { width:7px; height:7px; border-radius:50%; background:var(--gold); flex-shrink:0; animation:trustPulse 2.5s ease-in-out infinite; }
+    @keyframes trustPulse { 0%,100%{box-shadow:0 0 0 0 rgba(184,150,62,.5);} 50%{box-shadow:0 0 0 6px rgba(184,150,62,0);} }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+
+    /* ── OVERVIEW ────────────────────────────────────────────── */
+    #overview { padding:7rem 0; background:var(--bg); }
+    .overview-grid { display:grid; grid-template-columns:1fr 1fr; gap:6rem; align-items:center; }
+    .overview-body { font-size:1rem; line-height:1.92; color:var(--ink-mid); margin-bottom:1.3rem; text-align:justify; hyphens:auto; }
+    .overview-body strong { color:var(--ink); }
+    .overview-quote { border-left:2px solid var(--gold); padding-left:1.6rem; margin:2.2rem 0; transition:border-left-width .4s ease, padding-left .4s ease; }
+    .overview-quote:hover { border-left-width:4px; padding-left:1.8rem; }
+    .overview-quote blockquote { font-family:var(--serif); font-size:1.35rem; font-style:italic; line-height:1.5; color:var(--ink); }
+    .overview-quote cite { display:block; margin-top:.7rem; font-size:.6rem; letter-spacing:.2em; text-transform:uppercase; color:var(--gold); font-style:normal; }
+    .arch-stats { display:grid; grid-template-columns:repeat(2,1fr); gap:1px; background:var(--border-faint); }
+    .arch-stat { background:var(--bg-2); padding:2rem 1.8rem; position:relative; overflow:hidden; cursor:default; transition:background var(--fast); }
+    .arch-stat:hover { background:var(--bg-3); }
+    .arch-stat-ghost { position:absolute; right:-.1em; bottom:-.1em; font-family:var(--serif); font-size:5rem; font-weight:400; color:transparent; -webkit-text-stroke:1px var(--border-faint); line-height:1; pointer-events:none; user-select:none; }
+    .arch-stat-num { font-family:var(--serif); font-size:2.8rem; font-weight:400; color:var(--gold); line-height:1; display:block; position:relative; z-index:2; }
+    .arch-stat-label { font-size:.62rem; letter-spacing:.18em; text-transform:uppercase; color:var(--ink-mid); margin-top:.4rem; display:block; position:relative; z-index:2; }
+    .overview-drawing { background:var(--bg-2); border:1px solid var(--border-faint); aspect-ratio:4/5; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1.5rem; position:relative; overflow:hidden; }
+    .overview-drawing::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at 30% 60%, rgba(184,150,62,.08) 0%, transparent 65%); }
+    .drawing-lines { position:absolute; inset:2rem; pointer-events:none; }
+    .drawing-label { font-size:.62rem; letter-spacing:.22em; text-transform:uppercase; color:var(--gold); opacity:.7; position:relative; z-index:2; }
+    .drawing-icon { font-size:2.5rem; position:relative; z-index:2; opacity:.5; }
+
+    /* ── DEVELOPMENTS ────────────────────────────────────────── */
+    #developments { padding:7rem 0; background:var(--bg-2); }
+    .dev-header { margin-bottom:5rem; }
+    .property-block { display:grid; grid-template-columns:1fr 1fr; min-height:520px; margin-bottom:1px; position:relative; overflow:hidden; }
+    .property-block:nth-child(even) { direction:rtl; }
+    .property-block:nth-child(even) > * { direction:ltr; }
+    .property-visual { position:relative; overflow:hidden; background:var(--bg-3); display:flex; align-items:center; justify-content:center; flex-direction:column; gap:1.5rem; cursor:default; }
+    .property-visual::before { content:''; position:absolute; inset:0; transition:transform 0.8s cubic-bezier(0.16,1,0.3,1); }
+    .property-visual:hover::before { transform:scale(1.04); }
+    .kitukutwe-bg::before { background:linear-gradient(135deg, rgba(28,26,23,.06) 0%, rgba(184,150,62,.1) 100%), var(--bg-3); }
+    .bugolobi-bg::before  { background:linear-gradient(135deg, rgba(74,85,104,.1) 0%, rgba(28,26,23,.06) 100%), var(--bg-3); }
+    .kiwatule-bg::before  { background:linear-gradient(135deg, rgba(184,150,62,.08) 0%, rgba(74,85,104,.08) 100%), var(--bg-3); }
+    .property-location-num { position:absolute; top:1.5rem; left:1.5rem; z-index:3; font-family:var(--serif); font-size:.75rem; font-style:italic; color:var(--gold); letter-spacing:.08em; }
+    .property-icon { position:relative; z-index:2; font-size:3rem; opacity:.35; }
+    .property-placeholder-label { position:relative; z-index:2; font-size:.6rem; letter-spacing:.2em; text-transform:uppercase; color:var(--ink-mid); opacity:.5; text-align:center; padding:0 2rem; }
+    .property-info { background:var(--bg); padding:3.5rem 4rem; display:flex; flex-direction:column; justify-content:center; gap:1.4rem; position:relative; }
+    .property-info::before { content:''; position:absolute; top:0; left:0; width:3px; height:100%; background:var(--gold); opacity:.5; }
+    .property-block:nth-child(even) .property-info::before { left:auto; right:0; }
+    .property-location { font-size:.6rem; font-weight:700; letter-spacing:.24em; text-transform:uppercase; color:var(--gold); }
+    .property-name { font-family:var(--serif); font-size:2.4rem; font-weight:400; line-height:1.1; color:var(--ink); }
+    .property-type { font-size:.62rem; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-mid); }
+    .property-desc { font-size:.88rem; line-height:1.85; color:var(--ink-mid); text-align:justify; hyphens:auto; }
+    .property-specs { display:flex; gap:2rem; flex-wrap:wrap; }
+    .spec { display:flex; flex-direction:column; gap:.2rem; }
+    .spec-val { font-family:var(--serif); font-size:1.4rem; color:var(--ink); line-height:1; transition:color .3s, transform .3s cubic-bezier(0.34,1.56,0.64,1); display:inline-block; }
+    .property-info:hover .spec-val { color:var(--gold); transform:scale(1.05); }
+    .spec-key { font-size:.58rem; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-mid); }
+    .property-tags { display:flex; gap:.4rem; flex-wrap:wrap; }
+    .p-tag { font-size:.55rem; font-weight:600; letter-spacing:.14em; text-transform:uppercase; padding:.22rem .65rem; border:1px solid var(--border-faint); color:var(--ink-mid); transition:border-color var(--fast), color var(--fast), background var(--fast), transform var(--fast) !important; }
+    .p-tag:hover { border-color:var(--gold); color:var(--gold); transform:translateY(-1px) !important; background:rgba(184,150,62,.08) !important; }
+
+    /* ── KENYA EXPANSION ─────────────────────────────────────── */
+    #kenya { padding:7rem 0; background:var(--bg); overflow:hidden; position:relative; }
+    #kenya::before { content:''; position:absolute; inset:0; pointer-events:none; background:radial-gradient(ellipse 70% 60% at 80% 50%, rgba(184,150,62,.06) 0%, transparent 65%); }
+    .kenya-grid { display:grid; grid-template-columns:1.2fr 1fr; gap:5rem; align-items:center; }
+    .kenya-ghost { position:absolute; right:-2rem; top:50%; transform:translateY(-50%); font-family:var(--serif); font-size:clamp(10rem,18vw,22rem); font-weight:400; color:transparent; -webkit-text-stroke:1px rgba(184,150,62,.07); line-height:1; pointer-events:none; user-select:none; letter-spacing:-0.04em; }
+    .nairobi-cards { display:flex; flex-direction:column; gap:1px; }
+    .nairobi-card { background:var(--bg-2); padding:2rem 2.2rem; border-left:3px solid transparent; transition:border-color var(--transition), background var(--fast), padding-left var(--transition); cursor:default; }
+    .nairobi-card:hover { border-left-color:var(--gold); padding-left:2.6rem; background:var(--bg-3); }
+    .nairobi-card h4 { font-family:var(--serif); font-size:1.3rem; color:var(--ink); margin-bottom:.4rem; transition:color var(--fast), transform var(--fast); }
+    .nairobi-card:hover h4 { color:var(--gold); }
+    .nairobi-card p { font-size:.82rem; color:var(--ink-mid); line-height:1.72; }
+    .nairobi-card .n-tag { font-size:.55rem; letter-spacing:.18em; text-transform:uppercase; color:var(--gold); margin-bottom:.5rem; display:block; }
+    .kenya-map { background:var(--bg-2); border:1px solid var(--border-faint); aspect-ratio:1; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden; }
+
+    /* ── EXPERTISE PILLARS ───────────────────────────────────── */
+    #expertise { padding:7rem 0; background:var(--bg-2); }
+    .expertise-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--border-faint); }
+    .expertise-card { background:var(--bg-2); padding:2.8rem 2.2rem; display:flex; flex-direction:column; gap:1rem; position:relative; overflow:hidden; transition:background var(--transition), transform .3s cubic-bezier(.16,1,.3,1); cursor:default; }
+    .expertise-card::before { content:''; position:absolute; bottom:0; left:0; right:0; height:2px; background:var(--gold); transform:scaleX(0); transform-origin:left; transition:transform var(--transition); }
+    .expertise-card:hover { background:var(--bg-3); transform:translateY(-3px); box-shadow:var(--shadow-gold); z-index:2; }
+    .expertise-card:hover::before { transform:scaleX(1); }
+    .exp-num   { font-family:var(--serif); font-size:.82rem; font-style:italic; color:var(--gold); opacity:.6; }
+    .exp-icon  { font-size:1.6rem; }
+    .exp-title { font-family:var(--serif); font-size:1.3rem; color:var(--ink); line-height:1.2; }
+    .exp-desc  { font-size:.8rem; line-height:1.72; color:var(--ink-mid); text-align:justify; hyphens:auto; flex-grow:1; }
+
+    /* ── PARTNERS ────────────────────────────────────────────── */
+    #partners { padding:6rem 0; background:var(--bg); }
+    .partners-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--border-faint); margin-top:3rem; }
+    .partner-card { background:var(--bg); padding:2.2rem 1.8rem; display:flex; flex-direction:column; align-items:center; gap:1rem; transition:background var(--fast), transform var(--fast); cursor:default; }
+    .partner-card:hover { background:var(--bg-2); transform:translateY(-2px); }
+    .partner-logo { width:70px; height:70px; border-radius:50%; background:var(--bg-2); border:1px solid var(--border-faint); display:flex; align-items:center; justify-content:center; font-family:var(--serif); font-size:1.2rem; color:var(--gold); font-style:italic; transition:transform .4s cubic-bezier(0.34,1.56,0.64,1), border-color .3s, box-shadow .3s !important; }
+    .partner-card:hover .partner-logo { transform:scale(1.1) rotate(4deg) !important; border-color:var(--gold) !important; box-shadow:0 0 0 3px rgba(184,150,62,0.15) !important; }
+    .partner-name { font-size:.72rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--ink); text-align:center; }
+    .partner-role { font-size:.62rem; color:var(--ink-mid); text-align:center; }
+
+    /* ── INVESTMENT HIGHLIGHTS ───────────────────────────────── */
+    #investment { padding:7rem 0; background:var(--bg-2); }
+    .inv-grid  { display:grid; grid-template-columns:1fr 1fr; gap:6rem; align-items:center; }
+    .inv-cards { display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--border-faint); }
+    .inv-card  { background:var(--bg-2); padding:2.2rem 2rem; position:relative; overflow:hidden; transition:background var(--fast), transform .3s cubic-bezier(0.34,1.56,0.64,1), box-shadow .3s !important; cursor:default; }
+    .inv-card:hover { background:var(--bg-3) !important; transform:translateY(-3px) !important; box-shadow:var(--shadow-gold) !important; }
+    .inv-card-ghost { position:absolute; right:-.05em; bottom:-.05em; font-family:var(--serif); font-size:4rem; color:transparent; -webkit-text-stroke:1px var(--border-faint); line-height:1; pointer-events:none; }
+    .inv-icon  { font-size:1.4rem; margin-bottom:.4rem; }
+    .inv-title { font-size:.72rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--ink); margin-bottom:.4rem; position:relative; z-index:2; }
+    .inv-desc  { font-size:.8rem; line-height:1.7; color:var(--ink-mid); position:relative; z-index:2; text-align:justify; hyphens:auto; }
+    .process-title   { font-family:var(--serif); font-size:1.6rem; color:var(--ink); margin-bottom:2rem; }
+    .process-entry   { display:flex; gap:1.4rem; padding:1.2rem 0; border-bottom:1px solid var(--border-faint); transition:padding-left var(--transition); }
+    .process-entry:hover { padding-left:.6rem; }
+    .process-entry:hover .process-num { opacity:.9; color:var(--gold); transition:opacity .3s, color .3s; }
+    .process-num     { font-family:var(--serif); font-size:1.8rem; font-style:italic; color:var(--gold); opacity:.4; flex-shrink:0; line-height:1; width:36px; }
+    .process-content h4 { font-size:.72rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--ink); margin-bottom:.3rem; }
+    .process-content p  { font-size:.8rem; line-height:1.68; color:var(--ink-mid); }
+
+    /* ── GALLERY ─────────────────────────────────────────────── */
+    #gallery { padding:7rem 0; background:var(--bg); }
+    .gallery-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--border-faint); }
+    .gallery-item { background:var(--bg-2); aspect-ratio:4/3; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:1rem; position:relative; overflow:hidden; cursor:pointer; transition:box-shadow .4s ease !important; }
+    .gallery-item:hover { box-shadow:inset 0 0 0 2px rgba(184,150,62,0.35) !important; }
+    .gallery-item::before { content:''; position:absolute; inset:0; transition:transform 0.7s cubic-bezier(.16,1,.3,1); }
+    .gallery-item:hover::before { transform:scale(1.06); }
+    .gallery-overlay { position:absolute; inset:0; background:rgba(28,26,23,.82); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.6rem; padding:1.5rem; opacity:0; transition:opacity .3s; }
+    .gallery-item:hover .gallery-overlay { opacity:1; }
+    .g-title  { font-family:var(--serif); font-size:1.1rem; color:var(--bg); text-align:center; }
+    .g-specs  { font-size:.62rem; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); text-align:center; }
+    .gallery-label { font-size:.58rem; letter-spacing:.2em; text-transform:uppercase; color:var(--ink-mid); opacity:.45; z-index:2; position:relative; }
+    .gallery-icon  { font-size:2rem; opacity:.2; z-index:2; position:relative; }
+    .g1::before { background:linear-gradient(135deg, var(--bg-3), var(--bg-4)); }
+    .g2::before { background:linear-gradient(225deg, var(--bg-4), var(--bg-3)); }
+    .g3::before { background:linear-gradient(315deg, var(--bg-3), var(--bg-2)); }
+    .g4::before { background:linear-gradient(45deg, var(--bg-4), var(--bg-3)); }
+    .g5::before { background:linear-gradient(180deg, var(--bg-3), var(--bg-4)); }
+    .g6::before { background:linear-gradient(0deg, var(--bg-4), var(--bg-3)); }
+
+    /* ── ROI CALCULATOR ──────────────────────────────────────── */
+    #calculator { padding:6rem 0; background:var(--bg-2); }
+    .calc-grid  { display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:start; }
+    .calc-form  { background:var(--bg); border:1px solid var(--border-faint); padding:2.5rem; }
+    .calc-title { font-family:var(--serif); font-size:1.5rem; color:var(--ink); margin-bottom:1.5rem; }
+    .calc-row   { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1rem; }
+    .calc-label { font-size:.62rem; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-mid); margin-bottom:.4rem; display:block; }
+    .calc-input { width:100%; background:var(--bg-2); border:1px solid var(--border-faint); color:var(--ink); padding:.8rem 1rem; font-family:var(--sans); font-size:.82rem; outline:none; transition:border-color var(--fast); border-radius:0; }
+    .calc-input:focus { border-color:var(--gold); }
+    .calc-select { cursor:pointer; }
+    .calc-select option { background:var(--bg); }
+    .calc-result { background:var(--bg-2); border:1px solid var(--border-faint); padding:1.5rem; display:flex; flex-direction:column; gap:.5rem; margin-top:1rem; }
+    .calc-result-label { font-size:.6rem; letter-spacing:.18em; text-transform:uppercase; color:var(--gold); }
+    .calc-result-num   { font-family:var(--serif); font-size:2.2rem; color:var(--ink); line-height:1; }
+    .calc-result-sub   { font-size:.72rem; color:var(--ink-mid); }
+    .calc-info { display:flex; flex-direction:column; gap:1.5rem; }
+    .calc-info-item h5 { font-size:.62rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--gold); margin-bottom:.5rem; }
+    .calc-info-item p  { font-size:.85rem; color:var(--ink-mid); line-height:1.75; }
+
+    /* ── CONTACT ─────────────────────────────────────────────── */
+    #contact { padding:7rem 0; background:var(--bg); }
+    .contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:start; }
+    .contact-form { display:flex; flex-direction:column; gap:.85rem; }
+    .f-input,.f-select,.f-textarea { background:var(--bg-2); border:1px solid var(--border-faint); color:var(--ink); padding:.9rem 1.1rem; font-family:var(--sans); font-size:.78rem; outline:none; transition:border-color var(--fast); width:100%; border-radius:0; }
+    .f-input::placeholder,.f-textarea::placeholder { color:var(--ink-mid); opacity:.45; }
+    .f-input:focus,.f-select:focus,.f-textarea:focus { border-color:var(--gold); }
+    .f-textarea { resize:vertical; min-height:110px; }
+    .f-select option { background:var(--bg-2); }
+    .secure-badge { display:inline-flex; align-items:center; gap:.55rem; font-size:.58rem; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); padding:.38rem .75rem; border:1px solid rgba(184,150,62,.3); background:rgba(184,150,62,.06); }
+    .contact-info { display:flex; flex-direction:column; gap:2rem; }
+    .c-item h5 { font-size:.6rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--gold); margin-bottom:.5rem; }
+    .c-item p  { font-size:.88rem; color:var(--ink-mid); line-height:1.75; }
+    .c-item a  { color:var(--gold); opacity:.85; transition:opacity var(--fast); }
+    .c-item a:hover { opacity:1; }
+    .map-placeholder { background:var(--bg-2); border:1px solid var(--border-faint); height:180px; display:flex; align-items:center; justify-content:center; font-size:.62rem; letter-spacing:.18em; text-transform:uppercase; color:var(--ink-mid); opacity:.5; }
+
+    /* ── FOOTER overrides (RE footer: dark strip on light page) ─ */
+    footer { background:var(--ink); padding:4rem 0 1.5rem; border-top:1px solid var(--border-faint); }
+    [data-theme="dark"] footer { background:#080807; }
+    .footer-top { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1.5rem; padding-bottom:2.5rem; border-bottom:1px solid rgba(247,243,236,.08); margin-bottom:1.5rem; }
+    .footer-brand { display:flex; align-items:center; gap:1.4rem; flex-wrap:wrap; }
+    .footer-sep { width:1px; height:26px; background:rgba(247,243,236,.1); }
+    .footer-group-link { font-size:.62rem; letter-spacing:.2em; text-transform:uppercase; color:rgba(247,243,236,.45); transition:color var(--fast); }
+    .footer-group-link:hover { color:var(--gold); }
+    .footer-nav { display:flex; gap:1.8rem; flex-wrap:wrap; }
+    .footer-nav a { font-size:.65rem; letter-spacing:.1em; color:rgba(247,243,236,.35); transition:color var(--fast); }
+    .footer-nav a:hover { color:var(--gold); }
+    .footer-bottom { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem; padding-bottom:1.2rem; border-bottom:1px solid rgba(247,243,236,.06); margin-bottom:0; }
+    .footer-copy { font-size:.65rem; color:rgba(247,243,236,.3); }
+    .footer-disclaimer { margin-top:1.4rem; padding:1.2rem; background:rgba(247,243,236,.04); border-left:2px solid rgba(184,150,62,.15); font-size:.65rem; line-height:1.75; color:rgba(247,243,236,.3); }
+    .footer-legal-bar { margin-top:1.2rem; padding-top:1rem; border-top:1px solid rgba(247,243,236,.06); display:flex; justify-content:center; gap:1.5rem; flex-wrap:wrap; }
+    .footer-legal-bar a { font-size:.62rem; color:rgba(247,243,236,.22); transition:color var(--fast); }
+    .footer-legal-bar a:hover { color:var(--gold); }
+
+    /* ── KEYFRAMES (RE-specific) ─────────────────────────────── */
+    @keyframes titleWipe { from{opacity:.3;clip-path:inset(0 100% 0 0)} to{opacity:1;clip-path:inset(0 0% 0 0)} }
+    @keyframes shimmerSweep { 0%{left:-100%} 50%{left:150%} 100%{left:150%} }
+    @keyframes kGlow { 0%{filter:drop-shadow(0 0 0px rgba(184,150,62,0))} 100%{filter:drop-shadow(0 0 14px rgba(184,150,62,.25))} }
+    @keyframes diagDrift { 0%{opacity:.9;transform:translateX(0)} 100%{opacity:1;transform:translateX(6px)} }
+
+    /* ── RESPONSIVE (RE-specific breakpoints) ────────────────── */
+    @media(max-width:1024px){
+      .overview-grid,.kenya-grid,.inv-grid,.contact-grid,.calc-grid,.property-block { grid-template-columns:1fr; }
+      .property-block:nth-child(even) { direction:ltr; }
+      .property-visual { min-height:320px; aspect-ratio:16/9; }
+      .expertise-grid { grid-template-columns:repeat(2,1fr); }
+      .partners-grid  { grid-template-columns:repeat(2,1fr); }
+      .gallery-grid   { grid-template-columns:1fr 1fr; }
+      .inv-cards      { grid-template-columns:1fr; }
+    }
+    @media(max-width:768px){
+      .hero-content   { padding:0 1.5rem; }
+      .hero-side-label{ display:none; }
+      .expertise-grid { grid-template-columns:1fr; }
+      .gallery-grid   { grid-template-columns:1fr; }
+      .partners-grid  { grid-template-columns:1fr 1fr; }
+      .property-info  { padding:2.5rem 2rem; }
+      .calc-row       { grid-template-columns:1fr; }
+      .arch-stats     { grid-template-columns:1fr 1fr; }
+    }
+    @media(max-width:480px){
+      .hero-ctas { flex-direction:column; }
+      .btn-ink,.btn-gold,.btn-outline { width:100%; justify-content:center; }
+    }
+
+  </style>
+  <!-- Shared JS (theme, nav, reveal, cursor, ripple — deferred) -->
+  <script src="./js/main.js" defer></script>
+  <script src="./js/api.js" defer></script>
+</head>
+<body>
+
+<!-- Progress bar (RE uses id="pb") -->
+<div id="pb" role="progressbar" aria-hidden="true"></div>
+<!-- Cursor (RE uses class="cd"/"cr") -->
+<div class="cd" id="cd" aria-hidden="true"></div>
+<div class="cr" id="cr" aria-hidden="true"></div>
+
+<!-- Header injected by fetch -->
+<div id="header-container"></div>
+
+<!-- ================================================================
+     PAGE CONTENT
+================================================================ -->
+<!-- ================================================================
+     HERO
+================================================================ -->
+<section id="hero" aria-labelledby="hero-headline">
+  <!-- Diagonal architectural split -->
+  <div class="hero-diagonal" aria-hidden="true"></div>
+  <!-- Architectural ghost number -->
+  <div class="hero-ghost-num" aria-hidden="true">K</div>
+  <!-- Side label -->
+  <div class="hero-side-label" aria-hidden="true">Kampala · Uganda · Est. 2022</div>
+
+  <div class="hero-content">
+    <!-- Logo lockup -->
+    <div class="hero-lockup">
+      <!-- Official k mark extracted from brand logo -->
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAdIAAAE6CAYAAACid9PZAABhrElEQVR42u39Z3sbSZauC98rIhOgt/JepfI9PWefa7///y+8M3vPTHeXU8lSEr0BYTIj1vkQmYkECMqUvLTuvtgQSRBIJFD5xLNiGTAMwzAMwzAMwzAMwzAMwzAMwzAMwzAMwzAMwzAMwzAMwzAMwzAMwzAMwzAMwzAMwzAMwzAMwzAMwzAM4xNA7BR8RW+2TL7dqjrz59PU9/t4uLf8+2hvvmEYn+wVyjAMwzBMSA3DMAzDMCE1DMMwjA9OZqfA+Ph7oIZhGOZIDcMwDMOE1DAMwzAME1LDMAzD+GBYHenX9oaL/IU90c99vRVfeU7a2J6xYRhvgiUbfWUi+qbCmv5GPqrAvKphxOusF6eP/a8tKAzDMExIv2oRfZWQnidY9c8/lvi8SkhftzOTqp57HgzDMExIjb8spG2hfF1Rawvq2wrTh2pRWL/W9vOZKzUMw4TUeCOhagvhtICeJ2iv0prP2eG1z4NhGIYJqfHGgjdLZGf85RkH9y7F50O4wvZiYZarNgzDMCE1/pL7mv7ZbIEU0Dpzd4b46Fsf2MtF0L3dE0y/vlmiahiGYUJqvKZmBabLWRph0UoUJQJx7NwQkFA9gDvr5GJ8q0Fl7pXJRC8RUp0qzZGYfta+JaJSLwk8Im5CSFUVlfT6VfTtFwaGYZiQGl8WIprEQsF5QGPlRD3ee6QSo07u6GQeJKBhCBLIsoxRWSLeISrEGJGoOJfhnEOjVALU0lVJsqrVrejL61BjfLkMR0Il6lMLAAVtPbHTZJ6TgNIIqWZCEdNBOslQPGUZKcqIRvC5J6iiMTQGvL4VAQ32GTIMw4T0K3eh6asyYohTnIAgOOe4dOEym5ubemljne6cx8USpMBJABcpYwDvcCrEAMT0dw4PCGVZjp+rco+1iEYB9wohfXl4tf04oOJxtPY3NR3LtGmVZK1RCWgWwQloh2EROdjv8/zFjuzuHTEYnFJqRKRIRlQnHgTbRjUMw4TUmBKtSQETEbrdrl67do2fvvuWtfUlOi7is4iTQKCgCKPGucYYIQqCI5MMVSXLMqI0ujYhpKCIvl15SwgBFU1iWYnm+G9ceh1TD+E0Ao4oEfUgeY7GnN39I37/7TG904HuH5xIjBEvgiJEBEXHgqpYmNcwDBNSo61YY4elCooSY2Q4HEpRDLXTybh06SIX1hbpzjuEQFH0iVIk1ydCLFOYOCOjDrU6N3ac8YyQtoRbHSrxzK0GZv68vnVIuq1XAZXDbQtwykdyE05W1BEclBqJ4uifloyGAaeRUJRoLHHOEWJB3f1oQtNNRA3DMCE1kvN0NP1mVSoBBSQlFO3v7/LgwQPWl5dYWV3kwvoC3W6O4PBZgfMe7ysRC0nAUlgXNE4KWm0+o5wN5zoVorg3vyUSxeOZzjhuJQ2dEb3090EgujkOTvrs7u7y8OFDHj16xM7OjvT7fVSVWIaZ4umq54umqIZhmJAa7X65WoUsoyYhPT095cnTRzKXiy4td1lb7pDlm3RyIcQCpyWilSONioZIrIQ0xkju8sqJxkaIZLYhpk6KfZPbEApEIMwQ5oDiZohopflEMnwn52j/gPu//c6//vk/PHjwSA72dimiVId7nlDWiwHLNjIMw4T0K8dNiIFUSTQiKaPXZxkhBPb29uTxk4d66/oFNjYXmesugnjyDLxL9aYRQRg3so8iiJaN5EQ5X0jP4+VZu0o3y2bWkopWbjHqpPC19mSDOIqy5ODgkKdPn7K1tSW9Xg/nHJmkxUARRs15SY9bl/2YEzUMw4TUaFyoIJJKXlQDIuBcyngtixKJytHREU+fPuXp0ytcv3GJ+XmHaJlyc71DhKb8pRZLjRHnfbtiZEJQXwfvz8/qdQoxBAhVKY2MG9CPFwbS8rxtJwkSlb29PZ5vPePJkyfs7OzRPx2l5CIVosbWHm9sPYybWg5E+yAZhmFC+rUy7uATG/eXXKlQlhHvHCGWjSv99ddf9crVTTY2FpnvZnjnIJQgkDkPkpKUUCVzGRqrhgcq48YH78jMKVqVt1SNIDQ2gl271Ob1qUPE0x8M8d4zPz/P/sEpx8c9Hjx4xPPn29I/HSECWZZTDsMZUW4WCCg2rtcwDBNS4/XFFkdZlpwcn7Kzs8POzg6nvQGLc6uVoLiqHlWT0FS3jZABWt3CZIOGtz2ySVFuuce64YIqgk/NGaSqcXUZqsKoDLx4scPu3gG9k1OKlKCLqw7QiSMSsBRdwzBMSI3XdqeTouGIVeZtDNDvl+ztHcjW1jPd2ztgc301iZdWOaxR0ahNhwRVbUKj40d2lbC+o4OOrZodic2zpMdPSVAqLrlI1ST6OIajyPFxj8ePnrC9vUuvN2xqREMIKGl/eCJrt3pcVfOjhmGYkBq1MMwcFeYql6mVo0t7oEpgOBixt3fA3t4Bg2tX6eYL6b5RwdVdg8bCPFH+0v7/ptft26p/3blIm17AKq5Keopp35cU9Y0CikNV6Pf7bO/s8ezFNgdHx1LUHQAFypiKWlLv4SnV1OlODLY/ahiGCamJqWqrq9F0QwOHiEOr/ccQhOOjPnu7h/R6fVaWFyctmpBa7jViU8unTLi6SQH6q2Lkxi6x/XrajloVda2uRN4RgdPBgO29fZ6/2KHX66dew06q/ryptjZoPOucpaWnhmEYJqTGhEZMz+JUVxW0OOoZLsUocHhwJPt7h9rr9VOmbuVqRSTtK8Yy/Z1AjHWoVauEo9CayvK2bq6SZ00lPNOiFwVUI04dAcWL4JwnIvSHI/b393nxYkd6pymsGzQJqXhpmktMC+hYpSPTjfINwzBMSL9aNyrnyFTb2zkUIQTl5OSE/f19jo+PU4auKFnV5N6lprdVBm0cjzkTWs18tSqBkaphwl+1d1UDiakG8rGazJKSjVKoN6IIqSF/UQaOT3ts7+yxd3BIUUDmPSEk3+rw1ai1eFYrJ05VtDwkwzBMSI1Yq1zrZ66VDeTGI9VwiA4ZFiUnp31OTvtJoKrQbnKltbOViSb4lXVsXFwz5/StSkmkEtA4IaLj+KvDuVRuI5rqXFWV0aigd9Jn//CQ4UjTX3sHIaSjcamZfrMdOrFHiomnYRgmpEZbMqvKyKYpe1XOUoshjjKWxJga1YsolMrh0TFHJz2KoHQ7ad9xFEpyL4QYiGXAZ27sdnXipnG7b7fXmOaypCwnAXwqdUndIJIjLRSfQe48MThcJyeUBXv7xwxHQhlBnDAqQnVMSlmmbkYpTB3HKcdiImoYxpteY40vn1d1R9BULpLKSGqRdRQxMCoKyrKs+yA095/Vju/9Hn5MObpy9mPrqqVCPUBcA9XgbqUI4fU+6jp1axiGYUJqvL7nm+wQVJe0FEUh/X6f4XBICOMuQHWCzssHcr9PJhOYphOoQgiMRiOGwyFFUZwVZrEKUcMwTEiNdypG8czv0j7jiF6vx2AwaIS0Fqxx28FPw3EnEY3N8dVCWpblS0PLajUuhmGYkBqvtpwyFYLVVwqLKhRFoNfrN0JadzCaaMDwiQhR2yXHGCmKQFEEQqnmRg3DMCE13qcr1aahvWqYEtKCwWDAaDSaKKH5+KHd6tibdoHxjJC2HOmZgzQxNQzDhNR4b65OSSPXNI73GsuyTB8WN87Q/aChXYmV6Le/zgpjLaa1kI5Go5l7pLOcrGEYhgmp8aayOeVM2+Uq49sQQmv02lnx/GhCVLvRppdvbLKTY4yUVWi3LON4ao05UcMwTEiNvyaZVR9anV3TmZrWK05c62egMWXv1o60Fqm2A8yyty9FfpnA1VnCE1+EM061fSx1ePf09LQ1tHtygWBu1DAME1Lj7d/qRoj0XBGLEULQpmPQR3ejjQPVmcc7Pu40xLydbWwYhmFCarwnx6poExodO84YoSxLyrI8N7z7YcV0umSn+pLxvulY/ENz7IZhGCakxjt6m91LHF71bavpbNvV1Y7006gffXn5TjpmJZTRhNQwDBNS4wPKU5W1294DrcX0007WiWcWBG1BNQzDMCE13j0ydnZyTi/eM7NLOZsY9OHFtcrUlbNlMIZhGCakxsfR1JmCCSIujVVr9eBtO74PLqSzBF8m903F6cTxWsmLYRjvGxujZpwrrucJUSo/aQnY9ASY961d6qo6npgm11RDRUU8qDMhNQzDhNR4x7oz/b2MFS9NehnfT4GgdR5vJErK3vU+b2Xupv1HnzlCCJVYuQlnOPnMbydmqhFc6hcsrnLPKJChGpJrruaq1m65/hKp6mdbe7/1dBvDMIx3gYV2jTf8GEzVk4pyNivYjUVU3uM+Znsu6plb2z81DMOE1PgU3e0n2BVoVttCc5yGYZiQGp+cgH7K4mR7oYZhmJAan7wLfd2ffwqO1DAMw4TU+CyE9VMQrXZ2rjWkNwzDhNT4LET0cxAqE1PDMExIDRMmE1DDMD5xrI70q1REQN48QSfdP1VsfsiGByLSVKQ2Iimt37XqRuva2Jo0PzX9wbTAzuroZBiGYY7UMAzDMExIDcMwDMOE1DAMwzBMSA3DMAzDMCE1DMMwDBNSwzAMwzAhNT4CsyahVCUiah8BwzCMt8HqSL8aIW2NGdMkpKog4tBqzigSJ4aXakyzSIU0PDvNI9WmBvVTaRQfY2RWKeisutFPrb2hYRjmSI3P0pW61tcr7meO1TAMw4TUMAzDMExIDcMwDMOE1DAMwzBMSA3DMAzDMCE1DMMwDBNSwzAMw/ioWB2p8Upm1VvWNaQiMlF7+mkePyg6Ufv6NdWQvqre99Xnwr3Tx3/T+mPVYP8RGiakhmEYb7MQmBbfWpytqYZhQmoYxhfrdN9dREHf0EEbhgmpYRifkEjO0q0P3R6yFs+vNTxvmJAahvGFOM2P0V+5Fs/pEG/dO7ksS3vTDBNSwzA+LRGd5Ug/5pCCtvs0R2qYkBqG8fmJq7oz2dmvL2hTv9c3EGSJ507sMSE1TEiNT4xIM6N0apya8TWLqEcj1WdDx5+P9Mt3NB2ofmyZIboO7yedaf01xjF75q5hmJAa70Us2xev6lZ04vo1ntsZEadTPx//vt6zilHPDft9rHCglUfwl5zbdFKPqqLi8C5HiIQ4wgt0Oh1UldGoRMRNOM1InBBcV4mtTNWjxuZDVwvhpCCmz059PIpIUtQYp0K9LiPGcnKubv25U7VFoWFCanwsoTW+HtcpZ753zlVi6ilKTSHWGNNnREApcD5jrpMxHBbUTRtC9RlSypaAVYsaFKkWcFo5UAUygYggqqi0fWl63hACIuCc4n1OnjtUhVCmYfNpsLuc9+Jmpx0bhgmp8aEvtB8z0cR4/451Oiu2HT7NXHWZEEUEJCqhKAmUiELufTKjKmTV38fm86I4lZagaiW6Ml66xaJyrJo2GFRR0eZPvKuMZVQiBaJ5E0xRQvWwLbHU6vHFFoaGCanxmVyEx2Fi40sQ01pERQTvhTzPUA048ek+GgihRGPSLyEiKOJi4zO9GztRiBDrUHv6vhbsTATJJDlRTbdERSW5zEDEu6wl7IJqBHU4FMkyQghnw9fpwMyNGiakxqfpTpvAm12kvjgxjTGJXKfTYXl5meXlZZ2f6wARLxFxIflJpzilquOM1f6oIwp4lCgpLCsiSEwu9LyeuyJCBLwIQRUHBFVUq31UdWRZB+89qsKgP+SkP5D+6ZCyLDk9HRCRFOZFabYozJAaJqTGpySeFtr9cvHeV/uMyfV575mfn+fy5ct69eplbt28zlzH4zMlhhExluQ+/R1Rq2QjN87glYhKbBZcUplDVKjzkqJqsxdaliUqgqNypOqaYwkIme/isw7OZQyHQ3Z393n6ZEufPHvO4cGxiAzHoozlFhkmpMYnLqiqk/tn5kq/DCfadogxpgQf5xxz3S43rl3m8qUN1taX0TBkNOrjXRJSDbXtm8zITUIak4CG5EydZE0WeEAhREI1lQfxOAScNO5VY3KqUTsMhyOOjk7Y3dnnMDtOz1EGKUcDiCWitRPVMxsN9gk1TEgNw3ivxKpsJIVOU3i33+9zfHwsR0cHenR0wNWr61zcXMV7GA17eAfOCbEs8XUyUhO+jURJIVrVAFGaTGDnUolL0HG2bdDkaussYa2FVAXFs7d7wv7+AU+fPuXxo6c8e7HNzs4Oh4eH9Ho9wKXHMsk0TEiNT8mhiDAzi1PrJI7Wz6T1N23n2jyWndKPHkmYFT2Y2KOMdZlJes9DCOzs7FCMTmUuj9rNAmtLc6xvLOMkpvzaqAglGsOEK1VVlECI6baTzyEaiaFgWEScc2RZhvj0POVwRJ538Z0uMaZQb4yR4+Mez57v8PjRC/58+IQ/fv+TnZ0dOTntMxgMKAtt1TyDICamhgmpYRgfX3RrVzoYDPAu8vTpUy5fXOPmzcssLuXMz3tUAxoCIQTyXEjZtHXzeK1KWFJoNxRDvPdkmcfFFNYtwyi50gCLi4vESoSHoxGHhz0O9o94+PARv//xkCdbL9jdOZTd3V0GgxERJQZtXG4IJp6GCalhGB85AlHjXAqrhhCqjNiS589LefhwSW/cuMT6+jLd7goiELVEiTj8RKtAJe2RKuOSF+ccknkIoJXjTE0UFBVPWZT0Twu2d/d49PApjx4/5f79B/x5/5GcnI7o9QeMRooT8D7towZi6nLE5D6oyaphQmoYxkcT0lpMx78LVabsLltPn3Pt2iWWl7t0uoJ3rhI1qv7MVStAp1U5TGr757wnCsSyTBm6qiAe74RIRr8/4PDolBfP9/jt9z/55Zc/eLL1jKP9I9k/PAaX+v2mfdlUy1pGJW3tBpw4E1HDhNQwjI9He58xxtgkBdVNGUJUDk968mJnWw8ODrh6dZPu3BxOHM4BIQmmTIlZvVceAC2q8hoRvM9wLmNURobFiBfP93jy9AW///Ynv/z2gAd/PpGT3gANUAQHBMp6HzQk/6kqCB6cVI60ytptntwsqmFCahjGBxTS2pnW9aTNQAKF0QhOjk/Z29vn4OiQoihwbgGHohpmJpNNDDiISUART+Y9zjn6w4Ld/X1294745V9/8Pv9h/zx+yPZ3jlg0A846SCSEbWo+vaGqrClzgBOpTJ1YtTkk9t7apiQGobxAam7GTUGbqquVBWGw8jR0RGHh8f0T4dNc4UQYjXdZZydLVWtcTOVDw+SGs0Pi8Bg0OP58xf8/sdDHj1+ym+/3efp1p7s7/WJCt7NIX4ONEvN6sURpUTjOMu4qXkNcbxHOi2g1p3BMCE1PjwpjPapUfc8VwGnEKvJb5C+P3N/JmdH27X0Nc6xTo7Cq8O7TgSnETQyHKicHg91MBgSgpLX+6PVXmgkVKI5PudBBZWMMniKoqDX77Ozs8f9+w/5v//1D36//0CODk856ZWogM/miNERigJUiaqEWED12Gn/1YOkjN+oJeLOmYlqb7xhQmq8H6Gsb1vzSDWeueqkDkZCDOfVH0qTlFI7hWlH895fjTLhgqbFN1ZfjRjL7Psyw8h8Sdfj896PiZmeU460aRmIx9HFe6F/HEBzRkMIQQkByhjw4lAtcS7D+/S5CSENiheX4/MVBiclz7f3uX//PvfvP+DBo8c8ffpU9vZP6PfjuC2uViPZ1AFlGr3WtBuMqFbZwPW+rCgay5e+UdPtLa0bl2FCarxHka27KEwOWP5UaS0FJq6hbfG0S+Y7OM/iiEGTOGra49RY7YHiEYEsSwlEMUAZSlSrhZbrcLDf49mzA375/Xd+/fVXHj18wvb2thyd9BgOIuqkeg/b2beBWGX+jmUwnnNrGCakhmF8ykssJ8SyICg4L6lZffM7hziHIhRlqj8VUlLRKJQMB6f89vsz/ri/xT/+8Q8ePHggu7v7nPYL6gF8Y8cokx20tLKZNjDBMCE1DOPzJVYDskucz8g6Hp+7Kis3IuKJMQnoaFgCjrm5LkWA7Rf7PHm6y3/8/3/l4eMXPHz4UI6OjhiNxiKa5xmlJmd5fsjVnKdhQmoYxmdMGYeIj3S7nm43T2PXUIIKTiAUEZEMl+WoCqf9wO7+Hv/857/45V/3+de/nrC7fyRHR0fJdzqHr8ekVfvwQCqRqb2p1H1zq0HehmFCahjGZ4lEylJZmPcsLi0wv9BtQruq1Vg9yck7XXJyjo77bG1t8csvv/Jf//Vf/HH/iezt9xn0A2VI+60Oh2qkVEXKstVofnLubbv8xjBMSA3D+GxRYH4hZ3V1URcXF8hzn7oT+RTidV4YDJXjowOePNnil3/9xj9/+ZUHDx7K3sExocjGLQFjJAQlIlWi0qTjTGU49TSX8fMbhgmpYRifsYzC3HzO0vIC8/Nd8jwnz/OUlauOsgjs7e5z/49H/PLrH/z++30ePH4kh4fHjAoQIt6l+8dYEiiRqnxKRIghViPQmBBUwzAhNb6cS2mdRUkdblO74H1BJIFL3Y2yLGsay6d+u+AzcN5z6coVFleW6czNk+VdRISDgyP2do/59Zf7/J///Ad//PEnL3b25LjXQxUy7wilowjVDFMB11x2qrm1IhP9ed+1B7XPqGFCahjGByOE0HQ5cs6hBLodWF1b1gsXLrC2tkG322U0Kumd9Nne3uU//+N/ePDnY3779SEvdndlMByCghOPSpbqel/VBGOqxOW8YeSGYUJqGMYnGXFoetem2WRN2FXE0e10WF1ZZ2PjAsvLy+A67B0c8fjBIx78+Yj/+D//zfNnu/L8+Q79QZHKPr1DI6iWqPpGSVMP3lhl5Z4V0bprVjsCYmJqmJAahvHJC6n3vhHRthv03rGwsMD6+ibLy8sIjuOjEx4+eMT//N//4V+/3mdr64UcHfcZjkoigpMUEo4a0ag4V4mhuqomlZlCOf63mhs1TEgNw/j8qIWsPdi72+1y+fJlvXHjBhubF+kPRzx++Ij/+q//5n/++xeePHkqR4d9ygAxCpCmvGjdRMEJqlWhqMB0cwXVtmDWztQ1v6vuZW+OYUJqGManL6J1wpH3nrIs8d6zsrzG9Vu3uXbtOlnW4cnjJ/znf/5f/vu//5unT57LYDBiWNRylwQwVNNial2sBVEknnHC09/b3qhhQmoYxmdL7UZrR9rpdNjc3NQLm5coI/z++x/813/9X/7xj3+wtbUlpyeBar52ahWII0WHw2QRaC2o6EuLQ6f3Sk1MDRNSwzA+C9zUPM9a0PI8Z2VlhU6ny97uEQ8e3uc//uP/yM7zF5SlEmKaXisiBFWihrE+ypQdfYUbnvy3TLlTe48ME1LDMD6uVL70t7HeznQZMUb6/SFLS0tsbFzQogg8f7HDixcvePz4sezsHjEqhRjTLmiM4ESqQeo6Vr3z2uPqbCc8+W/rrWuYkBqG8ZnRdoCp7EUoy5LhsOCf//yFo6Mj2d/fp98fpSYNPsdngtM0+cUwTEgNw/jqmJXYU4toCIHT01MBdG9vR4qiYDgcEkJoQsHtjleGYUJqGMZXKaJwdo8UoCgKjo6O6PV6UhTDJhGpLb5tITVBNUxIDcP46gR0mnZ4N4TQtAtUDY1TnU4Mqt3reWJq2beGCalhGF+8iLZdZd1jF1K7wGnHOWsv9a+ItmGYkBqG8dkL6HSYtv3vtgN1zk/8rr5vO8nIXKdhQmoYxlcvtLVI1j1365/F+PKkollCbW7UMCE1DOOL57xEoVd9f97jvMnfGMaXhLNTYBiGYRjmSA3DeAPHaBiGOVLDMAzDMCE1DMMwDBNSwzAMw/iKsT1Sw/jCeVUpiu2hGoY5UsMwDMMwR2p8+o4mORdN/2t1ubHS+zdzhB/aAaramDPDMEdqGIZhGOZIDcN4Hcd61lHaHqZhmCM1DMMwDBNSwzAMwzBMSA3DMAzjHWJ7pIbxkbE9UMMwR2oYhmEY5kgNwzDHaRiGOVLDMAzDMCE1DCPVl76qxtQwDBNSwzDOEVHDMD4PbI/UMExADcMwITWML1dErYWgYZiQGobxHgTUhNQwTEgN461QQKrbNq76gShvPeLtXUqUvNHjOeqjF9GX3Ce2bg3DMCE1jDcgSiU3CjqlmKJJUJ1O/mxa2GaJ5rv2d656pnPlrsrODUHHTlQdUZVO3iFqSSwDKul3MUa89/isQ1mOzii0tJ5FECLmWA3jfWJZu8Ynj7QcZqzUrxbOKLOdn7wL7RB4V1PL3Uv+g4sxIiJ478myjDzr4lxypDFGNCRhzJzHOYfgiQFCCGh9IsSfeVxvI9cNwxypYXwJKEJIkjnTAddiCi7VjjpFQ/oLVSVqiVSq7hCiU2KMhFIbR1s7WRFJDl3Vgr2GYUJqGF8PSUiTAIpIlUCkeCc4hSxLYllGxVGLZERchlZ/O21A1UK6hmFCahhfhiOtmb2TkmWOGGMlpoKIIqKoRsQ55rtzzM13GQ0LeoM+qOArsc0yx2hUUiupar1hLFD5YMMwTEgN44smhLHgJQENKBGfwfx8h6sXL+jq2jInx6c8ffZcBv0hRVTKEImxpM7ctTIYwzAhNYwvE5GZbrTOrlWNTc2oAjEEvMDa6grXr17Wn7//jitXLnFwcMR//N//o4+fbMnRyWkS4bKs/labxCNt/K+vvjdnahgmpIbxWfOy5PhUyuIcRA1oSHfvzgmXLm/ovW9v8+9//5nbt2+yvb3L4eE+vV6PoigoRyMidZ2pmxBTEakSlMC2Sg3DhNQwXmH4Xt7qQCT9n0adcoS1g9MZj9eqTf0LIdN2VyJVBSetxxGccziR9CMN6fAVMgfLKzlXrlzWn3/6np9/+oGffvyWPPeIU3786TuOjg/19PRERqMRwyJpqMZIluWoKmWZHK7znqIocG4y7GshYMMwITWMT07IzxUnJxAVnG/EVaICkRgDEOl2MjSUaID5Bbh65aJ+//03/PjDXb795iZ5BzpeWFqc4/q1S9y9fYuDgwPt94dSFCNirHS4trMtsUz1qFYIYxgmpIbxEj4Lh6UBqS1uLXII4hzlqMR7WF5y3L55Tf/+7z/xww/fc/PmdTY3VvAaUQrmcs+Vyxf49rs7HBwdcnB0TH+wTZH0uBJqac6JxuR869IawzBMSA3jjVxi+/ZDPV9dB9r8TEGcI2pV3iKCdw4RJfOOTGA4iqyuzHHz+hX98Yd7/NvffuTWrWssLc7jJEAMaBSUyFyece3qFX74/pjDw2M9HfTl8KDHsBg7UJGYhLSqRU0u1RKODMOE1DDe0JV+jNmes57TZ4KWCqJ476oa0BTiVa9sbixy9/YN/f67u3z37V1uXL/M6soinczhnKIRxEGpEYewsbHGd999y/7BCXtHhzroP5BROSKEgEhqIxhCONN/2DAME1LDeKmIfqwQ76w90rYrretEnXMp8ScqIRY4J2Qu59rlK/rtN3f5+ccfuHHzMptry2SZEHWElmmbNfMdCIqizHU7XLp0iVu3bvDsxQ6HByeMyl1OTkeEUABZtTdqGIYJqWG8B4f4oYkhVA3whRgVraa3rK+tcmFzTX/66Qd+/PF7vvnmLqvLc+S5EsKQGEokKnmn04xSUyJIJO9kXLp8ge++v8fhUU9HJTIqn6f+u1MZw2ZMDcOE1DA+YRyp2fy0I25qZ3CS9kSdc1XSESzOd7h57aLevXub//2//p1bt6+xub5CDEOGwz5eArnz5N2czHs0ApK6GEUtcE5ZW13g3t0bPH/+nIPDPT043JNBvyCqEtQRY9Uu0Ekq8ZGI6Mtmm07Iv721hmFCaryBbZuolZS6vrHl6GKMZFlGWZaoarMPVyfUfKo0jkzdmXrRcRJtOPM3lQa+lojW2bHepbFnUSOpdNThxBF1hMi4Y9HiUsbdW5f173/7lu9/uMe9O1fJOxCLHs4JHZ+BCoKiQQmilGVJCAVeQGPqt7swF7l6ZYF/+/kGxfCIo8M9trb2GQyVGCKQkWVdyjisdDLt09aGtRlPFx2qvhH/8dyY+HqnwTBMSA3jC0fdW80VPRsdrlr+qWuEJmmv4MQjlburG0WICISI97C6Msfdm9f1px+/5cfv73Hz+hUW5pOjFUIloKlZfT0WrSxjs3hRAsQRSHK6ncxx9eI6OzcvsfXkoh4fnUooC4QcjTlFWUKrllRl1qlw49dk0mkYJqSG8R6te0t4xviqc1DQWN1LKxefGi94CeDqcO5V/bd/+5l///tP3Ll1neWlOXIvaAiEWKAacAhOBMGjRIqiwHuphFSrgd4gmeB9xtr6Crdv32L7xSEvdk+0P9gWHZFcaZlCyUnnzzZn0DgtrLESUgvtGoYJqWF8ILz3hBCmGh/EqqZTcAKrK/Pcun5Nf/rxO3768Vvu3LrO6soCjggxJRClyS9M1oCKG4dgKyEU8U04WoAsy7iwscm9e3fZ2Tni9HTI7m6PYShwoiAeFYFq6PfEmmAsqSaehmFCahh/0We+IrN33HPXTTjS+sf1vrGI4LMkVjFGvBc6mdDtdrl395b+/e9/44fvv+HmjessLy/iPYQiEMoRXqgcJ43rdE5wzpNlGSp1QwdteudG1Wqf2rG8ssidO7fonY44OR1pf/CbjEYDcskJsR4W7pLLrXr71uForbbILbvXMExIDeM9C+3k7binveI8ZJlHRAlFSYgB5yNZ3uHWjav6w/d3+Le/fc+N61dZnOtWHYsADYRihGRZ42BjHHcmUlXEO1CpBNAhThFJ3ZJCCHjn6OaeC5vrfHP3Jru7e+zu7mr/9ET6/SHQRTRNg9FqSszYhdZ7vWrO1DBMSA3j4+BdlaFbiZBSkuewub7CxQtr+v/8+4/89ON33LxxhaWFbtWgXglOUS2Ti3XazA2tHee40YMjEqpSVKmSrB1OIypK1JIQC3zWZWNzhW/u3mJ3d5d+75inz3ZhFIhkqFbd7cW32ge2nLclGRmGCalhfHi7GoHkFqMCGskyx+ryPHfu3tC7d27y899+4M6Nq6yvLqIxMBqNiCJkKqgoeZ619kVJiUZVA/pYO1PRlBEsqaGDkkaleYUiRlwICCVznQ5XLm9y9851dl680JOTE9ndG+LUoZo67jbJR+e9HjVHahgmpMbXpWWVS6sd3Ju2CjyvT2/TiJ66AX21T4kb188qOKdV0FTxXlhYmOP6tcv604/f8fOP97h39zrzuSeUQ3IvdOc8GgPo+G9SklF1W+9pClUdavq+rup0jCe9iAjzWcZxr0+no+RZh6Wleb69d5uT40N2dnZ0OIhydDxCVel0uhRB0RAAnx7RtVJ3RSFOTqkxDMOE1DDeCo0RFcEheO8RqWaLRiXGElDKoHhgZbnLzZvX9Kefv+PnH7/lm7s36ObgveJFq/BqZJzV65tsX21l59YJTlG10rWp0pWmNjY509wLuXP4zLE4n1OuL3P9+hW++/YOZfGIGPc5ORkRy6JpFEH1PKqhctaGYZiQGsb7cLyNylXNFWISOKl+lmUO75TFpS63blzXv/3tW/72tx+4fesqK6sLaDGs9k9TNm/b6TkPRVEmYXR+rJNCE39NoV0QbXUlkpQ8BB6iTrjxPHOsLi1y68YVBoMhx0cjHfSH0uuNCDEiTqpkJa3cbuW60xFytl7WRNYwTEgN402Es1UOI6JNHwPVqsmCxqrpgpBV3Ys215e5fedG6lj00z1u3rjCwnxOMeqTpwdCNVSOtCpykUCMrilrkSoRSJw2NTcBnRyHpm1nOv63l6okpigAoZN7NtZXuXf3Dttb+xwf9fTw8FD6AyVWTQBTSDukh5Q4tXHqmCyIMTE1DBNSw3iFcJ4Zyl1rV0hbh6nWk2ofM4036+ae7lzGrRvX9X/9P3/jpx+/48rVDVaXF3AuVnuhrvF27VKaqLFKHDpbwxkrK6yvFDGHiMP75HZT/akjw7M0P49c8Hz73R0OT3ocHB3y7Pkep/3UwN55R4hj65tcL1iLQMMwITWMt3ai4+/T3icOvEvJPaFI4uerjNtvv7mrP/38Az//+APXrl9kYS5DJOAE8A4tI+DPiHQdinWu2hMVIUpMNaMupdYK7pycnzoeq609Vm32c+tFweJ8l5s3rrK/d8jO9r6e9AbS658QYsBnHuchtoR6di9ewzBMSA3jLfBZHY3VZprMXObYXN/gwsV1/f/97/+Xb765zc1r15mfz1AdorGsVCkSJdlYp7HJLp4Qa5d2O2cJZpSIm2oAAW5cE1odl3MuiXB1vxhCarfgPKury9y8dZ3d/RMOj071uPdITvplevwYz05Qa4u1YRgmpMbEZZnxvlp9kRwnuEx2uDFnOnZpQgypD64o5DlsbKxy75tbeufOLe7du8PVaxdZXllAXCCUgs9ysqpLUVmWaIxMTGCRcUDXu1RHGqvSE9XxcG6fhqmNe+S2xLTZH/Ue730TAa4bOoSYxrnNdztc2Fzj9s1rPHu+y87uAcoJoxAph+mxx2HdaQG1z4NhmJAa1VivOLHflioqXEqcUUGps0CrDj0KQsSR2tV5n8o06mzREAJZ/bO3PL6X1X2KSGsfcRwa1TqDVqQRjvp3Z4RQ9aVde1Sn7z+u00xnQRFfTSMLsLo2zzf3ruv3P9zk559/5M7tq3QyRwx9XFXbGYMyIrXy8wjiZXLRwvh4Q1n9u3kPSM0dSK7TicwcyK3VMHFRJRRFI8r1+VGoJsUUbGysceeusntwSK/X0/DHQ9neOcAB3uUUZYH3HZxzjMKIsd2N1bnwb/H+BvuP0DAhNb44ZX151E4rxWgJ79fmSNv7mcUoNSyYnxNWV+e5e/eW/vDjPe7du8P16xfIXGoLGKIjqjR/X++xnv8mcO4b4XTyni/zhZNTZyYXJ3VY2CmsLC3yze0b9E5OOTrp6cnJiYSQOjKlZvbaDCmvnW0I5kgNw4TU+GKZ1S/2rwrn+YKa9kgB1tZWuHv7hv79337kbz99z6WL66ysLEEMEAMSUzmJtP73ISKj5zn6cW1poAwj5ua73Lx5k/4o8GL3gO3dPYajksEoIKqoCpGSGME7n1xwK8xsGIYJqfEZO8RX2rL34EhrR5nnGd2O5/aNm/q3n37i5x++5+b1a3RyQctAt5MTY912bzw3NMYkYrXD+6Dnq3a2zoETyjLiPSwuzXPp0gXu3L7Jzs6eDoeFlLvHqK+SlFouV5x99gzDhNT4cp3oezJJs0pgHMri4jzXb1zlu+/vcePmNdbWVwjlgFAMiLFMXYfSxnJzC1rtdX444ZwOS6cRb1Ltb6c9z+XlRe7evcXh0Qknp3096Q1FRwUaU72rhkjq4pRX6xdrxmAYJqTGlymmdfOA9xh6VFXyPGcu77CytMzKygpznS6O1GA+RKUcjhCX6kaFNBINwHlBnHvvYtquS23/rK4lTW0JI6KBqEo391y7epmTkz57ewfs7R2wu3fEoF8Qq1oYRavh5J4ympAahgmp8VnThHY/QHy33d2o/fyDwYCjoyMODg5YWejinZK5EojVoO362CIaYuMMnc+IZXjv56ctomf+XWX3xlhWQumSw752mW/v3eZg/1DL4oEM+ruIKplzhMhfmqRjGCakhmFMiJEIDPt9hn3l2bNnPHv2jKW5nIX5DsuLXbz35D7tLgpKCEVTJpQmxdQ9dD/scTffE+nkHcoylbSIKhoLOtkcF9ZXuHXzGtsvdtnf39eDgwMpA4jkaRi41Jm79nkwDBNSY8rBtNzXZyJqTQvYiekn6cW055FOO7U0qkyqpvH6Shc6vb+oGglRyTvCn38+lIWFed1YWebSxQ2KjsO7dL8s84SyqDJeU3g0xoioq+o6z3Ha71T05aygCoxGI7z3KQHXwcJchxgD4pTr16/SOznl8PCQ3d19dvePKUNB0EBUlxo9tB6vPp/taTN1+HhWaNkwTEgN43MR2iYMKWd+/rYEgEI5Ojri6dMtHj54zMb6Ch1/iZWVOUJZVA3qaxHxqIbUDEFcq9nFy93j+zk5qWVR3WAixkAZk3t2InRz4ca1y+zeu83u7r6G8KfsH/YoAUdqgj9ToA3DMCE1vjwhfZfiOe0cBWU4gOfPt+WPP/7UzY0VVhYXWF6aIwQlU5dKTcTjvEfVpWBvVYc5yzV+yPOTSnLSuYkhIl7IXI7LPBcvbvLtd/fYPzjh8OhYj3t9GZURIoRY4LPOhOM8Ez42cTW+cqxSzPiiBPXdX9xdGoOWd3Be6J8Oebr1TO4/eMjWi22OjvuUUatuUI4YlBjqln8OJ/6ji047DDvueKQ4UbxEOrlwaXONb+7e5Pat62yuL5P7+m/r8XHujY9frJGDYY7UMD4/Rzp9EX8XF/MyKh1yxClFUbC9vcuf9x9zYWOT1aVFrl+7RBkFL0IZlaChqtl0SNOrdtohfjiREZVmxJooeO/wWVbt/wY8jvm5DteuX+X7H77l4OhYT/qncnA4fG1hnN4fNQwTUsP4Anh3F/SqHCRCUDjulWw9ey4PHj7WtfVl1tZW6Ha75J0M7/JKVCKoI01QCzPF9EMLT/2UzjmcpNeioSSow7mMjdUl7t6+xd7uAbv7+zoYPJaTvuLdy8/pK4cOWOTXMCE1jM9DNM/7ejv1cXjnCKGexJLCnUdHJzx69IilxS6XL2ziM8GvrSJZXs9vIUZQ0WqOafx4bk0dIrGZklOX51Bn3GqJOM/cfIcLFze5+81tdg4OOT0dMnq2U4Wqz5mq85I+v68SWcMwITW+IpXSCXc2MRGmGl49+fN63mm9d/ghnOdLLujN8f2VB49VB6OIEMmzHKGkN1CevdiWufmO3rp9k878HHNzc8zNdfAujaNTLYCPX2KkBJy4qia0TD2ABbw4fOYIRYkTJfOOlcU5rly5yDd3brC/u62np6eys3+Cqh/PLW3t+84Wyva8WxNSw4TUMKoLYzwrptoWsFlt5F5PQuRVNZ6vEoqpMKn3nizLqoYIKbSonN9VwLn266gzU1u/F8VVnZVCLCgV8gz6I+X3P5/IhYu/qe90WF1fI+t20BjIvSPLHOVoACJkWZoTGkIgxnE9ZrtkJ0qcKT5OX7GIaJ2/WefRiRCJKIrLqnMiEY2xGfuW554QCpDI5toCP35/m3LU4+hwXweDgRz1SjSCeBnPaxU3+XzV8aehMW/eD/ll4W/D+JSxrF3jL1gcN/nREZ38+tCG+Zx9u3dWCiNVG8CWogWFEJQyCI+ePOPJ1jb7e0f0ByNiUILG5ASrcGr7WN5p6PmNIwqtJUPdmMOl8G6MJZmHhcUum+vLXL96kdu3rrO6usTCnEcEnCpSLZqcCM57qm4YzZe8at6tYZiQGsYnqu+VWMUYJ77eycKh+hJSWDNGKEKkKALPnr2Qx48fs7W1Ra/XR1VS+FMdUSaPbdrhT4w809p9ytTX6znycxcNKuOv6ddEcscxpuYLAN28w9rKKteuXeHbb7/hyqVLurSwSLWt2jxXCIFYNWyYXhi0tdUwvnQstGt89rT3SNvu73Ud6avuE6uknCYUW3ULihEKIr3TAc+fbfPg4WPW19dYnJ8jzz3giaEgm6rB/KClLzI1XFxrdTubNRxjxLmQxsI5YXVthRs3rvHNN/v0h6X2ej0ZFiFpsmo1FWZGaQ+CpeoaJqSG8YU41HfyOIxLOERcpR3JVcaYWgju7OzKr7/+rkuL8ywtztPpXqabecBV4d0wIVpJ5MspYXWNM52S8r/0WqcfN4lnfb+xAHqS2NZNF8pyhKrQzTMuX9zkbz//yOmg4OjoiO2dPYZFRMSl/sIhjWYbi3S7KYZ9Bg0TUsP4bBzppEC9H+c3+biuaqKfRO74ZMjDx1uytLSka2trLC0tcWlzg7zjgQJCONOI4V01Znj5gsHNEFKZKc7OpSb1ZZn2S7vdLqury9y5M8f+wQl72zs6GAxktHdCiIEsE/AeLePY32qdvf3+R94ZhgmpYbxHYZ0W2LdzpC1R0ipr1SkqDlHIvCPEkpOTUx4/fiob66u6trbG3NwCaytzgBBUUCLIuEmBxHPEvl0yJPGtz0FjGKvXIFrPdx07VFWFGPCZQ0VRIl6UTp6xttrl5s2r7O3dpTfoa3/wUI57o2rR0prE0wh7ElOrJTVMSA3jMxfR13Wlr7rQp4bvVVkH9R6gA4lEBHyGB8qiZGfvkEePn3Hlyhab6xvk+SYL81IlPQn4cbnPxL7rS3G8Tnj31Y8RpsQ6NL8LYZSm1bQStlKpTiTLci5srnP3zi329/fZ29ujLA8IpRI1VudnOm/RN8dsQmqYkBrGJ0CMEcE1ohZiQBScp5lMIk4mEmfqL6lqQF/Vhec8YR1/r41ItJOONKYeu16EUCrPn72Q3/94qJcuXmFtfZW5Tob3OSEEQqm43CEIMRbkeU4IZfU8VfhX65mfPvW0kNdbPJy/SJhcVDQh6roXsELmcjLn0RDxTvDdDqBkTim1YG4+58aNqwxHIw6Pe3rS+4ccHvZRBedTiU9ZJuFMr2lcL1ttvb4y+csE1zAhNYyvEXUURSCFb5XTOMJ52Hr6jIcPH7O6tszC7at0ux7vHTGWpIqcJBp1yUlbFM/OLn0HJTznPobj/L3M5KJDLFmYz5nrrDMcDrl5/TLPnj3ToihkOAyUMZCSqkCrBvl14lJdWmMYJqSG8XX74ZbonHWIESXPM0IZCWXktDfiybPnsvrb77q8vMjm6iJr60t0uzmqtUtObfqiRrI6DH2mS5S8m2MXXtGqcTLs2+7fIIBoibiMbrfDxUvr3Ll7k92DfUZlybOtHYZFxDmtXH+gLJOQioKGaM0ZDBNSwzBejfeeWHoikQgcHZ7y6NETWV9b1c3NZb5xN7h4aTPNJ9VI04NXxvuI03oza2rMX0bia4jp2IUml5rcaqebMSqGjEJBnsGtm1cZDkf0+0M9OjqS/nBAjKmrVdOSsaonTXuo9vkwTEgNw5jpFKv92hCaxBxI/Q5GBWzv7nP/zwdsbqywurTM2toGnW6OhhJlXEOqMVZCNw7tjrsV8Q7aA8XJw64Ftb6tLKjobBOcOaVwkRgDeafD5uY6RRnZ2TtgZ3dfTwePpX9aogreQQgRLymUPSpKrIGa8aVjn3DDeAeEoNXeIDjxeA+jUcmLFzvy5/2HPH2yxeHhMWURqwSceqRZK6TaEszm36IfsH2xa7lWaUR4OOzjJDA316XTyZjrZqytr3Dz+lXu3f2GC+tr+GyyAcM4ocnsqGGO1DCMWldeImghRpx3qdVBjDgH4uDw5IQHjx7LhYsbeuHiJll2g9W1RXyWQSiqKSky5XgbOXpHa10960xbYV5RB3p2Oo7T9JehHJFlXZxL7ltRFhbmuHbtKr1+wd7Bgfb7Q9nZO67uk/Z+VXVcLmQYJqSG0RaVWO3zVXMpp7NvvsTrpk6//snazhgjzgshkkphPOQiDEbKi+1dtp69YOv5DivraywsL5BlHhE/LnkRZoqmqr6fuFGr0YNKSnNq5o3Wr6laPGRZRiaOGArKUQTJWF5YRC/CYDDk+fPrbD9/of1+X4QM1RGhrB2pxzocGSakhumm+KlhziFdHM8M/GbKWek7U1bnUlehuq9rnRX6LkpD3rR+cfp5pZpnGmMlHs6hKGUUxCuDEu4/2pKVtT90eW2VlbVl8s4S4jMoyiRqUVCR9Lpc3RxfcSrvQIZml9M06x+RseOu1LSpP3WezHVTnegwzSTtdISMyGI34/qVCxx9c4uj3X1G/QEvdg6IZayeMcO5mGafNp8HPeN+zx8B7s5x6oZhQmp8dm5MZohkW1V868IXmSinkAjqv8KT5oiauiKVMXJw0uP+o0esbqyytLxAJ7vO0kKHLOugYYjq2S5AQhLk98dk8lQ91UWntLcsAt6ngenOKakVf0meORbnc65fvsDO3Rvs7e3p6XAkRXFCUY5Fun5Ma7hgmJAahvFarna6ZMU5oXcy5MnjLVmYm9ON1RU211ZYnL9AnncoY1kJTaz2V1MyUqRqwfeecwJnCVy7m1NqE9hpmivUs0gRR97JuHBxg2+/vcf+/iE7B0d62htI1IIyjhCfoeXkcmC6LaK+UugNw4TUML4aEW3/LAlGmv8ZY+D0dMSLF9vy6NETvXrlIouL86wuzyPicaIpvPuRxePsaxGcZBOLgySmJZGIqtDpdLh29TJ3797m8ZMtTk5OCXqCDkaIcxSaOh9ZQalhQmoYxmuLUVt4ypCSiWKEo6MTHj58zMb6KosLC2Q3LrG0OAeug3NllfGa9keR2EpE+ogXiSxL+9NRqbv9qabWEzFA3umwvr7K7du32Hr2gtPBSMvwRIpiRBmK6ly0X0TdljBOOXg953zaZ8owITWMr1pQ01cGEhgMA0+fbcvS0n1dX19laWmBTqdDt+PBZ0jVaL8WUHEfVkVmjT6rQ7F1wwnn3Dg8q+CdkrnIhc1Vvv/uG/r9Pv1BT3snRzI6UbJMiOqapvWvtVc6MZfNPkuGCalhfBWiOS1GNd7nlQ/zaCw5Purx+NGWXLx4UVdWllldXW6SeSKOQKrVzCrR0vcc7Z0eNj7rNUy47CoL1+OQLPXXHQz7dOc8t+9cpz8ccHhyyNHREaeDfbyk1LNYZV2357umx4wzRVTUdNT4PLDORobxnoVVo5AaGDnUeUZlZO/wiCdbz3n0eIvhKFKE5NrAtboC+aoO88M60ln9fcfOWppkoxgjrgpBjwY9MidcurjOrZtXuXXjOlcubejqcp7Gsong6lDuOQsO625vmCM1Pt+LfiogTD1eZ7gr51wz9Dn1hh3XcpZlmRJlGOeS1I3L36koTQ3qrn3NOHz6akF7HyL5MvFpjs8JZVkSYmS+2yHrdDjtj3jw4LF0skxv3LzGvW9u0+muI+KQat5pmhIjxDJUpSeuEbH6dddh1vHsVWmyfuvnj6/wdK86R9rUw2jtI3HOp6ooBUIgxIKiGKIiLCzMce/b2/R6xxwcnej28xM5POoTYyTPO83QcKrZsjEK4pMDrWtxm2c0O2qYkBqGUZZlEn5VilAiIVKW0B+M2Ds45tffH7C4uMjy8jKdPO2nOmLVh3cskLNEe3rRM2uP8/1a2IiTjPlOF+/ToPC5bs6VSxc5un2TZ8+2GfYeMhyW9PtDHBF1ikRB6r1WwIlDquSqtPjAYrqGCalhfDWO/iX7iuk2tkS1mkWq0OuP2N7Zk1/+9bturq1zcXOTjfVlOpkDJ6jG1M9iRqJPHWJthKflTts/e6eaOf29Vs03BPI8R0UYjUY457h44QLFaMTe7hF728fa7w9lMBgSYwnOV040eeWxg3a4qpG/aOr1G+zjZZiQGsbXJaizxSviXd6EzVOzhSSqB0cnZFvbcv/BI714cZO841lbXayGYkOWe7Jqvmc73Nt2n+2Qbn0c54n7u2c8Ok5jJBQl4jO8F9bW1rh75xZPn2xz2hvqycmJjMqYSmd8Gh+XtLiVqiEeR9p3bYpm1MypYUJqGF+9OxVPanSvijiPc4FYQlEE9g6OuP/gAZvrq6yuLLK8uIDzisaUcOSz8R5oLZK1+6y7Db1fwXy5jHnnCDESYzouBWJR0ul0uHHjBj/9eMxgMOLo5JDtvQNGRbKb3ucoSohKFPDVHFbBVRNjqnpak1HDhNQwzJ1O11CmhKJIBAaDghfPd+SPPx/q5SubbF5YZ211kcznaViAgohOtNZrP37biTbC3d4rfacae7YWpyxLYlCCgscTqUK80mFlZYW7d29zfNRjb29PT/oD6Q8GVSMHwXtHWYZWQlm9OVqLqAV3DRNSw/jq3SmiKKHVFUiIsaycpQcN9PtDnj7dkl/+tawba2t081ssz6cM11iWjZC2+92290bb+6jvz53GiX/Xz1KGUE2MSe5VXNUFSSMdhM21de7cvcXB0TEnvVPtnz6Q05FWI+Q8iCQXKg6RJKLJmYK+ahCsYXwCWB3p1/hWv2m07NxxaVSTYeLUhTbS2CB9Xx8xOeeY4jnH/RHPvMyaM1pl4boMcY5Rqezs7vPbHw958OAhR0dpgkoxioyKWoTdODFHlFTYEluOtOrtiwPnUXGt0pc3Pxfj0yczzrNDqy/nHHmek2UZzjm89+SZx0kghiFz3YzLFze4d/sGN29cZ2NthfmuJ/NSZf1C5lIJk6T/AyC0hq8ZhjlS45Mm1Y9q1TA9QjWecmxsUqZpcj5VA3LSVJJ6r66tzqqzxO5DEisVKFvC+rJ6Cn31472tMw3ajKMriwKcgM+q/c2M/mCEl4ydnX35z//4h66vbrCxsonvdOjkOc4rxWhAt+vpdHNOT4d4cWSZJ2hIM2OrOaZRU19fkZRRqxJaw8hTNuyZ0yVnFyZShZRjVWes5629RShjQETwuU8N7TUiRIiBTHLWlxe4d/smBwd77Lx4rv1+T477JVqmj0lRlniXOkCFWOK9J/MZo9HgzHOezY628K9hjtT4YG/zrItgfAM3Sstlusn7tL8+JNOOV6bcsXz8UVxnTkt7kkrlVkWEwajk6PCErWfP5fffHvDnn485Pj5F1eN91grhVgsEiRRFcea9jlKVwcjUKFmJr3U+Jo/XTb2lMuOrtWCoF2PNoiyCRpwElpfmuHP7Bt/du8ulixd0ruvx1aKNqMRQpEYN1dImaGnNjgxzpIZh1J5XJx1661tVxfvUMWo4jBwcHPHbb7+xsbbC4kKHxfkO3e484jLKWOA04lyGOCjLQIe8ErF2mH3cF/dNY6Mq56+hXst9t5yjiOAEQoTFpXlu37nJ0fEpOweHnPYHFOUhRYAQ62xkJVbZu0Q5s1ASG8VmmCM1jK9VRCeFoBEEDcQQmjaHIhBC4NnzF/LHnw95/mKH416fEELTqjHGmPYh827jUmv3N64vTY7wXQiPvsZDvKyTkniXXpuHxcV5rl67xL1vb3Pt+lVdXlqgk3m8g8wLWZbhp7KQp+tmDcMcqWF8pbxMCGJMsz2F8dzSx48f8+DBZS5cXGd1bZFOx6HiUQIu82RZRlEUzTizFGkdh27TCLZqZzPOWjOfNwc0VgLq3iqymsQvZeeKSx2LggZWVpa4981dDvZPODw+0f7gmUyLscbUetA5T9TSPjyGCalhGC8RVKepXpSSCAyLiAbY2d2T3+8/0EtXL7GyssT6xnLK0HUK6poMXY0T265V5mtE0Q+6bT1r1qiIUJYjnMtSUlCExYU5bl2/wuHRMXsH+xweHjIaFYxGEEORQrptMUZe2/0ahgmpYXyBaMv/pSbtVb1n1frPnWlEn257/QGPnjyV9X/+okvLi0h2g+WlDjlCIQEJQhlCqkWV1uPL+PHPus8Zx1flDJ0V3Mi7y/ZJ2eCqSpZ71jdWuX3rOoeHhxweHmuMj+TF9hGxqq0VlZR1DBONKGZ9bxgfG9sjNYyPTD1WzNXJ0FW27WgEO7sH/HH/EU+fPOfo6IRhEQkKIUSKGBvRPSss2srS/Xh7iyKCzxziUplK1BLVQCd3bK4vc/PGVW7dvMqFjVXtdiBzkPsUtq7Hw8108YZhjtT4ZNxS1UFm+uIX42Sj9Dqppe7zqrR+zvstMalHbU0knFTDKtvu5PyZoJMJP7PCj9Pn5F0ff+3K0rG4mWIqpP7tqtWoToHhsGRn90D++39+0cXlBRYXF5mfXwIcxahEXAZMjU+LVWN4F6v/yB0yozFG41zrv5VZbvr1zoVzs7NrY0wNF9L7FKrwbklZjshzz9Wrl/nxh28ZDAYcHR6zvXuIxoigSHRVg/8w0Rpx+nlE3Lm/NwwTUsNgcrC3tsRTmOwlO30R/ZwuqmkvsB0EVqI6VCMHR6dsPdvmwcOnXLp0kYWlLnPdDOezNCll1sKgainokY9eSpveM626HqUM41iOEGCu47h94yrHRydsv9jXXq8vJ8dDEJ+ydyPEl/QLTo9t/40YJqTGZ3CRn7541XWR774p+kvEdOo5zxPKdtLLrPt86D22aacnGqcPqJJPB9UMztQsKs1BOe2P2Hq+K4u//6kXLmywtr7C5Usb+MxXohQQhAyXkoy0Cqk2710dM45Tx+Gmji++t/cuRsE7lybFhEBZjhAV5rodupfnuTcq2N3dZ3dnT/v9LSlCqBr762e5MDJMSA3jrFtqhkl/PMeXBLL6N5P6/fLQ3xnTNhkK/YScd3NcMR13xOGd0B8Mefrkhfzy25964eIGKytL5MvzaEjDtaddmUZpSmHkE/j81Isb75M4hlAAQjcXyggX1tf49u4ddrYP6PeH7OweMipn7+9+uFmrhmFCarxvV6ofPrR2/vDs80RUXiqcH+RifCbkfM7dqDNv/cS+MOIIGjg4POGPP+7L5YvreuXyBRbmu2TS7iGcuiNp7dqrKSqeKkP4TPP82Q40nq3OebvPjvOEskSrphLOtfdUIx5hfi7j6rVLfP/DNxwdn+jpYCjDg9O0WTxl6U1AjU8Ny9o1XltEZ13APoSjO6+zzcu63dRTUs5LgvlsqOpFRTxlGdndO+L+w0c8fPSE46M+6nya+hLPfy8+9hCc6bmsAN5X751GnAefOVZXlrhx4xq3b91kY21VO1kaklCPkHuT998wzJEan5yQfiwRbS7EVXh2QtRrd3qOE61Hes16vE9xvy01ZajDslIZsTQdJk1fcQyHBVtPn8s///kvXV1axvtbLM11abr51qPIEKSezFOmNXO9N6sfWHtirByoxiarWCTiUm5us/CZm+tw+col7t07ZWd3j97piO29PYrYcucz30v7b9QwITXe/6Vs6nbS8bz6715imHR6t/KDWbVxB584HqCNugkHe55j+ZTE9MwxShpcptV7kyaiKE4iZaHs7h7w+2+PuLBxkeWVFeavXcX5VD7j0aYkRJzixRFe872clZD0boQ04pzHiSNqqEasSSvbOjWV6M532My7DG5d5cXOLba3t7U36Mlhb4iQTYX1Y/M5MAwTUuMDSE572PWMLNIzSUTp0utFyX3a0yrLshFOqRxEDOWZ0OlfOr6XNTwXIYaQNurEjfc6qws0EvFVHWEIAe+7lfgoWdZJ7u5cIfmr80nf+A14TSGdSpiqk2p8dfyahl2f9gseb+3I5v3HunHpMouLK6yvLdKZyyiLAToa0Ol6MueIsR6PXYdSXes5/fj5ztTITMx9e6uX75xLvYTrz4/4JvlINdKZm6MYFqgWeJ9x+eIaf//7d/T7h/QGxzp6vC+9fqpBzfM8NbCIAefq6EQqkWknkEvL7b7vOmfDMCE1zl7Y6x7oU65uXFbyiexLtWaPTu/j1qHdz2EP7dy9TdGJhY1q6sFbKujJKVvPdvj9jwdcWN8gyxzd7gpZJ6cclcRYUtahVOoSmDqT151NElPX/O59uNLx+5I1e56hVQObZY6g6cPX6TouX1zn1q1rPH+xzd7hiFHZoyjixExVy941TEiNj2VPz9VBwbU62UREPN77M8kiCjjX3rf6EOE1N24KW72QWT1Yawfk/dlj/9SFtH2ss/4dddy4YTSKvHjxQn77taNXL26SeWVleY7FhdRaL5SKiuIcVdP35AjrBJ+W4eVD5hy2E4dc9f6VYYRGIWqKMuRZh+XlRW7duMb+wQlb2ydahGdycDAklfpIc/zS9FSM1efQtVx0sP/eDRNS40NQXYimxFBaguRcNnNP8UOJVF0KUotOnUyT9kNjJbAh3VbJNlmWNWL62axxpgS1fdv+nfeesizp9fo8f/5c7j94pPMLORcurtPproDzhJBExjlX1Zq2zt9rRRTe3QIpRTLCWPwqIY1C04IyLdDSZzFqwEuWxPTmde49P+B0ONJe70RGo7KZ25paTrjW51jBwriGCanx/sQyvsZ9aC6yImMhzbKsCZO22/V9HLVxyUl5bcQ0HZJHGGfrZlnWHPfnTLtxu1aOLfMeERgWgaOjEx4+fMTK0hzXrlxhdWWBhblOah0Yy1RTKnHi/dexws00pOO60Xc4+YVxzXFdg1wLqfdprqp3jizvpD3QsqA71+HqtYt8+90dDo4O2dt7wf7+CWXR/sy69BqJ9eRVxpNm7L98w4TUeK9iOk48qffRppOO2kL60cOkKhNXfI3VnEpJSTgpzuyq484mFgCfG9NNJ+rXkJxb1WdYHCFEBkXB1vNnsrQ8r5evXGR9bYW5y5tk2RyxGBHCEO9ml4g0Lvd9f/Jc6hl89hj0zGvOMkdRBGIsyXPP6uoyd25dZe9gl4ODPYWnsr/XoygqUY6kTv/N48WWOzUME1Lj/fmcGT+ZLnZnwt3VQjoRdvxgod3J6R6p3rI9uUTPHFsK6wruM4jszgqbzxLTWlC1JRMxwPFRjyePt+TX1RVdW15mLs9YXVvESd1jN4wXHK3HrzsdyZloxet1QHr9hUGdIDQZuvZVvSwx4lRRAmUYEWKJc4JzQinKpcsbfHvvDoPTPqqiYfRYjg77RKp6W3VTwlxlKssZvTaM92ZTjK/ibXYz3m730o/BuLHBp9hFpjrmGXWw7YSWzyWj82XHWZYlIYRmPzGEULlTCCF9HRwc8vjxMx4+esqL3QMG/ZKoDvF5MvOt8/Rh62d1ch/0nOSwev5oWZbEGPGZ4DOBULKyvMCVqxvcvX2Dq1cusLQ4T5Y5MkmLC3mNhaJhmCM13tJ/SmMzRTJU4sQFzTlHiIGomi5ooSRGWFiYY2Fhgbm5ucYRZVmGluP5kDFGplu46vTtO7hu1zWH4qsEGql2x0TQUFaCU5B3PCJKp5OxurZMnmcqgjQTUbwnxtjUxWZZ1vz7YzFL2Oq6WKBp9F4TQgprigOXDB2DYcnTZ89l9ff7evHiJqurq7i8Qzf3hEJB0nsLEMoy7SG7vGn2ACDntDx6205I0xOCYph0uvXrlHomqwiEQAwB74QYhlzYWMd/l7G3d8DB7pEO+iPZ3jlifm6FUalVrpkQqy5Izjmcd5RF0Sy8xoMX9A2P37J/DRNSY4I49W9HjCV1i7k0fFmbC3je8c1Q79pV1BNVmvFfMtsRtGdwv+WVOM3XrC75s+aTtqXbOUeee7rdDt1uN5XqxPGg6fo+7e8/x+VRahuoSUiAXq/Poydbcvn+I93Y2GBubo65zhxBBYKiMaQsbMmqjNfPASX3AgGWFrvcvHGNw70eR4c9Pdw7Eo0luffNAAWV2gEr0jRs8BM1xdPO2MazGSakxju4VMWWc62FBjqdTBcWFpqw23mzPT/EJlSdCNVuJNAIvnPVa6g6HWWOufkOc3PpC7TprhOqCSTjcV6fl9sYzxetxVRJdgyGg8iLF9v8/vt9Njc3WV1dZ2lpgfn5ZULRq16rVCVB2oSL3XsOf8eqWslFx8uWVk1zfRnXMjt1xDKgQenmGTevXyOMlOPjHru7++wfnlCMRoQYUXy1wIrjDG7vkVbbyPbnxgTUMCE13uDq2+61q5M/r7IynJvcKc1ymF+YY2lpoXJ1rnGkqZA+Nk3jz+7vvUtHmpyUOElxTGKaCFIdbdQSnGsunLXb7HQyunM5We6IMYVBZ41S+xwupi87Rq3iruo8GgPDgbL9Ykfu33+gFzcvsLa6xPzGIrguMRSkxKxqIHgMVTP593kO3m6hJUAs0laDiGNtZYm7t29xcnLK/t6B/vr7n7K3e0gZI07AZRkhpIb/onWLyThO1NLxnu3k4sQwTEiNtxHZakwXCkpAgDwXFhbmWFxcZG5u7sw+naqiMVbJHh+uMQNTxxBjRKu9T3HVfpY4sszT6WTkuZ/4+1lh6k9dTM9k9E6IaHoPyjIkI+fh4PiEP/58wObmJpsX1pnLHd2OI4pDo5KpQ5zgXNo3LUfFtIesjKF7d5Ni1BHrhc5Ugth4zFuc+j7tz+Y+wzmIIS2m1teW+OG7b+j1ekQNGmMph8d9ijLgMkWcoyjHSVlp+yJ+ksPcDRNS47MiznAG436BMZZVj10lF+h0OiwsLLC4uEB3Lm9qAWtBqsOsL73QNxf8t3OkaTu2KvqoyiSE1Bs2xgit0pwYAzhHljvm57ssLMwzN59RFI4QwrjdXmy/ls/5wurw3lEUQ+o29MNBwfb2rjx6+FivXbnM+vI8ly6uM9edS/cTh8ZACIr3r37taSj4+1ghuAkBndU4RBS8pHrgYVEAkUwcmxsr/Pj9PU5PTzk+PtYYX8jeQY9YFulgVZGWYNvsUsOE1HgHInq+UNWCWvfZ9R7m51NYd3l5ucn2TOJTJXFoyyW+5z1SJeAka+2RTiaNJCFMId8QwUlGnucsLS2xvr7O2toaBwcDiqI4s1f2OTRsGLcH9C3BmVyheO8RIplPC57T0wFbW1vy66+/6vrKPCvLi8zPL1b7pLFVSjNj3/uDvCg3sRh42We0LEtEcjRGvHNELfFeuHLlEt9//y3HvRMiqr1BX/qDaqxe1ZlL1BM1Ne+oIyf1toSO5+K8PGJjGCakBlRtaFXQqQxX0dSo3kFqcq5pf7Tb7TI/P8/8/DyZOIQwTvSRODE8O4QwYVtUtHETvKXMJiOaJXchDqeRiCJVSziJEZU0/LrJ1qzKeBYXkoAsLy/qSW8gKbwHWZYz7n7zOfZojS3JixRFrMpZMvAQixHlCHb2jrj/5yM2N9a4ePEi3bkFYgxkXpuh386l8pnzbOe7caNyjoC2Px+uagxRJY7JuAF9URQ4p4goecczKgKqJcsrC1y/cYmi/JnTfp/d/X3C3iGj4dTnXqpyIRxaNbJPt7WA+2qLw529NQwTUiNdNLSKijoIk5mTdXBXNOLE4VzEe8/K0pKur2+yuLiI90IclXgU71tjyrK86o6jda+2CQF9U8c1drjTl+Es7Y8RyX0X1UAMEdFIlqe60iKUFGVkaWmZwahkeNpnY2WVa5cucuvmRXZ3txEHee4oRiWqHudzYl3jqGOBalX2JBc8fTxTx/ihQsN1PWPz/OIYh+YjQXx6GyQHCRz3C/54uCUbFy/oyvrvdBYW2NhcpZSA04A4x2g0IvNJUOoELhE3fu3V+ZG/+BIbEW6JUpxyek1HqkZw/cTCRnwkMsJ5R2RElguhiAxHJ6ysLnDlygX+7e8/0R8V+l///U95sX2EU5fqSktNLjaW1QDx+v1Mj59laX+5mR4z89YwTEiNaWPQ6lub9tXSRBBRRRwsdOdYW1tjc3Od9Y3VlCzrIYTYtGMbN1LXiSHR7+Qwp4RqouYxpobkKbqcXEs7A7NOKulkOVnWYWN9lQuba6ysLnJwcDrR89WLo/ysi+3r90Ba70M1QQUhRMeoVJ5uPWd9Y4VLly6Rd3OWF7qoU7wqKhBixImChmrPuDUeW6Q1Wu+v4fFEed1XU1MJr0ScT68vkkL3sXKWTgRxngsX1xiGgoOjY077Qw36UHb3DhkVBYibqH1Ot/VnIFKWccYRxJlHZBgmpF+1gEpLQOu9IkXa+ioRNJJlwsrKEpcuXWB9Y7Wqwyyq8Fg9Dmu8L5rGcr2bw5sO9jXCoFPupr7UVvubQWMr2ShdJL33dDodNtfWuXzhIhc21nT72Y6c9hWHNA3utRLms89ed/rRz+DtlWbPs90aMcbIaBR4/nxb5udy3VxbZ2V1kcW5S+SZhxCrMXQKTnCV6KQtRG2E5+1PQXyrjVfnHBIdQWO1x5vCss45xEGnk3NhY50fvvuWMiplVC1DkP3DI2KIhIJm9Fq95kpVP9OJZu6czF4TVMOE1Ji6qNVJK1IV29XuzjmYX+hy8dIFvXLlEktLKTklSEhudWrYdJ3o87blL+eFdtPPQytJpE6MGjdlqC/0dfu/Zp+0EpK5uQ4XL2xw6cJFniw9oxgdIxHEu+bxHFVphk4L6ueRzTs9v7QWnxgjZYj0eqc82dqS9fureuXqBTbWV1nOOimUj6/C+YKXLIWIY2zOzdtmuqatTnnpfIOXhcadpgUckhaATRMOqfb1iRBLup2Mi5fW+UHvoVEIsdTf/3ggB/snqAdfTS8oyzCeHteqjZ4+f59/NrdhQmq82wut6oSISuXgXOUsnUCISuaE1aVFrly5xNVrl1ldXsE7GI5GZF6bNmtuqvQlMplcNPtq+pILaeuCfUa8qmHdE1aRCYPdXPhSdnF90Y6EUJDnORcubHD18kUerq/q0VFPQhFxRNTlZD4lKYnOLg56vVmunwa1K23Pjk0zTOFgv8eDPx/JtcuXdGNtDXdtk4VuB8lTeFtjWlSpQqSaDCPVOX5rPdHWjNM3E9L271NaXJ0unhKC6uhDJrDs58jzK2RZRogFw2Ffh8O+DPoR78eh4rLQquH/OWF9nR7LZhgmpF892pSqUHUF8q2QW2zCoZ1uxvrGml6+fJHNzQ0Wl+bJc8doENO1RVNGpaqrxMqhWjaNAdKdYkt8qltNmbz1NXnWbaxDxCITPz/vQhtVkZiGVseQ2gS6au5mc9EEunMdVpaWuXLpEpcuXOTF811Gp33KYoRz6b4hxCpsPT5PdS/bzyLGUIV02+VAdeOJ6l0mlrC3t88fDx6ysblGdy4nv7xJ13cY9gs0KtFVoWHqoQBpgHiUKhlJXcqQfsPbpH36Fp9fqbYWPHVYV5Aqa1uJWlTR44yF+Zwb1y5RliMGgx7OOf3Xvx5IWbZaIjo5U/YzO8lNqnx2TFANE9Kv3pG2FLUehp1meVedcTx0c8+lSxe4c+cON27cYGVlpbkYi/iqAbhLe06q1Wg1h4qvWyZUTRKqgeHtW1L3obqU4mW3UUiO16X7IxBDK8RYCXggNCm1KpIur5IukM6lTk0xQifrsNCd4/KlS9y+eYvdnQMtixdydNInxIi4ak8x1gsN+FzHcE2LaXshJQ4Gw4LHj57K2vKSrq2ssLq8xPx8F5flyY22Z8wKRHVNZ6B01l21PHr927EI/fVzmj6qdUvI1InLO18tuCJFUYB4opQQlLm5nBs3r1CWP7O8vEJZqG7vHMne3h5lGXAeYpWQO15wOKh68tIK6yYxNRE1TEiN870MoMzNzbO8vMC1a1f0zp1bXL16lcXFJQDKoIjPcNUeUwgxXYWcx+OqodtVGzahuXzG1m0KFsamt9KsW0SaYcw6EVSrHlelyg+qH08gpv2u1C/WgWbEWKRjcKnHKpmj253n4voFbt68yfbOPsOBahl35PR0kKbdVCG/s6Zp2mF/ugLaJF6FcYlMvU8cgpJlUJawu3fIoyfPuXFjh2vXrqXuVUsLKVIRlSiKaKrS1RhRFZyvFlGAypvd1o5y/Ek4e1a9yMyft3+v4iCWaByX5jjnUAd51sVlniIqRZn2PFcWF7hx8xpZPk9/AP/65Q8ty1JOTk6qCESoxq1BCOfVi34+YX3DhNT4AKQwZmqll3qQplCmCMzNzXHv3j39f//3/+Lb7++xurFJ3u3iBcpiiJMO4pOQOnU4Bd/JcZqK5X2WT17Yq8eVZtpZbJzmm94COO+mQn0hlcDoOPSrkLoa+U666GtKKBoVgU5njs3NeX76aQ4lpyw8x/0hw2FBGUPVUGKc2Qkvm3TTPo6Pk4wy/bwpG3Vyxmy9V5rmr5YUAUoF75W9vX357bc/dH19Pc2bXVhszH69gEm9eOt961C993/l/at63Erah3bV56J965CZP69vNcQUsXAZ7Y9CJDWqz7odyhhA0zjAoigoy8jiwjLffruJuEXWNy6xtLSi//rXv+TFi22KoqopVT1bN2sYJqTG7IvvdO0nOEkX2qXlZZ2fX8R7z2AwZHdnn8NDRwgFsRzhRcjydLEpyxKH4PMM0bp926TATF9Qgb+0t3Ze0/QUCo7Vg097mOnnd2R4VHL6/VEaWL60yMrKip6c9uW41xsnQ52T1PR5vL96rqtKCWZJOMoIJ70+W893uH//EVnWIYT28Op69SKTOWJ/8f2rWze+reOe/nxNN3QIKFGlSXyroxlKWjzOzy+yvr7OxsaG9nqnUpYlZRHH+/u4cyI2hmFCarR0IcRxzz4nDsk94j0BlZPTnj7d2ub45DSt9bUkhBKNZZpN6rMmdCiQ5jwyO/Nxeu/zrYSUWQ0aIBKaC/W0kE4/v1OP+AyNjt7piJPjU+o9sbIsm3AyWu+TfhmuZJxspIhPdaIxBk5ORjzd2hbvf9XD4xN2d/ep++82Dt/JhON/WbKRw58vpFJPXYl/YRFwjrDq5DcxzVjDOY/4urY4/Tyqx+dLnPZHHB+fVCWzabB5HRIvyxIITW1xnbWrmDs1TEiNVuiv7Uwb4xUFdcr+/iFlWcru/oE6J2goKtda1WNqiU9NdtN0FQTvHU6FUkMyBy31kupxU1ZttbaXd3P8kxffqnxnKmPpTBJTFHAeIadUZTgIHJ+cyulwUI2AHi83VP/axf1TFlJNWTVVyQiUIdDrDXj65Jn0TvpsPd5K6wgNxBkLiVedi1c1/h8PNph9q01W76zfn31+NzUAvCzLJoxdb0EETdnoZVSUDiKpJ3Sv15OTk5OUoNRqwHB28aktV2rO1HjFNcpOwdcjpCJuovi8XW/o/ThhpW4VV7dVizGSVYk+KUznEFEcnqDlmRCrU0eU+vbtm57LOXWodVhu2pnOTmZxVZJvRqz2C2OMREJKOKrLc3Rs4YWs8nPpgvqp7JHOkLKXCFh1nE7JnE/nsnKYufNkWZb2IVuZvlq1DpweOfdXhbR2tOelE02GV89GGOpBC26WI4VW7Wy1qQop1BsjURVVh3d504BhNBo15S+T76k75z01ITVMSA3GSTSTnYNk6mLhqrKW6gIcIlFj06i+jW99dNoXWpnRNCHyFlM0JM5wpONkIKetzj46+yDGTYsygqZesrHuv+o0LQbQM4NUP3chnV5JSTUE3Es1BSWkcpJ8oua03WXKn2kw/zLn+9L7nOtHX33b/pzWb62bKeSxiXzEidALZ0QzLRxkxsIME1LjjbHQ7leyXNI6YKVK02BepaU0qdgwXcDqJuGpID3quAygvhiVcbyi19ZlzU1fi6rxZ39dcmJVXjOZEJKu3a4KVdeOJU6+rmaaixCbMVpSlddU5yJURZYSvvjVpapUvWbrTlSVe5uonU31v+l8VQuqVoj+ry3i3raF5HnSJmfesRg11Uk36h2rSEOdpS6tBvbjblATimsYJqTGa1+ZpCUdrTCeqmuGaWe5UJZlcxGaGL+mtTscP3SY8kkRfTvnVs9QFWku/G1XqqSSnCr9qPW84wmXIooGQSWkLjm4GRdOmXHF/kKmgEw0Z1ACdeN+SZcApfpZVfoik+9gUFpj8s7eysvmeUokvjR0+6rbsxGOup1jfZghhnGno2ZhV802jWnbot2ooh3CNox35FWMr/5DIP7cC1lqnffXLjjjrN23G5D86vKJycL56dDg2ftyjmC+mbP6XC/EZ7KgZ2RZM7Uk+et7nK++fdnn72Xn++VOt318JpiGCanxkS+27/tC9KrQ36dyIfxShfTtDa9+kON5MyH9/N8n4/PBQruGXXzsvf6gwmsYXxrOToFhGIZhmCM13sJRnDfEeNbAY8MwDMMcqXGOmJpgGoZhmCM13gIrC/h6F1GGYZiQGu9AQM8T0Y+dtWsYhvEp4+0UGIZhjtowDMMwDMMwDMMwDMMwDMMwDMMwDMMwDMMwDMMwDMMwDMMwDMMwDMMwDMMwDMMwDMMwDMMwDMMwDMMwDMMwDMMwDMMwDMMwDMMwDMMwDMMwDMMwDMMwDMMwDMMwDMMwDMMwDMMwDMMwDMMwDMMwDMMwDMMwDMMwDMN4e/4/wc3lBuc0YVEAAAAASUVORK5CYII=" alt="Kikanu k monogram" class="hero-k"/>
+      <div class="hero-wordmark-wrap">
+        <span class="hero-wm-line"></span>
+        <span class="hero-wordmark">Kikanu Real Estate</span>
+        <span class="hero-wm-line"></span>
+      </div>
+    </div>
+
+    <div class="hero-eyebrow">Premium Developments · Uganda &amp; Kenya</div>
+
+    <h1 class="hero-headline" id="hero-headline">
+      Elevating<br><em>living</em><br>in East Africa.
+    </h1>
+    <p class="hero-sub">
+      Premium residential developments, strategic hospitality investments, and expert property management across Uganda and beyond — built on trust, quality, and secure title.
+    </p>
+    <div class="hero-ctas">
+      <a href="#developments" class="btn-ink">
+        Discover Portfolio
+        <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </a>
+      <a href="#contact" class="btn-outline">Investment Inquiry</a>
+    </div>
+    <div class="hero-trust" aria-label="Trust signals">
+      <div class="trust-item"><span class="trust-dot"></span>Registered Developer</div>
+      <div class="trust-item"><span class="trust-dot"></span>Secure Land Titles</div>
+      <div class="trust-item"><span class="trust-dot"></span>Partner Network</div>
+      <div class="trust-item"><span class="trust-dot"></span>Full Property Management</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap" aria-hidden="true">
+  <div class="marquee-track">
+    <span class="marquee-item">Kitukutwe <span class="marquee-sep"></span></span>
+    <span class="marquee-item">Bugolobi <span class="marquee-sep"></span></span>
+    <span class="marquee-item">Kiwatule <span class="marquee-sep"></span></span>
+    <span class="marquee-item">Nairobi Expansion <span class="marquee-sep"></span></span>
+    <span class="marquee-item">Premium Residential <span class="marquee-sep"></span></span>
+    <span class="marquee-item">Airbnb Management <span class="marquee-sep"></span></span>
+    <span class="marquee-item">Boutique Hospitality <span class="marquee-sep"></span></span>
+    <span class="marquee-item">Off-Plan Opportunities <span class="marquee-sep"></span></span>
+    <span class="marquee-item">Kitukutwe <span class="marquee-sep"></span></span>
+    <span class="marquee-item">Bugolobi <span class="marquee-sep"></span></span>
+    <span class="marquee-item">Kiwatule <span class="marquee-sep"></span></span>
+    <span class="marquee-item">Nairobi Expansion <span class="marquee-sep"></span></span>
+    <span class="marquee-item">Premium Residential <span class="marquee-sep"></span></span>
+    <span class="marquee-item">Airbnb Management <span class="marquee-sep"></span></span>
+    <span class="marquee-item">Boutique Hospitality <span class="marquee-sep"></span></span>
+    <span class="marquee-item">Off-Plan Opportunities <span class="marquee-sep"></span></span>
+  </div>
+</div>
+<div class="divider"></div>
+
+<!-- ================================================================
+     OVERVIEW
+================================================================ -->
+<section id="overview" aria-labelledby="overview-title">
+  <div class="inner" style="padding-top:7rem;padding-bottom:7rem;">
+    <div class="overview-grid">
+      <div>
+        <p class="section-label reveal">About the Firm</p>
+        <h2 class="section-title reveal rd1" id="overview-title">
+          A new standard<br>for <em>East African living.</em>
+        </h2>
+        <p class="overview-body reveal rd2">
+          Kikanu Real Estate is the <strong>property development and management arm</strong> of Kikanu Group — a disciplined practice built on three convictions: that quality in construction is non-negotiable, that every transaction must rest on a <strong>secure legal foundation</strong>, and that East Africa's urbanising middle class deserves developments that do not compromise between aspiration and affordability.
+        </p>
+        <p class="overview-body reveal rd3">
+          We develop <strong>premium residential units</strong> in Kampala's most strategically positioned neighbourhoods, structure <strong>Airbnb and short-term rental portfolios</strong> for investors seeking yield, develop and manage <strong>boutique hospitality assets</strong>, and provide <strong>full-service property management</strong> — from leasing and maintenance to tenant relations and financial reporting — for individual owners and institutional clients alike.
+        </p>
+        <div class="overview-quote reveal rd4">
+          <blockquote>"Every wall we build is a commitment. Every title we deliver is a promise kept."</blockquote>
+          <cite>— Development Philosophy, Kikanu Real Estate</cite>
+        </div>
+        <div style="display:flex;gap:1rem;flex-wrap:wrap;" class="reveal rd5">
+          <a href="#developments" class="btn-ink">
+            Our Developments
+            <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </a>
+          <a href="#contact" class="btn-outline">Enquire Now</a>
+        </div>
+      </div>
+      <div>
+        <!-- Architectural drawing placeholder — replace with actual site renders -->
+        <div class="overview-drawing reveal rd2">
+          <svg class="drawing-lines" viewBox="0 0 300 380" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <!-- Architectural floor plan sketch lines -->
+            <rect x="20" y="20" width="260" height="340" fill="none" stroke="rgba(184,150,62,0.15)" stroke-width="1"/>
+            <rect x="40" y="40" width="100" height="130" fill="none" stroke="rgba(184,150,62,0.1)" stroke-width="0.8"/>
+            <rect x="160" y="40" width="100" height="130" fill="none" stroke="rgba(184,150,62,0.1)" stroke-width="0.8"/>
+            <rect x="40" y="190" width="220" height="150" fill="none" stroke="rgba(184,150,62,0.1)" stroke-width="0.8"/>
+            <line x1="90" y1="40" x2="90" y2="170" stroke="rgba(184,150,62,0.08)" stroke-width="0.5"/>
+            <line x1="210" y1="40" x2="210" y2="170" stroke="rgba(184,150,62,0.08)" stroke-width="0.5"/>
+            <line x1="40" y1="105" x2="140" y2="105" stroke="rgba(184,150,62,0.08)" stroke-width="0.5"/>
+            <line x1="160" y1="105" x2="260" y2="105" stroke="rgba(184,150,62,0.08)" stroke-width="0.5"/>
+            <line x1="40" y1="265" x2="260" y2="265" stroke="rgba(184,150,62,0.08)" stroke-width="0.5"/>
+            <line x1="150" y1="190" x2="150" y2="340" stroke="rgba(184,150,62,0.08)" stroke-width="0.5"/>
+            <!-- Dimension marks -->
+            <line x1="20" y1="10" x2="280" y2="10" stroke="rgba(184,150,62,0.12)" stroke-width="0.5"/>
+            <line x1="20" y1="7" x2="20" y2="13" stroke="rgba(184,150,62,0.2)" stroke-width="0.8"/>
+            <line x1="280" y1="7" x2="280" y2="13" stroke="rgba(184,150,62,0.2)" stroke-width="0.8"/>
+            <text x="150" y="8" font-family="Syne,sans-serif" font-size="6" fill="rgba(184,150,62,0.4)" text-anchor="middle">24.00m</text>
+            <!-- North arrow -->
+            <circle cx="270" cy="355" r="10" fill="none" stroke="rgba(184,150,62,0.15)" stroke-width="0.8"/>
+            <path d="M 270 347 L 270 363 M 263 355 L 277 355" stroke="rgba(184,150,62,0.2)" stroke-width="0.8"/>
+            <text x="270" y="344" font-family="Syne,sans-serif" font-size="6" fill="rgba(184,150,62,0.4)" text-anchor="middle">N</text>
+          </svg>
+          <span class="drawing-label">Ground Floor Plan — Typical Unit</span>
+          <!-- Replace above with: <img src="floor-plan-typical.jpg" alt="Typical 3-bed floor plan"> -->
+        </div>
+        <div class="arch-stats reveal rd3" style="margin-top:1px;">
+          <div class="arch-stat">
+            <span class="arch-stat-ghost" aria-hidden="true">3</span>
+            <span class="arch-stat-num" id="stat-devs">3</span>
+            <span class="arch-stat-label">Active Developments</span>
+          </div>
+          <div class="arch-stat">
+            <span class="arch-stat-ghost" aria-hidden="true">4</span>
+            <span class="arch-stat-num" id="stat-blocks">4</span>
+            <span class="arch-stat-label">Blocks at Kitukutwe</span>
+          </div>
+          <div class="arch-stat">
+            <span class="arch-stat-ghost" aria-hidden="true">K</span>
+            <span class="arch-stat-num">KE</span>
+            <span class="arch-stat-label">Kenya Expansion</span>
+          </div>
+          <div class="arch-stat">
+            <span class="arch-stat-ghost" aria-hidden="true">4</span>
+            <span class="arch-stat-num">4</span>
+            <span class="arch-stat-label">Service Pillars</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- ================================================================
+     DEVELOPMENTS
+================================================================ -->
+<section id="developments" aria-labelledby="dev-title">
+  <div style="padding:7rem 0 0;background:var(--bg-2);">
+    <div class="inner">
+      <p class="section-label reveal">Current Developments</p>
+      <h2 class="section-title reveal rd1" id="dev-title" style="margin-bottom:5rem;">
+        Three locations.<br><em>One standard of excellence.</em>
+      </h2>
+    </div>
+  </div>
+
+  <!-- KITUKUTWE -->
+  <div class="property-block" id="kitukutwe" aria-label="Kitukutwe development">
+    <!-- Replace with real Kitukutwe render photography -->
+    <div class="property-visual kitukutwe-bg">
+      <span class="property-location-num">01 / Kitukutwe</span>
+      <span class="property-icon">🏗️</span>
+      <span class="property-placeholder-label"><!-- Add Kitukutwe render here --><br>Premium 3-Bed Units · 4 Blocks</span>
+    </div>
+    <div class="property-info reveal">
+      <div class="property-location">Kitukutwe, Kampala</div>
+      <h3 class="property-name">Kitukutwe<br>Gated Estate</h3>
+      <div class="property-type">Premium Residential · 4 Blocks</div>
+      <p class="property-desc">
+        Kitukutwe Gated Estate comprises <strong>four blocks of premium 3-bedroom residential units</strong> in one of Kampala's most strategically accessible neighbourhoods. Each unit is designed to the standard of a discerning owner-occupier: generous living areas, quality finishes, fitted kitchens, and a master bedroom suite that reflects the Kikanu commitment to spatial generosity. The gated community configuration provides security, shared amenity access, and the residential coherence that drives long-term capital appreciation.
+      </p>
+      <div class="property-specs">
+        <div class="spec"><span class="spec-val">3</span><span class="spec-key">Bedrooms</span></div>
+        <div class="spec"><span class="spec-val">4</span><span class="spec-key">Blocks</span></div>
+        <div class="spec"><span class="spec-val">Gated</span><span class="spec-key">Community</span></div>
+        <div class="spec"><span class="spec-val">Off-Plan</span><span class="spec-key">Available</span></div>
+      </div>
+      <div class="property-tags">
+        <span class="p-tag">Premium Finish</span>
+        <span class="p-tag">Secure Title</span>
+        <span class="p-tag">Airbnb Ready</span>
+        <span class="p-tag">Off-Plan Discount</span>
+        <span class="p-tag">Fitted Kitchen</span>
+      </div>
+      <a href="#contact" class="btn-ink" style="align-self:flex-start;">
+        Enquire About Kitukutwe
+        <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- BUGOLOBI -->
+  <div class="property-block" id="bugolobi" aria-label="Bugolobi development">
+    <!-- Replace with real Bugolobi render photography -->
+    <div class="property-visual bugolobi-bg">
+      <span class="property-location-num">02 / Bugolobi</span>
+      <span class="property-icon">🏢</span>
+      <span class="property-placeholder-label"><!-- Add Bugolobi render here --><br>Upscale Residential / Commercial</span>
+    </div>
+    <div class="property-info reveal">
+      <div class="property-location">Bugolobi, Kampala</div>
+      <h3 class="property-name">Bugolobi<br>Mixed-Use Development</h3>
+      <div class="property-type">Residential &amp; Commercial · Prime Location</div>
+      <p class="property-desc">
+        Bugolobi occupies one of Kampala's most coveted addresses — a neighbourhood that successfully combines <strong>proximity to the city's commercial core</strong> with a residential quality that attracts Uganda's professional class, expatriate community, and institutional tenants. Kikanu Real Estate's Bugolobi development offers an upscale residential and commercial mix positioned to capitalise on the neighbourhood's sustained rental demand, high occupancy rates, and proven capital appreciation track record.
+      </p>
+      <div class="property-specs">
+        <div class="spec"><span class="spec-val">Prime</span><span class="spec-key">Location</span></div>
+        <div class="spec"><span class="spec-val">Mixed</span><span class="spec-key">Use</span></div>
+        <div class="spec"><span class="spec-val">High</span><span class="spec-key">Yield Zone</span></div>
+        <div class="spec"><span class="spec-val">Managed</span><span class="spec-key">Available</span></div>
+      </div>
+      <div class="property-tags">
+        <span class="p-tag">Expatriate Quarter</span>
+        <span class="p-tag">Commercial Ground Floor</span>
+        <span class="p-tag">High Occupancy</span>
+        <span class="p-tag">Property Managed</span>
+      </div>
+      <a href="#contact" class="btn-ink" style="align-self:flex-start;">
+        Enquire About Bugolobi
+        <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- KIWATULE -->
+  <div class="property-block" id="kiwatule" aria-label="Kiwatule development" style="margin-bottom:0;">
+    <!-- Replace with real Kiwatule render photography -->
+    <div class="property-visual kiwatule-bg">
+      <span class="property-location-num">03 / Kiwatule</span>
+      <span class="property-icon">🏡</span>
+      <span class="property-placeholder-label"><!-- Add Kiwatule render here --><br>Contemporary Homes &amp; Apartments</span>
+    </div>
+    <div class="property-info reveal">
+      <div class="property-location">Kiwatule, Kampala</div>
+      <h3 class="property-name">Kiwatule<br>Contemporary Residences</h3>
+      <div class="property-type">Family Homes &amp; Apartments · Professional &amp; Family Market</div>
+      <p class="property-desc">
+        Kiwatule has emerged as one of Kampala's most dynamic residential corridors — <strong>accessible, rapidly developing, and strongly demanded</strong> by Kampala's growing professional and family demographic. Kikanu Real Estate's Kiwatule development delivers contemporary homes and apartments that meet the aspirational expectations of this market: modern architecture, quality construction, and lifestyle amenities that position each unit as a long-term home, not merely a house.
+      </p>
+      <div class="property-specs">
+        <div class="spec"><span class="spec-val">Modern</span><span class="spec-key">Architecture</span></div>
+        <div class="spec"><span class="spec-val">Family</span><span class="spec-key">Oriented</span></div>
+        <div class="spec"><span class="spec-val">Growing</span><span class="spec-key">Corridor</span></div>
+        <div class="spec"><span class="spec-val">Secure</span><span class="spec-key">Title</span></div>
+      </div>
+      <div class="property-tags">
+        <span class="p-tag">Family Homes</span>
+        <span class="p-tag">Professional Market</span>
+        <span class="p-tag">Modern Amenities</span>
+        <span class="p-tag">Capital Growth</span>
+      </div>
+      <a href="#contact" class="btn-ink" style="align-self:flex-start;">
+        Enquire About Kiwatule
+        <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- ================================================================
+     KENYA EXPANSION
+================================================================ -->
+<section id="kenya" aria-labelledby="kenya-title">
+  <div class="kenya-ghost" aria-hidden="true">NBO</div>
+  <div class="inner" style="padding-top:7rem;padding-bottom:7rem;">
+    <div class="kenya-grid">
+      <div>
+        <p class="section-label reveal">Future Expansion</p>
+        <h2 class="section-title reveal rd1" id="kenya-title">
+          Next horizon:<br><em>Nairobi.</em>
+        </h2>
+        <p class="body-text reveal rd2" style="margin-bottom:2rem;">
+          East Africa's most sophisticated real estate market is our next frontier. With the Nairobi Metropolitan Area generating the continent's most sustained luxury residential demand — and Westlands and Riverside Drive representing two of Sub-Saharan Africa's most desirable addresses — Kikanu Real Estate is positioning deliberately for entry into Kenya's premium property segment.
+        </p>
+        <div class="nairobi-cards reveal rd3">
+          <div class="nairobi-card">
+            <span class="n-tag">Priority Location 01</span>
+            <h4>Westlands</h4>
+            <p>Nairobi's most dynamic mixed-use precinct — home to multinational headquarters, luxury retail, and a high-density residential market with demonstrably strong yields for premium furnished units targeting the expatriate and corporate tenant segment.</p>
+          </div>
+          <div class="nairobi-card">
+            <span class="n-tag">Priority Location 02</span>
+            <h4>Riverside Drive</h4>
+            <p>One of Nairobi's most prestigious residential addresses — tree-lined, quiet, and commanding premium rentals from the diplomatic community, senior executives, and international organisations. Our target for Kikanu's first Nairobi boutique development.</p>
+          </div>
+        </div>
+        <div style="margin-top:2rem;" class="reveal rd4">
+          <a href="#contact" class="btn-gold">
+            Register Interest — Kenya
+            <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Kenya SVG map -->
+      <div class="kenya-map reveal rd2">
+        <svg viewBox="0 0 320 360" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;max-height:420px;" aria-label="Map showing Nairobi target locations for Kikanu Real Estate expansion">
+          <defs>
+            <pattern id="kgrid" width="20" height="20" patternUnits="userSpaceOnUse">
+              <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(184,150,62,0.07)" stroke-width="0.5"/>
+            </pattern>
+            <filter id="glow2"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <rect width="320" height="360" fill="url(#kgrid)"/>
+          <!-- Simplified Kenya outline -->
+          <path d="M 80 40 L 120 30 L 180 35 L 230 55 L 260 90 L 270 130 L 265 170 L 258 200 L 260 230 L 255 260 L 240 285 L 210 300 L 175 310 L 140 300 L 105 280 L 80 255 L 65 225 L 58 190 L 60 155 L 55 120 L 62 85 Z"
+            fill="rgba(184,150,62,0.06)" stroke="rgba(184,150,62,0.3)" stroke-width="1.2"/>
+          <!-- Nairobi marker -->
+          <circle cx="145" cy="218" r="8" fill="rgba(184,150,62,0.25)" stroke="none"/>
+          <circle cx="145" cy="218" r="6" fill="var(--gold)" filter="url(#glow2)"/>
+          <circle cx="145" cy="218" r="14" fill="none" stroke="var(--gold)" stroke-width="1" opacity="0.35">
+            <animate attributeName="r" values="12;22;12" dur="2.8s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0.35;0;0.35" dur="2.8s" repeatCount="indefinite"/>
+          </circle>
+          <text x="158" y="215" font-family="Syne,sans-serif" font-size="8" fill="rgba(28,26,23,0.8)" font-weight="600">Nairobi</text>
+          <!-- Westlands pin -->
+          <circle cx="136" cy="208" r="4" fill="var(--gold)" opacity="0.7" filter="url(#glow2)"/>
+          <text x="88" y="206" font-family="Syne,sans-serif" font-size="6.5" fill="rgba(28,26,23,0.6)">Westlands</text>
+          <!-- Riverside pin -->
+          <circle cx="142" cy="222" r="4" fill="var(--gold)" opacity="0.7" filter="url(#glow2)"/>
+          <text x="88" y="226" font-family="Syne,sans-serif" font-size="6.5" fill="rgba(28,26,23,0.6)">Riverside Dr.</text>
+          <!-- Uganda marker (origin) -->
+          <circle cx="105" cy="158" r="4" fill="rgba(74,85,104,0.5)" filter="url(#glow2)"/>
+          <text x="112" y="161" font-family="Syne,sans-serif" font-size="6" fill="rgba(28,26,23,0.45)">Kampala</text>
+          <!-- Route line -->
+          <path d="M 105 158 Q 115 188 136 208" fill="none" stroke="rgba(184,150,62,0.25)" stroke-width="1" stroke-dasharray="3 3"/>
+          <!-- Label -->
+          <text x="160" y="345" font-family="Georgia,serif" font-size="9" fill="rgba(184,150,62,0.2)" text-anchor="middle" letter-spacing="3" font-style="italic">NAIROBI EXPANSION</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- ================================================================
+     EXPERTISE PILLARS
+================================================================ -->
+<section id="expertise" aria-labelledby="expertise-title">
+  <div style="padding:7rem 0;background:var(--bg-2);">
+    <div class="inner">
+      <p class="section-label reveal">Areas of Expertise</p>
+      <h2 class="section-title reveal rd1" id="expertise-title">
+        Four pillars.<br><em>One integrated offering.</em>
+      </h2>
+      <div class="expertise-grid reveal rd2" role="list">
+        <div class="expertise-card" role="listitem">
+          <span class="exp-num">01</span>
+          <span class="exp-icon">🏗️</span>
+          <h3 class="exp-title">Residential Development</h3>
+          <p class="exp-desc">From individual family homes to multi-block gated estates — we develop with a quality standard that survives the test of time, secures value, and exceeds the expectations of buyers who have seen what premium development looks like in more mature markets.</p>
+        </div>
+        <div class="expertise-card" role="listitem">
+          <span class="exp-num">02</span>
+          <span class="exp-icon">🛋️</span>
+          <h3 class="exp-title">Airbnb &amp; Short-Term Hosting</h3>
+          <p class="exp-desc">Furnished unit management, platform optimisation, dynamic pricing, guest experience design, and full operational management for investors seeking passive yield without hands-on management burden. We manage the unit; you collect the return.</p>
+        </div>
+        <div class="expertise-card" role="listitem">
+          <span class="exp-num">03</span>
+          <span class="exp-icon">🏨</span>
+          <h3 class="exp-title">Hotels &amp; Boutique Hospitality</h3>
+          <p class="exp-desc">Boutique hotel development and management — from concept and design to fit-out and operation. We target the premium mid-market and boutique luxury segments underserved in East Africa's fastest-growing cities, creating hospitality assets with strong yield and brand equity.</p>
+        </div>
+        <div class="expertise-card" role="listitem">
+          <span class="exp-num">04</span>
+          <span class="exp-icon">🔑</span>
+          <h3 class="exp-title">Full Property Management</h3>
+          <p class="exp-desc">End-to-end management for residential and commercial property owners: tenant sourcing and vetting, lease administration, maintenance coordination, financial reporting, and legal compliance. Professional management that transforms property ownership into truly passive income.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- ================================================================
+     PARTNERS
+================================================================ -->
+<section id="partners" aria-labelledby="partners-title">
+  <div class="inner" style="padding-top:6rem;padding-bottom:6rem;">
+    <p class="section-label reveal">Our Partners</p>
+    <h2 class="section-title reveal rd1" id="partners-title">
+      Strategic alliances.<br><em>Seamless transactions.</em>
+    </h2>
+    <p class="body-text reveal rd2" style="max-width:560px;margin-bottom:3rem;">
+      Kikanu Real Estate works with Uganda's most respected property agents and service partners to deliver smooth, legally sound transactions for every buyer and investor.
+    </p>
+    <div class="partners-grid reveal rd3" role="list">
+      <!-- Replace logo placeholders with real partner SVG logos -->
+      <div class="partner-card" role="listitem">
+        <div class="partner-logo">RB</div><!-- Add Realty Boris logo here -->
+        <div class="partner-name">Realty Boris</div>
+        <div class="partner-role">Licensed Property Agent</div>
+      </div>
+      <div class="partner-card" role="listitem">
+        <div class="partner-logo">GL</div><!-- Add GLO Realtors logo here -->
+        <div class="partner-name">GLO Realtors</div>
+        <div class="partner-role">Sales &amp; Lettings Agency</div>
+      </div>
+      <div class="partner-card" role="listitem">
+        <div class="partner-logo">VA</div><!-- Add Vaal logo here -->
+        <div class="partner-name">Vaal Real Estate</div>
+        <div class="partner-role">Development &amp; Advisory Partner</div>
+      </div>
+      <div class="partner-card" role="listitem">
+        <div class="partner-logo">+</div><!-- Add additional partner logo here -->
+        <div class="partner-name">Partner Network</div>
+        <div class="partner-role">Expanding Across East Africa</div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- ================================================================
+     INVESTMENT HIGHLIGHTS + PROCESS
+================================================================ -->
+<section id="investment" aria-labelledby="inv-title">
+  <div style="padding:7rem 0;background:var(--bg-2);">
+    <div class="inner">
+      <div class="inv-grid">
+        <div>
+          <p class="section-label reveal">Investment Highlights</p>
+          <h2 class="section-title reveal rd1" id="inv-title">
+            Why Kikanu<br><em>Real Estate?</em>
+          </h2>
+          <div class="inv-cards reveal rd2">
+            <div class="inv-card">
+              <span class="inv-card-ghost" aria-hidden="true">%</span>
+              <div class="inv-icon">📈</div>
+              <div class="inv-title">High Rental Yields</div>
+              <p class="inv-desc">Prime Kampala suburbs deliver consistent gross rental yields of 8–12% per annum — significantly outperforming equivalent investment grades in European or South African markets.</p>
+            </div>
+            <div class="inv-card">
+              <span class="inv-card-ghost" aria-hidden="true">✓</span>
+              <div class="inv-icon">📜</div>
+              <div class="inv-title">Secure Land Titles</div>
+              <p class="inv-desc">Every Kikanu development is structured on a clean, legally verified title. We conduct thorough due diligence through Kikanu &amp; Co. Advocates, ensuring no encumbrances, caveats, or disputes.</p>
+            </div>
+            <div class="inv-card">
+              <span class="inv-card-ghost" aria-hidden="true">↓</span>
+              <div class="inv-icon">🎯</div>
+              <div class="inv-title">Off-Plan Discounts</div>
+              <p class="inv-desc">Early-stage investors benefit from structured off-plan pricing — securing units at pre-construction valuations and realising immediate capital uplift on completion.</p>
+            </div>
+            <div class="inv-card">
+              <span class="inv-card-ghost" aria-hidden="true">⚙</span>
+              <div class="inv-icon">🔑</div>
+              <div class="inv-title">Passive Income Management</div>
+              <p class="inv-desc">Our full-service property management and Airbnb operations team converts your unit into a managed income asset — you own the property; we operate it.</p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <p class="process-title reveal">From Vision<br>to <em style="font-style:italic;color:var(--gold);">Keys.</em></p>
+          <div class="process-entry reveal rd1">
+            <span class="process-num">I</span>
+            <div class="process-content">
+              <h4>Initial Consultation</h4>
+              <p>We begin with a confidential conversation — understanding your investment horizon, budget, risk appetite, and whether you seek capital appreciation, rental yield, or both.</p>
+            </div>
+          </div>
+          <div class="process-entry reveal rd2">
+            <span class="process-num">II</span>
+            <div class="process-content">
+              <h4>Development Selection &amp; Due Diligence</h4>
+              <p>We present the right development opportunity, share title documentation, provide projected financials, and conduct a site visit or virtual tour. No pressure — thorough information.</p>
+            </div>
+          </div>
+          <div class="process-entry reveal rd3">
+            <span class="process-num">III</span>
+            <div class="process-content">
+              <h4>Legal Structuring</h4>
+              <p>Kikanu &amp; Co. Advocates handles the conveyancing — title search, sale agreement, regulatory compliance, and land transfer — ensuring every transaction is watertight from day one.</p>
+            </div>
+          </div>
+          <div class="process-entry reveal rd4">
+            <span class="process-num">IV</span>
+            <div class="process-content">
+              <h4>Handover &amp; Management Activation</h4>
+              <p>Keys in hand. We walk you through the property, activate any management or Airbnb services you have subscribed to, and begin monthly reporting from day one of occupancy.</p>
+            </div>
+          </div>
+          <div class="process-entry reveal rd5">
+            <span class="process-num">V</span>
+            <div class="process-content">
+              <h4>Ongoing Returns &amp; Capital Growth</h4>
+              <p>Sit back and receive your returns. We manage, maintain, and maximise. You track performance via our owner reporting system and grow your portfolio with confidence.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- ================================================================
+     GALLERY
+================================================================ -->
+<section id="gallery" aria-labelledby="gallery-title">
+  <div class="inner" style="padding-top:7rem;padding-bottom:3rem;">
+    <p class="section-label reveal">Project Gallery</p>
+    <h2 class="section-title reveal rd1" id="gallery-title">
+      Built to last.<br><em>Designed to impress.</em>
+    </h2>
+  </div>
+  <div class="gallery-grid" role="list">
+    <!-- Replace placeholders with actual property renders / photography -->
+    <div class="gallery-item g1 reveal" role="listitem" tabindex="0">
+      <span class="gallery-icon" aria-hidden="true">🏗️</span>
+      <span class="gallery-label">Add Kitukutwe Block A render</span>
+      <div class="gallery-overlay">
+        <div class="g-title">Kitukutwe Block A</div>
+        <div class="g-specs">3 Beds · Premium Finish · Gated</div>
+      </div>
+    </div>
+    <div class="gallery-item g2 reveal rd1" role="listitem" tabindex="0">
+      <span class="gallery-icon" aria-hidden="true">🏢</span>
+      <span class="gallery-label">Add Bugolobi exterior render</span>
+      <div class="gallery-overlay">
+        <div class="g-title">Bugolobi Mixed-Use</div>
+        <div class="g-specs">Residential + Commercial · Prime Kampala</div>
+      </div>
+    </div>
+    <div class="gallery-item g3 reveal rd2" role="listitem" tabindex="0">
+      <span class="gallery-icon" aria-hidden="true">🛋️</span>
+      <span class="gallery-label">Add interior living room photography</span>
+      <div class="gallery-overlay">
+        <div class="g-title">Premium Interior — Living</div>
+        <div class="g-specs">Open Plan · Quality Finishes</div>
+      </div>
+    </div>
+    <div class="gallery-item g4 reveal rd3" role="listitem" tabindex="0">
+      <span class="gallery-icon" aria-hidden="true">🏡</span>
+      <span class="gallery-label">Add Kiwatule streetscape render</span>
+      <div class="gallery-overlay">
+        <div class="g-title">Kiwatule Residences</div>
+        <div class="g-specs">Contemporary · Family · Professional</div>
+      </div>
+    </div>
+    <div class="gallery-item g5 reveal rd1" role="listitem" tabindex="0">
+      <span class="gallery-icon" aria-hidden="true">🌃</span>
+      <span class="gallery-label">Add night render / aerial photography</span>
+      <div class="gallery-overlay">
+        <div class="g-title">Aerial Estate View</div>
+        <div class="g-specs">Gated · Landscaped · Secure</div>
+      </div>
+    </div>
+    <div class="gallery-item g6 reveal rd2" role="listitem" tabindex="0">
+      <span class="gallery-icon" aria-hidden="true">🏨</span>
+      <span class="gallery-label">Add boutique hotel concept render</span>
+      <div class="gallery-overlay">
+        <div class="g-title">Boutique Hotel Concept</div>
+        <div class="g-specs">Hospitality · Premium · East Africa</div>
+      </div>
+    </div>
+  </div>
+  <div class="inner" style="padding-top:1px;padding-bottom:7rem;">
+    <div style="padding:1.5rem;background:var(--bg-2);border:1px solid var(--border-faint);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.5rem;" class="reveal">
+      <div>
+        <div style="font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;">Request Media Pack</div>
+        <div style="font-family:var(--serif);font-size:1.1rem;color:var(--ink);">Full render packs, floor plans, and specification sheets available on request.</div>
+      </div>
+      <a href="#contact" class="btn-ink">
+        Request Media Pack
+        <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- ================================================================
+     ROI CALCULATOR
+================================================================ -->
+<section id="calculator" aria-labelledby="calc-title">
+  <div style="padding:6rem 0;background:var(--bg-2);">
+    <div class="inner">
+      <div class="calc-grid">
+        <div>
+          <p class="section-label reveal">Investment Calculator</p>
+          <h2 class="section-title reveal rd1" id="calc-title">
+            Estimate your<br><em>returns.</em>
+          </h2>
+          <!-- Interactive ROI calculator -->
+          <div class="calc-form reveal rd2">
+            <div class="calc-title">ROI Estimator</div>
+            <div class="calc-row">
+              <div>
+                <label class="calc-label" for="prop-value">Property Value (UGX M)</label>
+                <input class="calc-input" id="prop-value" type="number" value="450" min="100" aria-label="Property value in UGX millions" oninput="calcROI()"/>
+              </div>
+              <div>
+                <label class="calc-label" for="prop-type">Use Type</label>
+                <select class="calc-input calc-select" id="prop-type" aria-label="Property use type" onchange="calcROI()">
+                  <option value="longterm">Long-Term Rental</option>
+                  <option value="airbnb">Airbnb / Short-Term</option>
+                  <option value="owner">Owner-Occupied</option>
+                </select>
+              </div>
+            </div>
+            <div class="calc-row">
+              <div>
+                <label class="calc-label" for="mgmt-fee">Management Fee (%)</label>
+                <input class="calc-input" id="mgmt-fee" type="number" value="10" min="0" max="25" aria-label="Management fee percentage" oninput="calcROI()"/>
+              </div>
+              <div>
+                <label class="calc-label" for="occupancy">Occupancy Rate (%)</label>
+                <input class="calc-input" id="occupancy" type="number" value="85" min="0" max="100" aria-label="Expected occupancy rate" oninput="calcROI()"/>
+              </div>
+            </div>
+            <div class="calc-result">
+              <span class="calc-result-label">Estimated Annual Net Yield</span>
+              <span class="calc-result-num" id="calc-yield">8.4%</span>
+              <span class="calc-result-sub" id="calc-income">≈ UGX 37.8M per year net of management fees</span>
+            </div>
+            <p style="font-size:.62rem;color:var(--ink-mid);opacity:.5;margin-top:.5rem;line-height:1.6;">Indicative estimate only. Actual returns depend on market conditions, unit specification, and occupancy. Consult our team for a tailored projection.</p>
+          </div>
+        </div>
+        <div class="calc-info reveal rd2">
+          <div class="calc-info-item">
+            <h5>Why East African Real Estate?</h5>
+            <p>Uganda's prime residential suburbs consistently deliver gross rental yields of 8–12% per annum — significantly outperforming equivalent investment grades in mature Western markets, where 3–5% is considered strong. Kampala's urbanisation rate, growing middle class, and relative undersupply of quality stock make this one of Africa's most compelling real estate markets for patient capital.</p>
+          </div>
+          <div class="calc-info-item">
+            <h5>Airbnb Premium</h5>
+            <p>Well-managed short-term rental units in Kampala's prime zones command nightly rates of UGX 250,000–500,000+, with occupancies regularly exceeding 80% for professionally presented and managed units. Kikanu Real Estate's Airbnb management service optimises pricing, presentation, and guest experience to maximise this premium.</p>
+          </div>
+          <div class="calc-info-item">
+            <h5>Off-Plan Advantage</h5>
+            <p>Purchasing at pre-construction stage typically delivers 15–25% immediate capital uplift on completion — in addition to the ongoing rental yield. Off-plan pricing is available on current Kikanu developments. Enquire for current availability and pricing schedules.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- ================================================================
+     CONTACT
+================================================================ -->
+<section id="contact" aria-labelledby="contact-title">
+  <div class="inner" style="padding-top:7rem;padding-bottom:7rem;">
+    <div class="contact-grid">
+      <div>
+        <p class="section-label reveal">Get in Touch</p>
+        <h2 class="section-title reveal rd1" id="contact-title">
+          Start the<br><em>conversation.</em>
+        </h2>
+        <p class="body-text reveal rd2" style="margin-bottom:2rem;">
+          Whether you are an investor evaluating your first East African property, an owner seeking management services, or a corporate client with accommodation requirements — we begin with a confidential consultation. No obligation. Absolute discretion.
+        </p>
+        <div class="contact-info reveal rd3">
+          <div class="c-item"><h5>Office</h5><p>Kampala, Uganda · East African Community</p></div>
+          <div class="c-item"><h5>Enquiries</h5><p><a href="/cdn-cgi/l/email-protection#b6c4d3d7dad3c5c2d7c2d3f6dddfddd7d8c398d5d9db"><span class="__cf_email__" data-cfemail="f68493979a938582978293b69d9f9d979883d895999b">[email&#160;protected]</span></a></p></div>
+          <div class="c-item"><h5>Group Parent</h5><p><a href="./index.html">Kikanu Group — kikanu.com</a></p></div>
+        </div>
+        <!-- Map placeholder — replace with Google Maps embed -->
+        <div class="map-placeholder reveal rd4">📍 Kampala, Uganda — Map loading soon</div>
+      </div>
+      <div class="reveal rd2">
+        <div style="display:flex;gap:.8rem;margin-bottom:1.5rem;flex-wrap:wrap;">
+          <span class="secure-badge">✓ Confidential &amp; Secure</span>
+          <span class="secure-badge">✓ Registered Developer</span>
+        </div>
+        <form class="contact-form" onsubmit="handleContact(event)" aria-label="Property enquiry form">
+          <div class="form-row">
+            <input class="f-input" type="text" placeholder="Full Name" required aria-label="Full name" autocomplete="name"/>
+            <input class="f-input" type="email" placeholder="Email Address" required aria-label="Email" autocomplete="email"/>
+          </div>
+          <div class="form-row">
+            <input class="f-input" type="tel" placeholder="Phone Number" aria-label="Phone" autocomplete="tel"/>
+            <select class="f-input f-select" aria-label="Area of interest">
+              <option value="" disabled selected>Area of Interest</option>
+              <option>Buy — Kitukutwe</option>
+              <option>Buy — Bugolobi</option>
+              <option>Buy — Kiwatule</option>
+              <option>Invest Off-Plan</option>
+              <option>Airbnb Management</option>
+              <option>Full Property Management</option>
+              <option>Kenya Expansion — Register Interest</option>
+              <option>Hotel / Hospitality</option>
+              <option>General Enquiry</option>
+            </select>
+          </div>
+          <textarea class="f-textarea" placeholder="Tell us about your requirements..." aria-label="Message"></textarea>
+          <div style="display:flex;align-items:center;gap:1.4rem;flex-wrap:wrap;">
+            <button class="btn-ink" type="submit">
+              Submit Enquiry
+              <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </button>
+            <p style="font-size:.65rem;color:var(--ink-mid);opacity:.5;line-height:1.6;">Responses within 1 business day. All enquiries are confidential.</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     FOOTER
+================================================================ -->
+
+<!-- Footer injected by fetch -->
+<div id="footer-container"></div>
+
+<!-- ================================================================
+     PAGE-SPECIFIC JAVASCRIPT
+================================================================ -->
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+
+  /* ================================================================
+     KIKANU REAL ESTATE — PAGE-SPECIFIC JAVASCRIPT
+     Shared logic (theme, nav, reveal, cursor, ripple) in js/main.js
+     Note: This page uses id="pb" and class="cd"/"cr" for progress/cursor.
+     main.js targets both id="progress-bar"|"pb" and .cursor-dot|#cd etc.
+  ================================================================ */
+
+  /* ── HERO PARALLAX ───────────────────────────────────────── */
+  window.addEventListener('scroll', () => {
+    const scrolled = window.scrollY;
+    if (scrolled < window.innerHeight) {
+      const ghostNum = document.querySelector('.hero-ghost-num');
+      const headline = document.querySelector('.hero-headline');
+      if (ghostNum) ghostNum.style.transform = `translateY(calc(-50% + ${scrolled * 0.18}px))`;
+      if (headline)  headline.style.transform  = `translateY(${scrolled * 0.06}px)`;
+    }
+  }, {passive:true});
+
+  /* ── ANIMATED STAT COUNTERS ──────────────────────────────── */
+  function animCounter(el, target, dur) {
+    const isNum = !isNaN(parseInt(target));
+    if (!isNum) return;
+    const suffix = target.toString().replace(/[0-9]/g,'');
+    const num    = parseInt(target);
+    const start  = performance.now();
+    function step(now) {
+      const p = Math.min((now - start) / dur, 1);
+      const ease = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(ease * num) + suffix;
+      if (p < 1) requestAnimationFrame(step);
+      else el.textContent = target;
+    }
+    requestAnimationFrame(step);
+  }
+  const statObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('.arch-stat-num').forEach(el => animCounter(el, el.textContent.trim(), 1200));
+        statObs.unobserve(e.target);
+      }
+    });
+  }, {threshold:.3});
+  document.querySelectorAll('.arch-stats').forEach(el => statObs.observe(el));
+
+  /* ── ROI CALCULATOR ──────────────────────────────────────── */
+  function calcROI() {
+    const val  = parseFloat(document.getElementById('prop-value').value) || 450;
+    const type = document.getElementById('prop-type').value;
+    const mgmt = parseFloat(document.getElementById('mgmt-fee').value) || 10;
+    const occ  = parseFloat(document.getElementById('occupancy').value) || 85;
+    const yieldRates = { longterm:0.095, airbnb:0.138, owner:0 };
+    const gross_adj = (yieldRates[type] || 0.095) * (occ / 100);
+    const net    = gross_adj * (1 - mgmt / 100);
+    const netPct = (net * 100).toFixed(1);
+    const income = (val * net).toFixed(1);
+    document.getElementById('calc-yield').textContent = netPct + '%';
+    document.getElementById('calc-income').textContent = type === 'owner'
+      ? 'Owner-occupied \u2014 capital appreciation focus'
+      : `\u2248 UGX ${income}M per year net of management fees`;
+  }
+  calcROI();
+
+  /* ── FORM HANDLER ────────────────────────────────────────── */
+  function handleContact(e) {
+    e.preventDefault();
+    const form   = e.target;
+    const inputs = form.querySelectorAll('input,select,textarea');
+    let body = 'Kikanu Real Estate \u2014 Property Enquiry\n\n';
+    inputs.forEach(inp => {
+      if (inp.type === 'submit' || !inp.value) return;
+      const label = inp.placeholder || inp.getAttribute('aria-label') || inp.name || inp.id || 'Field';
+      body += label + ': ' + inp.value + '\n';
+    });
+    window.location.href = 'mailto:realestate@kikanu.com?subject='
+      + encodeURIComponent('Kikanu Real Estate \u2014 Property Enquiry')
+      + '&body=' + encodeURIComponent(body);
+    const btn = form.querySelector('button[type="submit"]');
+    if (btn) {
+      btn.setAttribute('data-orig', btn.textContent);
+      btn.textContent = 'Opening email client...';
+      btn.style.opacity = '.7';
+      setTimeout(() => { btn.textContent = 'Sent \u2713'; btn.style.opacity = '1'; }, 2500);
+    }
+  }
+
+  /* ── BUTTON RIPPLE (RE uses .btn-ink/.btn-gold/.btn-outline) ─ */
+  document.querySelectorAll('.btn-ink,.btn-gold,.btn-outline').forEach(btn => {
+    btn.addEventListener('click', e => {
+      const r    = document.createElement('span');
+      r.className = 'btn-ripple';
+      const rect  = btn.getBoundingClientRect();
+      r.style.left = (e.clientX - rect.left - 5) + 'px';
+      r.style.top  = (e.clientY - rect.top  - 5) + 'px';
+      btn.appendChild(r);
+      setTimeout(() => r.remove(), 600);
+    });
+  });
+
+  /* ── POLISH ANIMATIONS ───────────────────────────────────── */
+
+  /* Process entries stagger in from left */
+  const procObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('.process-entry').forEach((item, i) => {
+          item.style.opacity = '0'; item.style.transform = 'translateX(-20px)';
+          setTimeout(() => {
+            item.style.transition = 'opacity 0.6s ease, transform 0.6s cubic-bezier(0.16,1,0.3,1)';
+            item.style.opacity = '1'; item.style.transform = 'translateX(0)';
+          }, 80 + i * 110);
+        });
+        procObs.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.15});
+  const procWrap = document.querySelector('.inv-grid');
+  if (procWrap) procObs.observe(procWrap);
+
+  /* Property blocks — info panel slide on scroll */
+  const propObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const info = e.target.querySelector('.property-info');
+        if (info) {
+          info.style.opacity = '0'; info.style.transform = 'translateX(24px)';
+          setTimeout(() => {
+            info.style.transition = 'opacity 0.85s cubic-bezier(0.16,1,0.3,1), transform 0.85s cubic-bezier(0.16,1,0.3,1)';
+            info.style.opacity = '1'; info.style.transform = 'translateX(0)';
+          }, 120);
+        }
+        propObs.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.15});
+  document.querySelectorAll('.property-block').forEach(el => propObs.observe(el));
+
+  /* Gallery items — stagger pop-in */
+  const galObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('.gallery-item').forEach((item, i) => {
+          item.style.opacity = '0'; item.style.transform = 'scale(0.96)';
+          setTimeout(() => {
+            item.style.transition = 'opacity 0.6s ease, transform 0.6s cubic-bezier(0.34,1.56,0.64,1)';
+            item.style.opacity = '1'; item.style.transform = 'scale(1)';
+          }, i * 80);
+        });
+        galObs.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.1});
+  const galGrid = document.querySelector('.gallery-grid');
+  if (galGrid) galObs.observe(galGrid);
+
+  /* Partner logos — spin-in on reveal */
+  const partnerObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('.partner-logo').forEach((logo, i) => {
+          logo.style.opacity = '0'; logo.style.transform = 'rotate(-8deg) scale(0.8)';
+          setTimeout(() => {
+            logo.style.transition = 'opacity 0.5s ease, transform 0.5s cubic-bezier(0.34,1.56,0.64,1)';
+            logo.style.opacity = '1'; logo.style.transform = 'rotate(0deg) scale(1)';
+          }, 60 + i * 90);
+        });
+        partnerObs.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.2});
+  const partnerGrid = document.querySelector('.partners-grid');
+  if (partnerGrid) partnerObs.observe(partnerGrid);
+
+  /* Nairobi cards — slide up sequentially */
+  const nairobiObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('.nairobi-card').forEach((card, i) => {
+          card.style.opacity = '0'; card.style.transform = 'translateY(18px)';
+          setTimeout(() => {
+            card.style.transition = 'opacity 0.7s ease, transform 0.7s cubic-bezier(0.16,1,0.3,1)';
+            card.style.opacity = '1'; card.style.transform = 'translateY(0)';
+          }, 100 + i * 150);
+        });
+        nairobiObs.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.2});
+  const nairobiCards = document.querySelector('.nairobi-cards');
+  if (nairobiCards) nairobiObs.observe(nairobiCards);
+
+  /* Architectural drawing SVG lines draw-in */
+  const drawObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('line, rect, path').forEach((line, i) => {
+          const len = line.getTotalLength ? line.getTotalLength() : 200;
+          line.style.strokeDasharray  = len;
+          line.style.strokeDashoffset = len;
+          line.style.transition = `stroke-dashoffset 0.8s cubic-bezier(0.16,1,0.3,1) ${i * 60}ms`;
+          setTimeout(() => { line.style.strokeDashoffset = '0'; }, 50 + i * 60);
+        });
+        drawObs.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.3});
+  const drawingSvg = document.querySelector('.drawing-lines');
+  if (drawingSvg) drawObs.observe(drawingSvg);
+
+  /* Section label shimmer sweep */
+  document.querySelectorAll('.section-label').forEach(label => {
+    const shimmer = document.createElement('span');
+    shimmer.style.cssText = 'position:absolute;top:0;left:-100%;width:55%;height:100%;background:linear-gradient(90deg,transparent,rgba(184,150,62,0.4),transparent);animation:shimmerSweep 3.5s ease-in-out infinite;pointer-events:none;';
+    label.appendChild(shimmer);
+  });
+
+  /* Expertise cards stagger */
+  const expObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('.expertise-card').forEach((card, i) => {
+          card.style.opacity = '0'; card.style.transform = 'translateY(20px)';
+          setTimeout(() => {
+            card.style.transition = 'opacity 0.7s ease, transform 0.7s cubic-bezier(0.16,1,0.3,1)';
+            card.style.opacity = '1'; card.style.transform = 'translateY(0)';
+          }, i * 100);
+        });
+        expObs.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.1});
+  const expGrid = document.querySelector('.expertise-grid');
+  if (expGrid) expObs.observe(expGrid);
+
+  /* Investment cards scale pop */
+  const invObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('.inv-card').forEach((card, i) => {
+          card.style.opacity = '0'; card.style.transform = 'scale(0.95)';
+          setTimeout(() => {
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s cubic-bezier(0.34,1.56,0.64,1)';
+            card.style.opacity = '1'; card.style.transform = 'scale(1)';
+          }, i * 90);
+        });
+        invObs.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.15});
+  const invCards = document.querySelector('.inv-cards');
+  if (invCards) invObs.observe(invCards);
+
+  /* Hero k logo glow pulse */
+  const heroK = document.querySelector('.hero-k');
+  if (heroK) heroK.style.animation = 'kGlow 5s ease-in-out infinite alternate';
+
+  /* Diagonal hero split drift */
+  const heroDiag = document.querySelector('.hero-diagonal');
+  if (heroDiag) heroDiag.style.animation = 'diagDrift 12s ease-in-out infinite alternate';
+
+  /* Trust dots stagger pulse */
+  document.querySelectorAll('.trust-dot').forEach((dot, i) => {
+    dot.style.animationDelay = (i * 0.45) + 's';
+  });
+
+  /* Arch stat border glow on hover */
+  document.querySelectorAll('.arch-stat').forEach(stat => {
+    stat.addEventListener('mouseenter', () => {
+      stat.style.boxShadow = '0 0 0 1px rgba(184,150,62,0.35), 0 4px 24px rgba(184,150,62,0.10)';
+    });
+    stat.addEventListener('mouseleave', () => { stat.style.boxShadow = ''; });
+  });
+
+</script>
+
+
+<!-- ================================================================
+     HEADER + FOOTER INJECTION
+================================================================ -->
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    fetch('./header.html')
+      .then(function(r) { return r.text(); })
+      .then(function(html) {
+        document.getElementById('header-containe

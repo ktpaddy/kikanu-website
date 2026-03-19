@@ -1,0 +1,1640 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-page="meridian-logistics">
+<head>
+  <!-- Anti-flash: runs before render, prevents theme flicker -->
+  <script>
+    (function(){
+      var t = localStorage.getItem('kikanu-theme');
+      if(t) document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kikanu Meridian Logistics | Premium Freight Forwarding &amp; Supply Chain East Africa</title>
+  <meta name="description" content="Kikanu Meridian Logistics — reliable air, sea, and road freight forwarding, customs clearance, warehousing, and end-to-end supply chain solutions across East Africa and globally."/>
+  <meta property="og:title" content="Kikanu Meridian Logistics"/>
+  <meta property="og:url" content="https://www.kikanu.com/meridian-logistics"/>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Organization","name":"Kikanu Meridian Logistics","url":"https://www.kikanu.com/meridian-logistics","description":"Premium freight forwarding and supply chain solutions across East Africa and globally.","address":{"@type":"PostalAddress","addressLocality":"Kampala","addressCountry":"UG"},"areaServed":"East Africa"}
+  </script>
+  <!-- Fonts: DM Sans + JetBrains Mono are unique to Meridian -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <!-- Shared design system -->
+  <link rel="stylesheet" href="./css/main.css"/>
+  <!-- Page-specific styles -->
+  <style>
+
+    /* ================================================================
+       KIKANU MERIDIAN LOGISTICS — PAGE-SPECIFIC STYLES
+       Theme: Deep-Night Terminal — midnight blue-black + electric teal
+       This is the ONLY Kikanu page using a blue-black base and teal accent.
+       Shared tokens/nav/footer-base/reveal/cursor in css/main.css.
+    ================================================================ */
+
+    /* ── Meridian palette (completely unique — uses --bg/--ink/--teal) */
+    :root {
+      --bg:          #080d14;
+      --bg-2:        #0c1420;
+      --bg-3:        #101c2a;
+      --bg-4:        #162234;
+      --ink:         #e8f0f8;
+      --ink-mid:     rgba(232,240,248,0.62);
+      --ink-faint:   rgba(232,240,248,0.10);
+      --ink-ghost:   rgba(232,240,248,0.05);
+      --teal:        #00c8b4;
+      --teal-light:  #2de8d0;
+      --teal-dim:    rgba(0,200,180,0.12);
+      --teal-glow:   rgba(0,200,180,0.25);
+      --gold:        #c9a84c;
+      --gold-light:  #e4c97e;
+      --gold-dim:    rgba(201,168,76,0.14);
+      --steel:       #94a3b8;
+      --steel-dark:  #4a5568;
+      --border:      rgba(0,200,180,0.18);
+      --border-faint:rgba(232,240,248,0.07);
+      --mono:        'JetBrains Mono', 'Courier New', monospace;
+      --sans:        'DM Sans', system-ui, sans-serif;
+      --ui:          'Syne', sans-serif;
+      --shadow:      0 4px 32px rgba(0,0,0,0.5);
+      --shadow-teal: 0 8px 48px rgba(0,200,180,0.18);
+      --shadow-deep: 0 24px 80px rgba(0,0,0,0.7);
+    }
+    [data-theme="light"] {
+      --bg:          #f0f4f8;
+      --bg-2:        #e4ecf4;
+      --bg-3:        #d8e4f0;
+      --bg-4:        #c8d8e8;
+      --ink:         #0a1420;
+      --ink-mid:     rgba(10,20,32,0.65);
+      --ink-faint:   rgba(10,20,32,0.10);
+      --ink-ghost:   rgba(10,20,32,0.05);
+      --teal:        #008a7a;
+      --teal-light:  #00a896;
+      --teal-dim:    rgba(0,138,122,0.10);
+      --teal-glow:   rgba(0,138,122,0.18);
+      --gold:        #9a7018;
+      --gold-light:  #b08820;
+      --border:      rgba(0,138,122,0.22);
+      --border-faint:rgba(10,20,32,0.09);
+      --shadow-teal: 0 8px 48px rgba(0,138,122,0.12);
+      --shadow-deep: 0 24px 80px rgba(0,0,0,0.12);
+    }
+
+    /* ── Body: blue-black base, scan-line texture ──────────── */
+    body { background:var(--bg); color:var(--ink); font-family:var(--sans); }
+    body::before {
+      background:repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,200,180,0.012) 2px, rgba(0,200,180,0.012) 4px);
+      opacity:0.25;
+    }
+
+    /* ── Progress bar (id="pb", teal-to-gold gradient) ─────── */
+    #pb {
+      position:fixed; top:0; left:0; height:2px;
+      background:linear-gradient(90deg,var(--teal),var(--teal-light),var(--gold));
+      z-index:200; width:0%; transition:width .1s linear;
+    }
+
+    /* ── Cursor (class="cd"/"cr" + id="cd"/"cr") ───────────── */
+    .cd { position:fixed; width:7px; height:7px; border-radius:50%; background:var(--teal); pointer-events:none; z-index:9998; transform:translate(-50%,-50%); opacity:0; transition:opacity .3s; }
+    .cr { position:fixed; width:34px; height:34px; border-radius:50%; border:1px solid rgba(0,200,180,.4); pointer-events:none; z-index:9997; transform:translate(-50%,-50%); transition:all .15s ease; opacity:0; }
+    body:hover .cd, body:hover .cr { opacity:1; }
+    @media(hover:none){ .cd,.cr{display:none;} }
+
+    /* ── Nav overrides (Meridian uses --teal not --gold) ────── */
+    .nav-logo-group    { font-family:var(--mono); color:var(--teal); opacity:.8; }
+    .nav-logo-mark     { font-family:var(--ui); font-weight:700; }
+    .nav-links a       { font-family:var(--ui); font-weight:500; }
+    .nav-links a::after{ background:var(--teal); }
+    .nav-back          { font-family:var(--mono); }
+    .nav-back:hover    { border-color:var(--teal); color:var(--teal); }
+    .theme-toggle:hover{ border-color:var(--teal); }
+    .theme-thumb       { background:var(--teal); }
+    .nav-mobile a      { font-family:var(--ui); font-weight:700; }
+    .nav-mobile a:hover{ color:var(--teal); }
+    nav.scrolled       { background:rgba(8,13,20,.94) !important; }
+    [data-theme="light"] nav.scrolled { background:rgba(240,244,248,.94) !important; }
+
+    /* Track button in nav (unique to Meridian) */
+    .track-btn {
+      font-family:var(--mono); font-size:.6rem; font-weight:500; letter-spacing:.12em;
+      color:var(--teal); border:1px solid var(--teal); padding:.4rem .9rem;
+      background:var(--teal-dim); cursor:pointer;
+      transition:background var(--fast), box-shadow var(--fast);
+    }
+    .track-btn:hover { background:rgba(0,200,180,.2); box-shadow:0 0 16px rgba(0,200,180,.2); }
+
+    /* ── Section label uses --teal ──────────────────────────── */
+    .section-label { font-family:var(--ui); color:var(--teal); }
+    .section-label::before { background:var(--teal); }
+    .section-label::after {
+      content:''; position:absolute; top:0; left:-100%; width:55%; height:100%;
+      background:linear-gradient(90deg,transparent,rgba(0,200,180,0.4),transparent);
+      animation:shimmer 3.5s ease-in-out infinite; pointer-events:none;
+    }
+    @keyframes shimmer{ 0%{left:-100%} 55%{left:150%} 100%{left:150%} }
+
+    /* Section title uses --ui font, teal em */
+    .section-title { font-family:var(--ui); font-weight:700; letter-spacing:-.02em; }
+    .section-title em { font-style:normal; color:var(--teal); }
+
+    /* Mono data classes */
+    .mono    { font-family:var(--mono); font-size:.82rem; color:var(--teal); letter-spacing:.04em; }
+    .mono-sm { font-family:var(--mono); font-size:.68rem; color:var(--teal); opacity:.75; }
+
+    /* ── Buttons ────────────────────────────────────────────── */
+    .btn-teal {
+      display:inline-flex; align-items:center; gap:.65rem;
+      padding:.9rem 2.2rem; background:var(--teal); color:var(--bg);
+      font-family:var(--ui); font-size:.68rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase;
+      border:none; cursor:pointer; position:relative; overflow:hidden;
+      transition:background var(--fast), transform var(--fast), box-shadow var(--fast);
+    }
+    .btn-teal:hover { background:var(--teal-light); transform:translateY(-2px); box-shadow:var(--shadow-teal); }
+    .btn-outline {
+      display:inline-flex; align-items:center; gap:.65rem;
+      padding:.9rem 2.2rem; background:transparent; color:var(--ink);
+      font-family:var(--ui); font-size:.68rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase;
+      border:1px solid var(--border-faint); cursor:pointer;
+      transition:border-color var(--fast), color var(--fast), transform var(--fast), background var(--fast);
+    }
+    .btn-outline:hover { border-color:var(--teal); color:var(--teal); transform:translateY(-2px); background:var(--teal-dim); }
+    .btn-gold {
+      display:inline-flex; align-items:center; gap:.65rem;
+      padding:.9rem 2.2rem; background:var(--gold); color:var(--bg);
+      font-family:var(--ui); font-size:.68rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase;
+      border:none; cursor:pointer;
+      transition:background var(--fast), transform var(--fast);
+    }
+    .btn-gold:hover { background:var(--gold-light); transform:translateY(-2px); }
+    .btn-ripple {
+      position:absolute; border-radius:50%; background:rgba(255,255,255,0.15);
+      width:10px; height:10px; transform:scale(0); animation:ripple .55s ease-out forwards; pointer-events:none;
+    }
+    @keyframes ripple { to { transform:scale(22); opacity:0; } }
+
+    /* ── Marquee — terminal style ───────────────────────────── */
+    .marquee-wrap  { background:var(--bg-3); border-top:1px solid var(--border-faint); border-bottom:1px solid var(--border-faint); }
+    .marquee-track { animation-duration:32s; }
+    .marquee-item  { font-family:var(--mono); font-size:.58rem; font-weight:500; letter-spacing:.2em; text-transform:uppercase; color:var(--steel); }
+    .marquee-item .hi { color:var(--teal); }
+    .marquee-sep   { width:3px; height:3px; background:var(--teal); border-radius:50%; opacity:.5; }
+
+    /* ── HERO ────────────────────────────────────────────────── */
+    #hero {
+      min-height:100vh; position:relative; overflow:hidden;
+      display:flex; flex-direction:column; align-items:center; justify-content:center;
+      text-align:center; padding:9rem 2rem 6rem; background:var(--bg);
+    }
+    #hero-canvas { position:absolute; inset:0; z-index:0; opacity:.35; }
+    #hero::before {
+      content:''; position:absolute; inset:0; pointer-events:none; z-index:1;
+      background:
+        radial-gradient(ellipse 70% 55% at 50% 45%, rgba(0,200,180,.09) 0%, transparent 65%),
+        radial-gradient(ellipse 40% 40% at 20% 80%, rgba(201,168,76,.05) 0%, transparent 55%);
+    }
+    #hero::after {
+      content:''; position:absolute; bottom:0; left:0; right:0; height:160px; z-index:2;
+      background:linear-gradient(to bottom, transparent, var(--bg)); pointer-events:none;
+    }
+    .hero-lockup {
+      display:flex; flex-direction:column; align-items:center; gap:.9rem;
+      margin-bottom:2rem; opacity:0; animation:fadeUp 1s .2s forwards; position:relative; z-index:3;
+    }
+    .hero-k {
+      width:68px; height:auto; display:block;
+      filter:drop-shadow(0 0 12px rgba(0,200,180,.3));
+      animation:kPulse 4s ease-in-out infinite alternate;
+    }
+    @keyframes kPulse {
+      0%   { filter:drop-shadow(0 0 4px rgba(0,200,180,.2)); }
+      100% { filter:drop-shadow(0 0 18px rgba(0,200,180,.45)); }
+    }
+    .hero-wordmark-wrap { display:flex; align-items:center; gap:1rem; }
+    .hero-wm-line   { width:26px; height:1px; background:var(--teal); opacity:.6; }
+    .hero-wordmark  { font-family:var(--mono); font-size:.6rem; letter-spacing:.32em; text-transform:uppercase; color:var(--teal); }
+    .hero-eyebrow {
+      display:inline-flex; align-items:center; gap:.8rem;
+      font-family:var(--mono); font-size:.6rem; letter-spacing:.28em; text-transform:uppercase; color:var(--teal);
+      opacity:0; animation:fadeUp 1s .42s forwards; position:relative; z-index:3;
+    }
+    .hero-eyebrow::before,.hero-eyebrow::after { content:''; display:block; width:22px; height:1px; background:var(--teal); opacity:.5; }
+    .hero-headline {
+      font-family:var(--ui); font-size:clamp(2.6rem,6vw,6.5rem);
+      font-weight:800; line-height:1.0; color:var(--ink); letter-spacing:-.03em; max-width:960px;
+      opacity:0; animation:fadeUp 1.1s .6s forwards; position:relative; z-index:3;
+    }
+    .hero-headline em { font-style:normal; color:var(--teal); }
+    .hero-sub {
+      font-size:clamp(.85rem,1.4vw,1rem); color:var(--ink-mid); max-width:580px; line-height:1.85; margin-top:1.5rem;
+      opacity:0; animation:fadeUp 1.1s .78s forwards; position:relative; z-index:3;
+    }
+    .hero-ctas {
+      display:flex; gap:1.2rem; flex-wrap:wrap; justify-content:center;
+      margin-top:2.8rem; opacity:0; animation:fadeUp 1s .95s forwards; position:relative; z-index:3;
+    }
+    .hero-status {
+      display:flex; align-items:center; gap:2rem; flex-wrap:wrap; justify-content:center;
+      border-top:1px solid var(--border-faint); padding-top:2rem; margin-top:3.5rem;
+      width:100%; max-width:800px; position:relative; z-index:3;
+      opacity:0; animation:fadeUp 1s 1.2s forwards;
+    }
+    .status-item { display:flex; align-items:center; gap:.6rem; font-family:var(--mono); font-size:.62rem; color:var(--ink-mid); }
+    .status-dot  { width:7px; height:7px; border-radius:50%; background:var(--teal); flex-shrink:0; animation:blink 1.8s ease-in-out infinite; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.25} }
+    .status-dot.gold { background:var(--gold); }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+
+    /* ── ABOUT ───────────────────────────────────────────────── */
+    #about { padding:7rem 0; background:var(--bg-2); }
+    .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:6rem; align-items:center; }
+    .about-body { font-size:1rem; line-height:1.92; color:var(--ink-mid); margin-bottom:1.3rem; text-align:justify; hyphens:auto; }
+    .about-body strong { color:var(--ink); }
+    .about-quote { border-left:2px solid var(--teal); padding-left:1.6rem; margin:2rem 0; }
+    .about-quote blockquote { font-family:var(--ui); font-size:1.25rem; font-weight:300; font-style:italic; line-height:1.5; color:var(--ink); }
+    .about-quote cite { display:block; margin-top:.7rem; font-family:var(--mono); font-size:.6rem; letter-spacing:.18em; color:var(--teal); font-style:normal; }
+    .terminal-stats  { background:var(--bg); border:1px solid var(--border-faint); font-family:var(--mono); padding:1.8rem; }
+    .terminal-header { display:flex; align-items:center; gap:.6rem; margin-bottom:1.2rem; padding-bottom:.8rem; border-bottom:1px solid var(--border-faint); }
+    .t-dot           { width:10px; height:10px; border-radius:50%; }
+    .t-dot.red       { background:#e05555; }
+    .t-dot.amber     { background:#e8902a; }
+    .t-dot.green     { background:var(--teal); }
+    .t-title         { font-size:.6rem; letter-spacing:.2em; color:var(--ink-mid); opacity:.5; margin-left:auto; }
+    .t-line          { display:flex; justify-content:space-between; align-items:baseline; padding:.45rem 0; border-bottom:1px solid var(--border-faint); font-size:.78rem; }
+    .t-line:last-child{ border-bottom:none; }
+    .t-key           { color:var(--steel); }
+    .t-val           { color:var(--teal); font-weight:500; }
+    .t-badge         { font-size:.55rem; letter-spacing:.12em; text-transform:uppercase; padding:.18rem .55rem; border:1px solid rgba(0,200,180,.3); color:var(--teal); background:var(--teal-dim); }
+
+    /* ── SERVICES ────────────────────────────────────────────── */
+    #services { padding:7rem 0; background:var(--bg); }
+    .services-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--border-faint); }
+    .service-card {
+      background:var(--bg); padding:2.8rem 2.4rem;
+      display:flex; flex-direction:column; gap:1.1rem; position:relative; overflow:hidden;
+      transition:background var(--transition), transform .3s cubic-bezier(.16,1,.3,1); cursor:default;
+    }
+    .service-card::before {
+      content:''; position:absolute; top:0; left:0; right:0; height:2px;
+      background:linear-gradient(90deg,var(--teal),var(--teal-light));
+      transform:scaleX(0); transform-origin:left; transition:transform var(--transition);
+    }
+    .service-card::after {
+      content:''; position:absolute; inset:0;
+      background:radial-gradient(ellipse at 50% 110%, rgba(0,200,180,.08) 0%, transparent 65%);
+      opacity:0; transition:opacity var(--transition); pointer-events:none;
+    }
+    .service-card:hover { background:var(--bg-2); transform:translateY(-4px); box-shadow:0 12px 48px rgba(0,200,180,.1); z-index:2; }
+    .service-card:hover::before { transform:scaleX(1); }
+    .service-card:hover::after  { opacity:1; }
+    .service-icon { width:48px; height:48px; border:1px solid var(--border); display:flex; align-items:center; justify-content:center; transition:border-color var(--fast), background var(--fast); }
+    .service-icon svg { width:24px; height:24px; fill:var(--teal); opacity:.8; transition:opacity var(--fast); }
+    .service-card:hover .service-icon { border-color:var(--teal); background:var(--teal-dim); }
+    .service-card:hover .service-icon svg { opacity:1; }
+    .service-code    { font-family:var(--mono); font-size:.55rem; letter-spacing:.2em; color:var(--teal); opacity:.65; }
+    .service-name    { font-family:var(--ui); font-size:1.2rem; font-weight:700; color:var(--ink); line-height:1.2; }
+    .service-desc    { font-size:.8rem; line-height:1.72; color:var(--ink-mid); text-align:justify; hyphens:auto; flex-grow:1; }
+    .service-bullets { list-style:none; display:flex; flex-direction:column; gap:.3rem; }
+    .service-bullets li { font-size:.72rem; color:var(--steel); display:flex; align-items:baseline; gap:.5rem; }
+    .service-bullets li::before { content:'A'; color:var(--teal); font-size:.9rem; flex-shrink:0; }
+    .service-link {
+      display:inline-flex; align-items:center; gap:.5rem;
+      font-family:var(--mono); font-size:.6rem; font-weight:500; letter-spacing:.16em; text-transform:uppercase; color:var(--teal);
+      opacity:0; transform:translateX(-6px); transition:opacity var(--transition), transform var(--transition);
+    }
+    .service-card:hover .service-link { opacity:1; transform:translateX(0); }
+
+    /* ── WHY CHOOSE ──────────────────────────────────────────── */
+    #why { padding:7rem 0; background:var(--bg-2); }
+    .metrics-bar { display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--border-faint); margin-bottom:5rem; }
+    .metric-card { background:var(--bg-2); padding:2.5rem 2rem; text-align:center; position:relative; overflow:hidden; transition:background var(--fast); cursor:default; }
+    .metric-card:hover { background:var(--bg-3); box-shadow:inset 0 0 0 1px var(--teal); }
+    .metric-num   { font-family:var(--mono); font-size:2.5rem; font-weight:500; color:var(--teal); line-height:1; display:block; }
+    .metric-label { font-family:var(--ui); font-size:.58rem; font-weight:600; letter-spacing:.18em; text-transform:uppercase; color:var(--ink-mid); margin-top:.5rem; display:block; }
+    .metric-sub   { font-family:var(--mono); font-size:.55rem; color:var(--steel); margin-top:.25rem; display:block; opacity:.6; }
+    .trust-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--border-faint); }
+    .trust-card {
+      background:var(--bg-2); padding:3rem 2.5rem;
+      display:flex; flex-direction:column; gap:1.2rem; position:relative; overflow:hidden;
+      transition:background var(--transition), transform .3s cubic-bezier(.16,1,.3,1);
+    }
+    .trust-card:hover { background:var(--bg-3); transform:translateY(-3px); box-shadow:var(--shadow-teal); z-index:2; }
+    .trust-icon  { font-size:2rem; }
+    .trust-title { font-family:var(--ui); font-size:1.25rem; font-weight:700; color:var(--ink); }
+    .trust-desc  { font-size:.82rem; line-height:1.78; color:var(--ink-mid); text-align:justify; hyphens:auto; }
+    .trust-tag   { font-family:var(--mono); font-size:.55rem; letter-spacing:.16em; text-transform:uppercase; color:var(--teal); padding:.2rem .6rem; border:1px solid var(--border); display:inline-block; width:fit-content; }
+
+    /* ── TRACKING TERMINAL ───────────────────────────────────── */
+    #tracking { padding:7rem 0; background:var(--bg-3); position:relative; overflow:hidden; }
+    #tracking::before {
+      content:''; position:absolute; inset:0; pointer-events:none;
+      background:radial-gradient(ellipse 70% 50% at 50% 50%, rgba(0,200,180,.04) 0%, transparent 70%);
+    }
+    .tracking-grid { display:grid; grid-template-columns:1fr 1.4fr; gap:5rem; align-items:center; }
+    .tracking-terminal { background:var(--bg); border:1px solid var(--border); font-family:var(--mono); overflow:hidden; box-shadow:0 0 40px rgba(0,200,180,.08); }
+    .track-header { display:flex; align-items:center; gap:.6rem; padding:1rem 1.4rem; border-bottom:1px solid var(--border-faint); background:var(--bg-2); }
+    .track-title-mono { font-size:.62rem; letter-spacing:.2em; color:var(--teal); opacity:.8; }
+    .track-live-dot   { width:6px; height:6px; border-radius:50%; background:var(--teal); animation:blink 1.8s ease-in-out infinite; margin-left:auto; }
+    .track-input-row  { display:flex; border-bottom:1px solid var(--border-faint); }
+    .track-input { flex:1; background:transparent; border:none; color:var(--ink); font-family:var(--mono); font-size:.82rem; padding:1rem 1.4rem; outline:none; letter-spacing:.06em; }
+    .track-input::placeholder { color:var(--ink-mid); opacity:.4; }
+    .track-submit { background:var(--teal); color:var(--bg); border:none; padding:.85rem 1.4rem; font-family:var(--mono); font-size:.6rem; font-weight:500; letter-spacing:.18em; text-transform:uppercase; cursor:pointer; transition:background var(--fast); white-space:nowrap; }
+    .track-submit:hover { background:var(--teal-light); }
+    .track-result { padding:1.4rem; min-height:180px; }
+    .track-line   { font-size:.72rem; margin:.35rem 0; }
+    .track-line .prompt { color:var(--teal); opacity:.6; }
+    .track-line .cmd    { color:var(--ink); }
+    .track-line .ok     { color:var(--teal); }
+    .track-line .info   { color:var(--steel); }
+    .track-line .warn   { color:var(--gold); }
+    .track-cursor { display:inline-block; width:8px; height:14px; background:var(--teal); animation:cursorBlink 1s step-end infinite; }
+    @keyframes cursorBlink { 0%,100%{opacity:1} 50%{opacity:0} }
+    .shipment-timeline { margin-top:1rem; border-top:1px solid var(--border-faint); padding-top:1rem; }
+    .tl-step { display:flex; gap:.8rem; align-items:flex-start; padding:.5rem 0; }
+    .tl-icon  { font-size:.9rem; flex-shrink:0; width:20px; text-align:center; }
+    .tl-content .tl-time { font-family:var(--mono); font-size:.6rem; color:var(--steel); }
+    .tl-content .tl-desc { font-size:.72rem; color:var(--ink); }
+    .tl-step.active .tl-icon { filter:drop-shadow(0 0 4px rgba(0,200,180,.6)); }
+    .tl-step.active .tl-desc { color:var(--teal); font-weight:500; }
+
+    /* ── ROUTE MAP ───────────────────────────────────────────── */
+    #routemap { padding:7rem 0; background:var(--bg); }
+    .map-container { display:grid; grid-template-columns:1.5fr 1fr; gap:4rem; align-items:start; }
+    .route-map-svg { background:var(--bg-2); border:1px solid var(--border-faint); overflow:hidden; position:relative; }
+    .route-legend  { display:flex; flex-direction:column; gap:0; }
+    .route-entry {
+      background:var(--bg); padding:1.2rem 1.5rem;
+      border-left:2px solid transparent; border-bottom:1px solid var(--border-faint);
+      transition:border-left-color var(--transition), background var(--fast), padding-left var(--transition); cursor:default;
+    }
+    .route-entry:hover { border-left-color:var(--teal); padding-left:2rem; background:var(--bg-2); }
+    .route-code   { font-family:var(--mono); font-size:.6rem; letter-spacing:.18em; color:var(--teal); margin-bottom:.2rem; }
+    .route-name   { font-family:var(--ui); font-size:1rem; font-weight:600; color:var(--ink); margin-bottom:.2rem; }
+    .route-detail { font-size:.75rem; color:var(--ink-mid); }
+
+    /* ── SUSTAINABILITY ──────────────────────────────────────── */
+    #sustainability { padding:7rem 0; background:var(--bg-2); }
+    .sustain-grid  { display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:center; }
+    .sustain-cards { display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--border-faint); }
+    .sustain-card  { background:var(--bg-2); padding:2rem 1.8rem; display:flex; flex-direction:column; gap:.7rem; transition:background var(--fast); }
+    .sustain-card:hover { background:var(--bg-3); }
+    .s-icon  { font-size:1.6rem; }
+    .s-num   { font-family:var(--mono); font-size:1.8rem; color:var(--teal); line-height:1; }
+    .s-title { font-family:var(--ui); font-size:.72rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--ink); }
+    .s-desc  { font-size:.78rem; line-height:1.7; color:var(--ink-mid); }
+
+    /* ── PARTNERS ────────────────────────────────────────────── */
+    #partners { padding:6rem 0; background:var(--bg-3); }
+    .partners-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--border-faint); margin-top:3rem; }
+    .partner-card  { background:var(--bg-3); padding:2rem 1.8rem; display:flex; flex-direction:column; align-items:center; gap:.8rem; transition:background var(--fast), transform var(--fast); }
+    .partner-card:hover { background:var(--bg-4); transform:translateY(-2px); }
+    .partner-logo  { width:60px; height:60px; border-radius:50%; background:var(--bg-2); border:1px solid var(--border-faint); display:flex; align-items:center; justify-content:center; font-size:1.4rem; transition:border-color .3s, transform .4s cubic-bezier(.34,1.56,.64,1); }
+    .partner-card:hover .partner-logo { border-color:var(--teal); transform:scale(1.1) rotate(4deg); }
+    .partner-name  { font-family:var(--ui); font-size:.68rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--ink); text-align:center; }
+    .partner-type  { font-size:.62rem; color:var(--steel); text-align:center; font-family:var(--mono); }
+
+    /* ── TESTIMONIALS ────────────────────────────────────────── */
+    #testimonials { padding:7rem 0; background:var(--bg); }
+    .testi-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--border-faint); margin-top:3rem; }
+    .testi-card {
+      background:var(--bg); padding:2.5rem 2.2rem;
+      display:flex; flex-direction:column; gap:1rem;
+      transition:background var(--fast), transform .3s cubic-bezier(.16,1,.3,1);
+      position:relative; overflow:hidden;
+    }
+    .testi-card::before {
+      content:''; position:absolute; bottom:0; left:0; right:0; height:2px;
+      background:linear-gradient(90deg,var(--teal),transparent);
+      transform:scaleX(0); transform-origin:left; transition:transform var(--transition);
+    }
+    .testi-card:hover { background:var(--bg-2); transform:translateY(-3px); box-shadow:var(--shadow-teal); z-index:2; }
+    .testi-card:hover::before { transform:scaleX(1); }
+    .testi-mark    { font-family:var(--ui); font-size:2.5rem; color:var(--teal); opacity:.3; line-height:1; }
+    .testi-quote   { font-size:.88rem; line-height:1.75; color:var(--ink-mid); font-style:italic; flex-grow:1; }
+    .testi-author  { font-family:var(--ui); font-size:.7rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--ink); }
+    .testi-company { font-family:var(--mono); font-size:.62rem; color:var(--teal); opacity:.75; }
+
+    /* ── INSIGHTS ────────────────────────────────────────────── */
+    #insights { padding:6rem 0; background:var(--bg-2); }
+    .insights-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--border-faint); margin-top:3rem; }
+    .insight-card  { background:var(--bg-2); padding:2.2rem 2rem; display:flex; flex-direction:column; gap:.8rem; transition:background var(--fast); cursor:pointer; }
+    .insight-card:hover { background:var(--bg-3); }
+    .insight-tag   { font-family:var(--mono); font-size:.55rem; letter-spacing:.18em; text-transform:uppercase; color:var(--teal); }
+    .insight-date  { font-family:var(--mono); font-size:.58rem; color:var(--steel); opacity:.6; }
+    .insight-title { font-family:var(--ui); font-size:1rem; font-weight:600; color:var(--ink); line-height:1.3; }
+    .insight-teaser{ font-size:.78rem; line-height:1.68; color:var(--ink-mid); }
+    .insight-cta   { font-family:var(--mono); font-size:.6rem; letter-spacing:.14em; color:var(--teal); margin-top:auto; display:inline-flex; align-items:center; gap:.4rem; }
+
+    /* ── QUOTE / CONTACT ─────────────────────────────────────── */
+    #quote { padding:7rem 0; background:var(--bg-3); }
+    .quote-grid { display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:start; }
+    .quote-form { display:flex; flex-direction:column; gap:.85rem; }
+    .form-row   { display:grid; grid-template-columns:1fr 1fr; gap:.85rem; }
+    .f-input,.f-select,.f-textarea {
+      background:var(--ink-faint); border:1px solid var(--border-faint);
+      color:var(--ink); padding:.9rem 1.1rem; font-family:var(--sans); font-size:.78rem;
+      outline:none; transition:border-color var(--fast); width:100%; border-radius:0;
+    }
+    .f-input::placeholder,.f-textarea::placeholder { color:var(--ink-mid); opacity:.45; }
+    .f-input:focus,.f-select:focus,.f-textarea:focus { border-color:var(--teal); box-shadow:0 0 0 2px rgba(0,200,180,.08); }
+    .f-textarea { resize:vertical; min-height:110px; }
+    .f-select   { cursor:pointer; }
+    .f-select option { background:var(--bg-2); }
+    .secure-badge { display:inline-flex; align-items:center; gap:.5rem; font-family:var(--mono); font-size:.58rem; letter-spacing:.12em; text-transform:uppercase; color:var(--teal); padding:.35rem .75rem; border:1px solid rgba(0,200,180,.3); background:var(--teal-dim); }
+    .contact-info { display:flex; flex-direction:column; gap:2rem; }
+    .ci-item h5 { font-family:var(--mono); font-size:.6rem; font-weight:500; letter-spacing:.2em; text-transform:uppercase; color:var(--teal); margin-bottom:.5rem; }
+    .ci-item p  { font-size:.88rem; color:var(--ink-mid); line-height:1.75; }
+    .ci-item a  { color:var(--teal); opacity:.85; transition:opacity var(--fast); }
+    .ci-item a:hover { opacity:1; }
+    .support-badge { background:var(--bg); border:1px solid var(--border); padding:1.5rem; display:flex; align-items:center; gap:1rem; margin-top:1.5rem; }
+    .support-badge-dot { width:10px; height:10px; border-radius:50%; background:var(--teal); flex-shrink:0; animation:blink 1.8s ease-in-out infinite; }
+    .support-text h5 { font-family:var(--ui); font-size:.82rem; font-weight:700; color:var(--ink); }
+    .support-text p  { font-size:.75rem; color:var(--ink-mid); }
+
+    /* ── FOOTER ──────────────────────────────────────────────── */
+    footer { background:var(--bg); padding:4rem 0 1.5rem; border-top:1px solid var(--border-faint); }
+    .footer-top  { display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:2.5rem; padding-bottom:2.5rem; border-bottom:1px solid var(--border-faint); margin-bottom:1.5rem; }
+    .footer-brand{ max-width:300px; }
+    .footer-name { font-family:var(--ui); font-size:1.1rem; font-weight:700; color:var(--ink); margin-bottom:.2rem; }
+    .footer-sub  { font-family:var(--mono); font-size:.58rem; letter-spacing:.2em; color:var(--teal); margin-bottom:1rem; opacity:.8; }
+    .footer-tagline { font-size:.8rem; color:var(--ink-mid); line-height:1.7; }
+    .footer-col h5  { font-family:var(--mono); font-size:.58rem; font-weight:500; letter-spacing:.22em; text-transform:uppercase; color:var(--teal); margin-bottom:1.2rem; opacity:.8; }
+    .footer-links   { list-style:none; display:flex; flex-direction:column; gap:.7rem; }
+    .footer-links a { font-size:.8rem; color:var(--ink-mid); transition:color var(--fast); }
+    .footer-links a:hover { color:var(--teal); }
+    .footer-bottom  { padding-bottom:1.2rem; border-bottom:1px solid var(--border-faint); }
+    .footer-copy    { font-family:var(--mono); font-size:.62rem; color:var(--ink-mid); opacity:.35; }
+    .footer-disclaimer { margin-top:1.4rem; padding:1.2rem; background:var(--ink-faint); border-left:2px solid var(--teal-dim); font-size:.65rem; line-height:1.75; color:var(--ink-mid); opacity:.5; }
+    .footer-legal-bar  { margin-top:1.2rem; padding-top:1rem; border-top:1px solid var(--border-faint); display:flex; justify-content:center; gap:1.5rem; flex-wrap:wrap; }
+    .footer-legal-bar a{ font-family:var(--mono); font-size:.6rem; color:var(--ink-mid); opacity:.3; transition:opacity var(--fast); }
+    .footer-legal-bar a:hover { opacity:.8; color:var(--teal); }
+
+    /* ── RESPONSIVE ──────────────────────────────────────────── */
+    @media(max-width:1024px){
+      .about-grid,.tracking-grid,.map-container,.sustain-grid,.quote-grid { grid-template-columns:1fr; }
+      .services-grid  { grid-template-columns:1fr 1fr; }
+      .metrics-bar    { grid-template-columns:repeat(2,1fr); }
+      .trust-grid,.testi-grid,.insights-grid { grid-template-columns:1fr 1fr; }
+      .partners-grid  { grid-template-columns:repeat(2,1fr); }
+      .footer-top     { flex-direction:column; }
+    }
+    @media(max-width:768px){
+      .services-grid,.trust-grid { grid-template-columns:1fr; }
+      .testi-grid,.insights-grid { grid-template-columns:1fr; }
+      .sustain-cards  { grid-template-columns:1fr; }
+      .form-row       { grid-template-columns:1fr; }
+    }
+    @media(max-width:480px){
+      .hero-ctas { flex-direction:column; }
+      .btn-teal,.btn-outline,.btn-gold { width:100%; justify-content:center; }
+      .metrics-bar { grid-template-columns:1fr 1fr; }
+    }
+
+  </style>
+  <!-- Shared JS (theme, nav, progress bar, reveal, cursor, ripple,
+       divider draw — all deferred). Meridian uses id="pb" and
+       class/id="cd"/"cr"; main.js targets both variants. -->
+  <script src="./js/main.js" defer></script>
+  <script src="./js/api.js" defer></script>
+</head>
+<body>
+
+<!-- Progress bar (id="pb", teal-to-gold gradient) -->
+<div id="pb" role="progressbar" aria-hidden="true"></div>
+<!-- Cursor (class="cd"/"cr" + id="cd"/"cr") -->
+<div class="cd" id="cd" aria-hidden="true"></div>
+<div class="cr" id="cr" aria-hidden="true"></div>
+
+<!-- Hero canvas for animated connectivity lines -->
+<canvas id="hero-canvas" aria-hidden="true"></canvas>
+
+<!-- Header injected by fetch -->
+<div id="header-container"></div>
+
+<!-- ================================================================
+     PAGE CONTENT
+================================================================ -->
+<!-- ================================================================
+     HERO
+================================================================ -->
+<section id="hero" aria-labelledby="hero-headline">
+  <div class="hero-lockup">
+    <img src="data:image/png;base64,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" alt="Kikanu k monogram" class="hero-k"/>
+    <div class="hero-wordmark-wrap">
+      <span class="hero-wm-line"></span>
+      <span class="hero-wordmark">Kikanu Meridian Logistics</span>
+      <span class="hero-wm-line"></span>
+    </div>
+  </div>
+  <div class="hero-eyebrow">Kampala Hub · East Africa · Global Reach</div>
+  <h1 class="hero-headline" id="hero-headline">
+    Connecting<br><em>East Africa</em><br>to the World.
+  </h1>
+  <p class="hero-sub">
+    Reliable air, sea, and road freight forwarding — customs clearance, cold-chain warehousing, and end-to-end supply chain solutions powered by precision, technology, and the AfCFTA corridor opportunity.
+  </p>
+  <div class="hero-ctas">
+    <a href="#quote" class="btn-teal">
+      Get a Quote
+      <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    </a>
+    <button class="btn-outline" onclick="document.getElementById('tracking').scrollIntoView({behavior:'smooth'})">
+      Track Shipment
+    </button>
+    <a href="#services" class="btn-outline">Our Services</a>
+  </div>
+  <div class="hero-status" aria-label="Live operational status">
+    <div class="status-item"><span class="status-dot"></span><span class="mono-sm">KAMPALA HUB LIVE</span></div>
+    <div class="status-item"><span class="status-dot"></span><span class="mono-sm">MOMBASA CORRIDOR ACTIVE</span></div>
+    <div class="status-item"><span class="status-dot"></span><span class="mono-sm">24/7 OPS CENTER</span></div>
+    <div class="status-item"><span class="status-dot gold"></span><span class="mono-sm" id="hero-time">EAT 00:00:00</span></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap" aria-hidden="true">
+  <div class="marquee-track">
+    <span class="marquee-item"><span class="hi">AIR FREIGHT</span> <span class="marquee-sep"></span></span>
+    <span class="marquee-item">OCEAN FREIGHT <span class="marquee-sep"></span></span>
+    <span class="marquee-item"><span class="hi">ROAD TRANSPORT</span> <span class="marquee-sep"></span></span>
+    <span class="marquee-item">CUSTOMS CLEARANCE <span class="marquee-sep"></span></span>
+    <span class="marquee-item"><span class="hi">COLD CHAIN</span> <span class="marquee-sep"></span></span>
+    <span class="marquee-item">WAREHOUSING <span class="marquee-sep"></span></span>
+    <span class="marquee-item"><span class="hi">3PL SOLUTIONS</span> <span class="marquee-sep"></span></span>
+    <span class="marquee-item">AFCFTA CORRIDORS <span class="marquee-sep"></span></span>
+    <span class="marquee-item"><span class="hi">PROJECT CARGO</span> <span class="marquee-sep"></span></span>
+    <span class="marquee-item">NET-ZERO ROUTES <span class="marquee-sep"></span></span>
+    <span class="marquee-item"><span class="hi">AIR FREIGHT</span> <span class="marquee-sep"></span></span>
+    <span class="marquee-item">OCEAN FREIGHT <span class="marquee-sep"></span></span>
+    <span class="marquee-item"><span class="hi">ROAD TRANSPORT</span> <span class="marquee-sep"></span></span>
+    <span class="marquee-item">CUSTOMS CLEARANCE <span class="marquee-sep"></span></span>
+    <span class="marquee-item"><span class="hi">COLD CHAIN</span> <span class="marquee-sep"></span></span>
+    <span class="marquee-item">WAREHOUSING <span class="marquee-sep"></span></span>
+    <span class="marquee-item"><span class="hi">3PL SOLUTIONS</span> <span class="marquee-sep"></span></span>
+    <span class="marquee-item">AFCFTA CORRIDORS <span class="marquee-sep"></span></span>
+    <span class="marquee-item"><span class="hi">PROJECT CARGO</span> <span class="marquee-sep"></span></span>
+    <span class="marquee-item">NET-ZERO ROUTES <span class="marquee-sep"></span></span>
+  </div>
+</div>
+<div class="divider"></div>
+
+<!-- ================================================================
+     ABOUT
+================================================================ -->
+<section id="about" aria-labelledby="about-title">
+  <div style="padding:7rem 0;background:var(--bg-2);">
+    <div class="inner">
+      <div class="about-grid">
+        <div>
+          <p class="section-label reveal">About Meridian</p>
+          <h2 class="section-title reveal rd1" id="about-title">
+            The <em>circulatory system</em><br>of Kikanu Group.
+          </h2>
+          <p class="about-body reveal rd2">
+            Kikanu Meridian Logistics is the <strong>integrated freight and supply-chain arm</strong> of Kikanu Group — built on a founding conviction that East Africa's commercial potential is inseparable from the quality of its logistics infrastructure. We move the goods that build the region: the produce from Kikanu Agro-Farms to markets, the construction materials to Kikanu Real Estate sites, and the imports and exports of Uganda's growing private sector to and from the world.
+          </p>
+          <p class="about-body reveal rd3">
+            Operating from our <strong>Kampala operations hub</strong>, Meridian provides air, sea, and road freight forwarding, bonded and open warehousing, cold-chain storage, full customs brokerage and compliance services, and 3PL supply-chain management. Our network spans the East African Community — with pre-cleared customs pipelines across Uganda, Kenya, Tanzania, Rwanda, and DRC trade routes — and connects to global trade lanes through our airline and shipping line partnerships.
+          </p>
+          <div class="about-quote reveal rd4">
+            <blockquote>"In East Africa, the last mile is the hardest mile. We built Meridian to solve exactly that."</blockquote>
+            <cite>— Operations Philosophy, Kikanu Meridian Logistics</cite>
+          </div>
+          <div style="display:flex;gap:1rem;flex-wrap:wrap;" class="reveal rd5">
+            <a href="#quote" class="btn-teal">
+              Get a Freight Quote
+              <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </a>
+            <a href="#services" class="btn-outline">Our Services</a>
+          </div>
+        </div>
+        <!-- Terminal-style stats panel -->
+        <div class="reveal rd2">
+          <div class="terminal-stats">
+            <div class="terminal-header">
+              <span class="t-dot red"></span>
+              <span class="t-dot amber"></span>
+              <span class="t-dot green"></span>
+              <span class="t-title">meridian_ops_status.sh</span>
+            </div>
+            <div class="t-line"><span class="t-key">status</span><span class="t-val"><span class="t-badge">● OPERATIONAL</span></span></div>
+            <div class="t-line"><span class="t-key">hub_location</span><span class="t-val">Kampala, Uganda [KLA]</span></div>
+            <div class="t-line"><span class="t-key">active_vehicles</span><span class="t-val" id="stat-vehicles">24</span></div>
+            <div class="t-line"><span class="t-key">live_routes</span><span class="t-val" id="stat-routes">7</span></div>
+            <div class="t-line"><span class="t-key">cold_chain_temp</span><span class="t-val">−4°C <span style="color:var(--teal);opacity:.5;font-size:.65rem;">NOMINAL</span></span></div>
+            <div class="t-line"><span class="t-key">countries_served</span><span class="t-val">12+</span></div>
+            <div class="t-line"><span class="t-key">on_time_rate</span><span class="t-val">98.4%</span></div>
+            <div class="t-line"><span class="t-key">afcfta_corridors</span><span class="t-val">Pre-cleared ✓</span></div>
+            <div class="t-line"><span class="t-key">support</span><span class="t-val">24 / 7 / 365</span></div>
+            <div class="t-line"><span class="t-key">uptime</span><span class="t-val" id="stat-uptime">calculating...</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- ================================================================
+     SERVICES
+================================================================ -->
+<section id="services" aria-labelledby="services-title">
+  <div style="padding:7rem 0;background:var(--bg);">
+    <div class="inner">
+      <p class="section-label reveal">Our Services</p>
+      <h2 class="section-title reveal rd1" id="services-title">
+        Six capabilities.<br><em>One seamless chain.</em>
+      </h2>
+      <div class="services-grid" role="list">
+
+        <div class="service-card reveal" role="listitem">
+          <div class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
+          </div>
+          <span class="service-code">SVC-001 / AIR</span>
+          <h3 class="service-name">Air Freight</h3>
+          <p class="service-desc">Fast, secure international air cargo — door-to-door and airport-to-airport. We handle general cargo, dangerous goods, temperature-sensitive shipments, and charter solutions through our airline partner network connecting Entebbe to global hubs.</p>
+          <ul class="service-bullets">
+            <li>Entebbe International gateway</li>
+            <li>Express &amp; standard consolidations</li>
+            <li>DGR, pharma &amp; perishable handling</li>
+            <li>Real-time flight tracking integration</li>
+          </ul>
+          <a href="#quote" class="service-link">Get Air Quote <svg width="10" height="10" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
+        </div>
+
+        <div class="service-card reveal rd1" role="listitem">
+          <div class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8zM2 8h4M2 12h4M18 8h4M18 12h4"/></svg>
+          </div>
+          <span class="service-code">SVC-002 / SEA</span>
+          <h3 class="service-name">Ocean Freight</h3>
+          <p class="service-desc">Full container load (FCL) and less-than-container load (LCL) ocean freight through the ports of Mombasa and Dar es Salaam — Uganda's primary maritime gateways. Bulk, breakbulk, and Ro-Ro solutions for commodities, project cargo, and FMCG.</p>
+          <ul class="service-bullets">
+            <li>Mombasa &amp; Dar es Salaam corridors</li>
+            <li>FCL / LCL / bulk / Ro-Ro</li>
+            <li>Port-to-inland delivery</li>
+            <li>Shipping line partnerships</li>
+          </ul>
+          <a href="#quote" class="service-link">Get Sea Quote <svg width="10" height="10" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
+        </div>
+
+        <div class="service-card reveal rd2" role="listitem">
+          <div class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7V8zM5.5 21a1.5 1.5 0 100-3 1.5 1.5 0 000 3zM18.5 21a1.5 1.5 0 100-3 1.5 1.5 0 000 3z"/></svg>
+          </div>
+          <span class="service-code">SVC-003 / ROAD</span>
+          <h3 class="service-name">Road Transport</h3>
+          <p class="service-desc">GPS-tracked truck fleet operations across the East African Community — connecting Kampala to Nairobi, Dar es Salaam, Kigali, and beyond. Refrigerated (cold-chain), flatbed, tipper, and standard curtain-sider options for all cargo types.</p>
+          <ul class="service-bullets">
+            <li>EAC cross-border corridors</li>
+            <li>Cold-chain refrigerated fleet</li>
+            <li>Real-time GPS tracking</li>
+            <li>Kikanu Agro-Farms dedicated routes</li>
+          </ul>
+          <a href="#quote" class="service-link">Get Road Quote <svg width="10" height="10" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
+        </div>
+
+        <div class="service-card reveal rd3" role="listitem">
+          <div class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+          </div>
+          <span class="service-code">SVC-004 / CUST</span>
+          <h3 class="service-name">Customs Clearance</h3>
+          <p class="service-desc">Full customs brokerage and trade compliance — import and export declarations, tariff classification, duty optimisation, bond management, and regulatory compliance under Uganda Revenue Authority (URA) and East African Community Customs Union protocols.</p>
+          <ul class="service-bullets">
+            <li>URA &amp; EAC Customs Union licensed</li>
+            <li>Import / export declarations</li>
+            <li>Tariff &amp; duty optimisation</li>
+            <li>Bonded warehouse management</li>
+          </ul>
+          <a href="#quote" class="service-link">Enquire <svg width="10" height="10" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
+        </div>
+
+        <div class="service-card reveal rd4" role="listitem">
+          <div class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>
+          </div>
+          <span class="service-code">SVC-005 / WHSE</span>
+          <h3 class="service-name">Warehousing &amp; Distribution</h3>
+          <p class="service-desc">Bonded and open warehousing in Kampala — ambient, temperature-controlled, and cold-chain storage under CCTV monitoring and electronic inventory management. Pick-and-pack, cross-docking, and last-mile distribution services integrated with our transport network.</p>
+          <ul class="service-bullets">
+            <li>Bonded &amp; open storage</li>
+            <li>Cold-chain: −20°C to +15°C</li>
+            <li>Electronic WMS inventory</li>
+            <li>Last-mile distribution</li>
+          </ul>
+          <a href="#quote" class="service-link">Enquire <svg width="10" height="10" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
+        </div>
+
+        <div class="service-card reveal rd5" role="listitem">
+          <div class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          </div>
+          <span class="service-code">SVC-006 / 3PL</span>
+          <h3 class="service-name">Supply Chain / 3PL</h3>
+          <p class="service-desc">Third-party logistics management for businesses seeking to outsource their entire supply chain — from supplier procurement through inbound freight, warehousing, order fulfilment, and outbound distribution. Technology-integrated, KPI-driven, and scalable for East Africa's growth trajectory.</p>
+          <ul class="service-bullets">
+            <li>End-to-end supply chain design</li>
+            <li>Vendor management &amp; incoterms advisory</li>
+            <li>AfCFTA corridor positioning</li>
+            <li>Monthly KPI reporting</li>
+          </ul>
+          <a href="#quote" class="service-link">Enquire <svg width="10" height="10" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- ================================================================
+     WHY CHOOSE MERIDIAN
+================================================================ -->
+<section id="why" aria-labelledby="why-title">
+  <div style="padding:7rem 0;background:var(--bg-2);">
+    <div class="inner">
+      <p class="section-label reveal">Why Meridian</p>
+      <h2 class="section-title reveal rd1" id="why-title">
+        Precision. Technology.<br><em>East African expertise.</em>
+      </h2>
+
+      <!-- Animated metric counters -->
+      <div class="metrics-bar reveal rd2" role="list">
+        <div class="metric-card" role="listitem">
+          <span class="metric-num" data-target="98.4" data-suffix="%" id="m1">0%</span>
+          <span class="metric-label">On-Time Delivery</span>
+          <span class="metric-sub">Rolling 12-month average</span>
+        </div>
+        <div class="metric-card" role="listitem">
+          <span class="metric-num" data-target="12" data-suffix="+" id="m2">0+</span>
+          <span class="metric-label">Countries Served</span>
+          <span class="metric-sub">EAC + global lane partners</span>
+        </div>
+        <div class="metric-card" role="listitem">
+          <span class="metric-num" data-target="24" data-suffix="/7" id="m3">0/7</span>
+          <span class="metric-label">Operations Support</span>
+          <span class="metric-sub">365 days per year</span>
+        </div>
+        <div class="metric-card" role="listitem">
+          <span class="metric-num" data-target="35" data-suffix="%" id="m4">0%</span>
+          <span class="metric-label">Carbon Reduction</span>
+          <span class="metric-sub">Vs. industry benchmark</span>
+        </div>
+      </div>
+
+      <div class="trust-grid reveal rd3" role="list">
+        <div class="trust-card" role="listitem">
+          <span class="trust-icon">🛰️</span>
+          <h3 class="trust-title">Technology-First Operations</h3>
+          <p class="trust-desc">Real-time GPS fleet tracking, electronic warehouse management, AI-assisted route optimisation, and a client visibility portal that gives you live shipment status from collection to delivery — no phone calls required.</p>
+          <span class="trust-tag">GPS · WMS · ROUTE AI</span>
+        </div>
+        <div class="trust-card" role="listitem">
+          <span class="trust-icon">🌿</span>
+          <h3 class="trust-title">Sustainable Logistics</h3>
+          <p class="trust-desc">Carbon-reduced routing, fuel-efficient fleet management, biodigester integration at our warehousing facilities, and a commitment to net-zero logistics by 2035. We move freight responsibly — because supply chains are part of the climate problem, and must be part of the solution.</p>
+          <span class="trust-tag">NET-ZERO 2035 · ECO-ROUTING</span>
+        </div>
+        <div class="trust-card" role="listitem">
+          <span class="trust-icon">🦅</span>
+          <h3 class="trust-title">East Africa Expertise</h3>
+          <p class="trust-desc">We know the Northern Corridor. We know Mombasa port clearance timescales. We know the Malaba border crossing, the Mutukula customs process, and the informal infrastructure realities that determine whether your cargo arrives on time or waits three weeks in a yard. This knowledge is not learnable from a manual.</p>
+          <span class="trust-tag">EAC SPECIALIST · CORRIDOR INTEL</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- ================================================================
+     REAL-TIME TRACKING TERMINAL
+================================================================ -->
+<section id="tracking" aria-labelledby="track-title">
+  <div style="padding:7rem 0;background:var(--bg-3);">
+    <div class="inner">
+      <div class="tracking-grid">
+        <div>
+          <p class="section-label reveal">Track Shipment</p>
+          <h2 class="section-title reveal rd1" id="track-title">
+            Your cargo.<br><em>Visible at all times.</em>
+          </h2>
+          <p class="body-text reveal rd2" style="margin-bottom:2rem;">
+            Enter your Meridian shipment reference number to get a live status update. Our tracking system integrates GPS fleet data, warehouse scan events, and carrier milestone updates into a single real-time feed.
+          </p>
+          <div class="reveal rd3">
+            <p style="font-family:var(--mono);font-size:.68rem;color:var(--steel);line-height:1.8;">
+              <span style="color:var(--teal);">Sample ref formats:</span><br/>
+              KML-XXXX (Road) · KMA-XXXX (Air) · KMS-XXXX (Sea)<br/>
+              <!-- Add real tracking API integration here -->
+            </p>
+          </div>
+        </div>
+
+        <!-- Tracking terminal UI -->
+        <div class="tracking-terminal reveal rd2">
+          <div class="track-header">
+            <span class="t-dot red"></span>
+            <span class="t-dot amber"></span>
+            <span class="t-dot green"></span>
+            <span class="track-title-mono">MERIDIAN TRACK v2.4.1</span>
+            <span class="track-live-dot"></span>
+          </div>
+          <div class="track-input-row">
+            <input class="track-input" id="track-input" type="text" placeholder="Enter shipment reference (e.g. KML-0041)" aria-label="Shipment tracking reference"/>
+            <button class="track-submit" onclick="runTrack()" aria-label="Track shipment">TRACK ›</button>
+          </div>
+          <div class="track-result" id="track-result" aria-live="polite">
+            <div class="track-line"><span class="prompt">meridian@kla:~$</span> <span class="info"> — Awaiting reference number</span> <span class="track-cursor"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- ================================================================
+     ROUTE MAP
+================================================================ -->
+<section id="routemap" aria-labelledby="map-title">
+  <div style="padding:7rem 0;background:var(--bg);">
+    <div class="inner">
+      <p class="section-label reveal">Our Routes</p>
+      <h2 class="section-title reveal rd1" id="map-title">
+        The corridors that<br><em>power East Africa.</em>
+      </h2>
+      <div class="map-container">
+        <!-- East Africa + global connections SVG map -->
+        <div class="route-map-svg reveal rd2" role="img" aria-label="Kikanu Meridian Logistics route map — East Africa and global connections">
+          <svg viewBox="0 0 500 420" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;" aria-hidden="true">
+            <defs>
+              <pattern id="mgrid" width="20" height="20" patternUnits="userSpaceOnUse">
+                <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(0,200,180,0.05)" stroke-width="0.5"/>
+              </pattern>
+              <filter id="mglow"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              <marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="rgba(0,200,180,0.5)"/>
+              </marker>
+            </defs>
+            <rect width="500" height="420" fill="url(#mgrid)"/>
+
+            <!-- Africa outline (simplified) -->
+            <path d="M 120 30 L 160 22 L 220 28 L 270 45 L 295 80 L 305 120 L 298 165 L 290 200 L 295 240 L 290 275 L 272 305 L 245 325 L 210 338 L 175 330 L 145 312 L 120 288 L 100 258 L 90 225 L 88 185 L 92 145 L 86 108 L 95 72 Z"
+              fill="rgba(0,200,180,0.04)" stroke="rgba(0,200,180,0.22)" stroke-width="1.2"/>
+
+            <!-- East Africa sub-region highlight -->
+            <path d="M 175 155 L 220 148 L 258 165 L 268 200 L 262 235 L 248 258 L 225 272 L 198 268 L 178 248 L 165 220 L 168 190 Z"
+              fill="rgba(0,200,180,0.07)" stroke="rgba(0,200,180,0.35)" stroke-width="0.8" stroke-dasharray="3 2"/>
+
+            <!-- Global connection anchors (off-map) -->
+            <!-- Dubai -->
+            <circle cx="370" cy="95" r="4" fill="rgba(201,168,76,0.6)" filter="url(#mglow)"/>
+            <text x="378" y="98" font-family="JetBrains Mono,monospace" font-size="7" fill="rgba(232,240,248,0.5)">DXB</text>
+            <!-- London -->
+            <circle cx="148" cy="30" r="3.5" fill="rgba(201,168,76,0.5)" filter="url(#mglow)"/>
+            <text x="155" y="33" font-family="JetBrains Mono,monospace" font-size="7" fill="rgba(232,240,248,0.45)">LHR</text>
+            <!-- Shanghai -->
+            <circle cx="440" cy="75" r="3.5" fill="rgba(201,168,76,0.5)" filter="url(#mglow)"/>
+            <text x="448" y="78" font-family="JetBrains Mono,monospace" font-size="7" fill="rgba(232,240,248,0.45)">PVG</text>
+            <!-- Houston/US -->
+            <circle cx="38" cy="90" r="3.5" fill="rgba(201,168,76,0.5)" filter="url(#mglow)"/>
+            <text x="20" y="88" font-family="JetBrains Mono,monospace" font-size="7" fill="rgba(232,240,248,0.45)">IAH</text>
+
+            <!-- Route lines to global hubs — animated dashes -->
+            <!-- Kampala to Dubai -->
+            <path d="M 195 215 Q 280 140 370 95" fill="none" stroke="rgba(0,200,180,0.25)" stroke-width="1" stroke-dasharray="4 3"/>
+            <path d="M 195 215 Q 280 140 370 95" fill="none" stroke="rgba(0,200,180,0.5)" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#arrow)">
+              <animate attributeName="stroke-dashoffset" from="0" to="-28" dur="2s" repeatCount="indefinite"/>
+            </path>
+            <!-- Kampala to London -->
+            <path d="M 195 215 Q 168 120 148 30" fill="none" stroke="rgba(201,168,76,0.2)" stroke-width="1" stroke-dasharray="3 3"/>
+            <path d="M 195 215 Q 168 120 148 30" fill="none" stroke="rgba(201,168,76,0.4)" stroke-width="1" stroke-dasharray="3 3" marker-end="url(#arrow)">
+              <animate attributeName="stroke-dashoffset" from="0" to="-24" dur="2.5s" repeatCount="indefinite"/>
+            </path>
+            <!-- Kampala to Shanghai -->
+            <path d="M 195 215 Q 320 140 440 75" fill="none" stroke="rgba(201,168,76,0.2)" stroke-width="1" stroke-dasharray="3 3"/>
+            <path d="M 195 215 Q 320 140 440 75" fill="none" stroke="rgba(201,168,76,0.4)" stroke-width="1" stroke-dasharray="3 3">
+              <animate attributeName="stroke-dashoffset" from="0" to="-24" dur="3s" repeatCount="indefinite"/>
+            </path>
+
+            <!-- Northern Corridor: Kampala - Nairobi - Mombasa -->
+            <path d="M 195 215 L 235 248 L 265 268" fill="none" stroke="rgba(0,200,180,0.6)" stroke-width="2" stroke-dasharray="5 3">
+              <animate attributeName="stroke-dashoffset" from="0" to="-32" dur="1.6s" repeatCount="indefinite"/>
+            </path>
+            <!-- Kampala - Kigali -->
+            <path d="M 195 215 L 168 232" fill="none" stroke="rgba(0,200,180,0.5)" stroke-width="1.5" stroke-dasharray="4 3">
+              <animate attributeName="stroke-dashoffset" from="0" to="-24" dur="1.8s" repeatCount="indefinite"/>
+            </path>
+            <!-- Kampala - DRC -->
+            <path d="M 195 215 L 148 220" fill="none" stroke="rgba(0,200,180,0.4)" stroke-width="1.5" stroke-dasharray="4 3">
+              <animate attributeName="stroke-dashoffset" from="0" to="-24" dur="2.2s" repeatCount="indefinite"/>
+            </path>
+            <!-- Kampala - Dar es Salaam -->
+            <path d="M 195 215 L 228 290" fill="none" stroke="rgba(0,200,180,0.4)" stroke-width="1.5" stroke-dasharray="4 3">
+              <animate attributeName="stroke-dashoffset" from="0" to="-24" dur="2.4s" repeatCount="indefinite"/>
+            </path>
+
+            <!-- City pins with pulse rings -->
+            <!-- Kampala HQ -->
+            <circle cx="195" cy="215" r="10" fill="rgba(0,200,180,0.2)"/>
+            <circle cx="195" cy="215" r="7" fill="var(--teal,#00c8b4)" filter="url(#mglow)"/>
+            <circle cx="195" cy="215" r="16" fill="none" stroke="rgba(0,200,180,0.4)" stroke-width="1">
+              <animate attributeName="r" values="14;24;14" dur="2.5s" repeatCount="indefinite"/>
+              <animate attributeName="opacity" values="0.4;0;0.4" dur="2.5s" repeatCount="indefinite"/>
+            </circle>
+            <text x="207" y="212" font-family="JetBrains Mono,monospace" font-size="8" fill="rgba(232,240,248,0.9)" font-weight="600">Kampala</text>
+            <text x="207" y="222" font-family="JetBrains Mono,monospace" font-size="5.5" fill="rgba(0,200,180,0.8)">HQ Hub</text>
+
+            <!-- Nairobi -->
+            <circle cx="235" cy="248" r="6" fill="rgba(0,200,180,0.7)" filter="url(#mglow)"/>
+            <text x="244" y="246" font-family="JetBrains Mono,monospace" font-size="7.5" fill="rgba(232,240,248,0.8)" font-weight="600">Nairobi</text>
+            <text x="244" y="255" font-family="JetBrains Mono,monospace" font-size="5.5" fill="rgba(0,200,180,0.65)">NBO · Gateway</text>
+
+            <!-- Mombasa -->
+            <circle cx="265" cy="268" r="5.5" fill="rgba(0,200,180,0.6)" filter="url(#mglow)"/>
+            <text x="273" y="266" font-family="JetBrains Mono,monospace" font-size="7" fill="rgba(232,240,248,0.75)">Mombasa</text>
+            <text x="273" y="275" font-family="JetBrains Mono,monospace" font-size="5.5" fill="rgba(0,200,180,0.55)">Port · Sea</text>
+
+            <!-- Dar es Salaam -->
+            <circle cx="228" cy="290" r="5" fill="rgba(0,200,180,0.55)" filter="url(#mglow)"/>
+            <text x="236" y="293" font-family="JetBrains Mono,monospace" font-size="6.5" fill="rgba(232,240,248,0.65)">Dar es Salaam</text>
+
+            <!-- Kigali -->
+            <circle cx="168" cy="232" r="4.5" fill="rgba(0,200,180,0.5)"/>
+            <text x="138" y="230" font-family="JetBrains Mono,monospace" font-size="6.5" fill="rgba(232,240,248,0.6)">Kigali</text>
+
+            <!-- DRC -->
+            <circle cx="148" cy="220" r="4" fill="rgba(0,200,180,0.4)"/>
+            <text x="118" y="218" font-family="JetBrains Mono,monospace" font-size="6" fill="rgba(232,240,248,0.55)">Goma</text>
+
+            <text x="250" y="410" font-family="JetBrains Mono,monospace" font-size="8" fill="rgba(0,200,180,0.15)" text-anchor="middle" letter-spacing="3">MERIDIAN NETWORK</text>
+          </svg>
+        </div>
+
+        <!-- Route legend -->
+        <div class="route-legend reveal rd2">
+          <div class="route-entry">
+            <div class="route-code">CORRIDOR-01 / PRIORITY</div>
+            <div class="route-name">Northern Corridor</div>
+            <p class="route-detail">Kampala → Nairobi → Mombasa Port. East Africa's primary trade artery — 2,000+ trucks weekly. Meridian's pre-cleared customs pipeline reduces dwell time by up to 40%.</p>
+          </div>
+          <div class="route-entry">
+            <div class="route-code">CORRIDOR-02 / ACTIVE</div>
+            <div class="route-name">Central Corridor</div>
+            <p class="route-detail">Kampala → Dar es Salaam Port. Tanzania's expanding port capacity makes the Central Corridor increasingly competitive for Southern and Central African bound cargo.</p>
+          </div>
+          <div class="route-entry">
+            <div class="route-code">CORRIDOR-03 / ACTIVE</div>
+            <div class="route-name">Kampala – Kigali – DRC</div>
+            <p class="route-detail">Western corridor serving Rwanda and Eastern DRC — a rapidly growing trade route as the EAC customs union deepens and DRC's commercial activity increases.</p>
+          </div>
+          <div class="route-entry">
+            <div class="route-code">AIR-01 / ENTEBBE</div>
+            <div class="route-name">Entebbe Air Hub</div>
+            <p class="route-detail">International air cargo via Entebbe (EBB) — connecting to Dubai (DXB), London Heathrow (LHR), Shanghai Pudong (PVG), and global freight consolidation hubs.</p>
+          </div>
+          <div class="route-entry">
+            <div class="route-code">AfCFTA / POSITIONING</div>
+            <div class="route-name">AfCFTA Expansion</div>
+            <p class="route-detail">Meridian is building bonded warehouse and customs pre-clearance capacity across the EAC to position as the logistics partner of choice for intra-Africa trade under AfCFTA protocols.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- ================================================================
+     SUSTAINABILITY
+================================================================ -->
+<section id="sustainability" aria-labelledby="sustain-title">
+  <div style="padding:7rem 0;background:var(--bg-2);">
+    <div class="inner">
+      <p class="section-label reveal">Sustainability</p>
+      <h2 class="section-title reveal rd1" id="sustain-title">
+        Towards <em>net-zero</em><br>logistics by 2035.
+      </h2>
+      <div class="sustain-grid">
+        <div>
+          <p class="body-text reveal rd2" style="margin-bottom:2rem;">
+            We believe that the logistics industry's carbon footprint is not inevitable — it is a design choice. Kikanu Meridian Logistics has committed to a <strong>net-zero operations target by 2035</strong>, achieving it through a combination of route optimisation, fleet electrification, sustainable warehousing, and carbon offset partnerships.
+          </p>
+          <p class="body-text reveal rd3" style="margin-bottom:2rem;">
+            Our sustainability programme integrates directly with Kikanu Agro-Farms' regenerative operations — returning organic waste from our warehouse facilities as composted soil amendment to the farm, and running our refrigerated fleet on routes optimised to minimise cold-chain energy consumption. Supply chains and ecosystems are not separate systems. We manage them as one.
+          </p>
+          <div style="margin-top:2rem;" class="reveal rd4">
+            <a href="#quote" class="btn-teal">
+              Request Green Logistics Assessment
+              <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="sustain-cards reveal rd2">
+          <div class="sustain-card">
+            <span class="s-icon">🌿</span>
+            <span class="s-num">35%</span>
+            <div class="s-title">Carbon Reduction</div>
+            <p class="s-desc">Measured route emissions versus industry standard benchmarks for EAC freight corridors.</p>
+          </div>
+          <div class="sustain-card">
+            <span class="s-icon">⚡</span>
+            <span class="s-num">2028</span>
+            <div class="s-title">EV Fleet Target</div>
+            <p class="s-desc">First last-mile electric delivery vehicles operational in Kampala urban corridors by 2028.</p>
+          </div>
+          <div class="sustain-card">
+            <span class="s-icon">💧</span>
+            <span class="s-num">100%</span>
+            <div class="s-title">Warehouse Water Recycling</div>
+            <p class="s-desc">Biodigester systems in all Meridian facilities recycle process water back into the Kikanu Agro-Farms irrigation network.</p>
+          </div>
+          <div class="sustain-card">
+            <span class="s-icon">📊</span>
+            <span class="s-num">2035</span>
+            <div class="s-title">Net-Zero Target</div>
+            <p class="s-desc">Science-based net-zero emissions target across Scopes 1, 2, and 3 of our logistics operations.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- ================================================================
+     PARTNERS
+================================================================ -->
+<section id="partners" aria-labelledby="partners-title">
+  <div style="padding:6rem 0;background:var(--bg-3);">
+    <div class="inner">
+      <p class="section-label reveal">Partners &amp; Certifications</p>
+      <h2 class="section-title reveal rd1" id="partners-title">
+        Trusted alliances.<br><em>Global reach.</em>
+      </h2>
+      <p class="body-text reveal rd2" style="max-width:540px;margin-bottom:1rem;">Strategic partnerships with shipping lines, airlines, customs authorities, and regional logistics providers that extend Meridian's reach across every trade lane that matters to East African commerce.</p>
+      <div class="partners-grid reveal rd3" role="list">
+        <!-- Replace placeholders with real partner logos/SVGs -->
+        <div class="partner-card" role="listitem">
+          <div class="partner-logo" aria-hidden="true">✈️</div>
+          <div class="partner-name">Airline Partners</div>
+          <div class="partner-type">Air Cargo Alliance</div>
+        </div>
+        <div class="partner-card" role="listitem">
+          <div class="partner-logo" aria-hidden="true">🚢</div>
+          <div class="partner-name">Shipping Lines</div>
+          <div class="partner-type">Ocean Freight Partners</div>
+        </div>
+        <div class="partner-card" role="listitem">
+          <div class="partner-logo" aria-hidden="true">🏛️</div>
+          <div class="partner-name">URA</div>
+          <div class="partner-type">Customs Authority</div>
+        </div>
+        <div class="partner-card" role="listitem">
+          <div class="partner-logo" aria-hidden="true">🌍</div>
+          <div class="partner-name">EAC Customs Union</div>
+          <div class="partner-type">Regional Trade Body</div>
+        </div>
+        <div class="partner-card" role="listitem">
+          <div class="partner-logo" aria-hidden="true">🌾</div>
+          <div class="partner-name">Kikanu Agro-Farms</div>
+          <div class="partner-type">Internal Supply Chain</div>
+        </div>
+        <div class="partner-card" role="listitem">
+          <div class="partner-logo" aria-hidden="true">🏗️</div>
+          <div class="partner-name">Kikanu Real Estate</div>
+          <div class="partner-type">Construction Logistics</div>
+        </div>
+        <div class="partner-card" role="listitem">
+          <div class="partner-logo" aria-hidden="true">⚖️</div>
+          <div class="partner-name">Kikanu &amp; Co. Advocates</div>
+          <div class="partner-type">Trade Law &amp; Compliance</div>
+        </div>
+        <div class="partner-card" role="listitem">
+          <div class="partner-logo" aria-hidden="true">🤝</div>
+          <div class="partner-name">Become a Partner</div>
+          <div class="partner-type">Open to Applications</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- ================================================================
+     TESTIMONIALS
+================================================================ -->
+<section id="testimonials" aria-labelledby="testi-title">
+  <div style="padding:7rem 0;background:var(--bg);">
+    <div class="inner">
+      <p class="section-label reveal">Client Testimonials</p>
+      <h2 class="section-title reveal rd1" id="testi-title">
+        What our clients<br><em>actually say.</em>
+      </h2>
+      <div class="testi-grid reveal rd2" role="list">
+        <div class="testi-card" role="listitem">
+          <div class="testi-mark" aria-hidden="true">"</div>
+          <p class="testi-quote">Our import volumes doubled this year. Without Meridian's pre-cleared customs pipeline on the Northern Corridor, we would have had three weeks of stock-out. Instead, our goods cleared Mombasa in 36 hours.</p>
+          <div class="testi-author">Samuel Okello</div>
+          <div class="testi-company">Director, Kampala FMCG Distributor</div>
+        </div>
+        <div class="testi-card" role="listitem">
+          <div class="testi-mark" aria-hidden="true">"</div>
+          <p class="testi-quote">The cold-chain service for our pharmaceutical imports is exceptional. Temperature logs are provided on delivery — we have never had a cold-chain deviation since switching to Meridian 18 months ago.</p>
+          <div class="testi-author">Dr. Christine Nambi</div>
+          <div class="testi-company">Procurement Lead, Ugandan Pharma Importer</div>
+        </div>
+        <div class="testi-card" role="listitem">
+          <div class="testi-mark" aria-hidden="true">"</div>
+          <p class="testi-quote">We moved an entire construction equipment consignment from Shanghai through Meridian — customs, road transport to site, and all documentation. A complex project delivered flawlessly.</p>
+          <div class="testi-author">James Mwangi</div>
+          <div class="testi-company">Project Manager, East African Construction Firm</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- ================================================================
+     INSIGHTS
+================================================================ -->
+<section id="insights" aria-labelledby="insights-title">
+  <div style="padding:6rem 0;background:var(--bg-2);">
+    <div class="inner">
+      <p class="section-label reveal">Logistics Insights</p>
+      <h2 class="section-title reveal rd1" id="insights-title">
+        Intelligence from<br><em>the corridors.</em>
+      </h2>
+      <div class="insights-grid reveal rd2" role="list">
+        <!-- Replace with real article content -->
+        <div class="insight-card" role="listitem" tabindex="0">
+          <span class="insight-tag">AfCFTA</span>
+          <span class="insight-date">Mar 2026</span>
+          <div class="insight-title">AfCFTA at Year Three: Which East African Trade Corridors Are Actually Moving?</div>
+          <p class="insight-teaser">Three years after implementation, the African Continental Free Trade Area is delivering uneven results across the EAC. We map which corridors are generating volume and where the bottlenecks remain.</p>
+          <span class="insight-cta">Read More <svg width="10" height="10" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2 7h10M8 3l4 4-4 4"/></svg></span>
+        </div>
+        <div class="insight-card" role="listitem" tabindex="0">
+          <span class="insight-tag">Cold Chain</span>
+          <span class="insight-date">Feb 2026</span>
+          <div class="insight-title">Uganda's Cold Chain Gap: Why 30% of Agricultural Produce Never Reaches Market</div>
+          <p class="insight-teaser">The infrastructure deficit in Uganda's cold chain is not just a logistics problem — it is a food security and export competitiveness crisis. This is what it will take to close it.</p>
+          <span class="insight-cta">Read More <svg width="10" height="10" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2 7h10M8 3l4 4-4 4"/></svg></span>
+        </div>
+        <div class="insight-card" role="listitem" tabindex="0">
+          <span class="insight-tag">Technology</span>
+          <span class="insight-date">Jan 2026</span>
+          <div class="insight-title">AI Route Optimisation in East African Freight: Real Gains, Real Limitations</div>
+          <p class="insight-teaser">Machine learning route optimisation tools are now accessible to mid-sized logistics operators in East Africa. We benchmark the real efficiency gains against the implementation realities on the ground.</p>
+          <span class="insight-cta">Read More <svg width="10" height="10" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2 7h10M8 3l4 4-4 4"/></svg></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- ================================================================
+     QUOTE / CONTACT
+================================================================ -->
+<section id="quote" aria-labelledby="quote-title">
+  <div style="padding:7rem 0;background:var(--bg-3);">
+    <div class="inner">
+      <div class="quote-grid">
+        <div>
+          <p class="section-label reveal">Get a Quote</p>
+          <h2 class="section-title reveal rd1" id="quote-title">
+            Move your cargo.<br><em>Start here.</em>
+          </h2>
+          <p class="body-text reveal rd2" style="margin-bottom:2rem;">
+            Tell us about your shipment and we will have a tailored freight quote with full routing and timeline options back to you within 4 business hours. All enquiries are treated as confidential.
+          </p>
+          <div class="contact-info reveal rd3">
+            <div class="ci-item">
+              <h5>Operations Centre</h5>
+              <p>Kampala, Uganda · 24/7 Operations</p>
+            </div>
+            <div class="ci-item">
+              <h5>Freight Enquiries</h5>
+              <p><a href="/cdn-cgi/l/email-protection#365a59515f45425f5545765d5f5d5758431855595b"><span class="__cf_email__" data-cfemail="412d2e26283235282232012a282a202f346f222e2c">[email&#160;protected]</span></a></p>
+            </div>
+            <div class="ci-item">
+              <h5>Group Parent</h5>
+              <p><a href="./index.html">Kikanu Group — kikanu.com</a></p>
+            </div>
+          </div>
+          <div class="support-badge reveal rd4">
+            <div class="support-badge-dot"></div>
+            <div class="support-text">
+              <h5>24/7 Operations Support</h5>
+              <p>Our operations desk is staffed around the clock — 365 days per year. Your cargo never stops. Neither do we.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal rd2">
+          <div style="display:flex;gap:.8rem;margin-bottom:1.5rem;flex-wrap:wrap;">
+            <span class="secure-badge">🔒 Secure &amp; Confidential</span>
+            <span class="secure-badge">✓ Licensed &amp; Insured</span>
+          </div>
+          <form class="quote-form" onsubmit="handleQuote(event)" aria-label="Freight quote request form">
+            <div class="form-row">
+              <input class="f-input" type="text" placeholder="Full Name" required aria-label="Full name" autocomplete="name"/>
+              <input class="f-input" type="email" placeholder="Email Address" required aria-label="Email" autocomplete="email"/>
+            </div>
+            <div class="form-row">
+              <input class="f-input" type="tel" placeholder="Phone Number" aria-label="Phone" autocomplete="tel"/>
+              <input class="f-input" type="text" placeholder="Company Name" aria-label="Company"/>
+            </div>
+            <select class="f-input f-select" aria-label="Service type">
+              <option value="" disabled selected>Service Type</option>
+              <option>Air Freight</option>
+              <option>Ocean Freight — FCL</option>
+              <option>Ocean Freight — LCL</option>
+              <option>Road Transport — EAC</option>
+              <option>Cold Chain &amp; Refrigerated</option>
+              <option>Customs Clearance Only</option>
+              <option>Warehousing &amp; Distribution</option>
+              <option>3PL / Supply Chain Management</option>
+              <option>Project Cargo</option>
+            </select>
+            <div class="form-row">
+              <input class="f-input" type="text" placeholder="Origin (city/country)" aria-label="Origin"/>
+              <input class="f-input" type="text" placeholder="Destination (city/country)" aria-label="Destination"/>
+            </div>
+            <textarea class="f-textarea" placeholder="Cargo description, weight, volume, special requirements..." aria-label="Cargo details"></textarea>
+            <div style="display:flex;align-items:center;gap:1.4rem;flex-wrap:wrap;">
+              <button class="btn-teal" type="submit">
+                Request Quote
+                <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              </button>
+              <p style="font-family:var(--mono);font-size:.6rem;color:var(--ink-mid);opacity:.5;line-height:1.6;">Response within 4 business hours. All enquiries confidential.</p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+
+<!-- Footer injected by fetch -->
+<div id="footer-container"></div>
+
+<!-- ================================================================
+     PAGE-SPECIFIC JAVASCRIPT
+================================================================ -->
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+
+  /* Form handler: handleQuote */
+  function handleQuote(e) {
+    e.preventDefault();
+    const form   = e.target;
+    const inputs = form.querySelectorAll('input,select,textarea');
+    let body = 'Kikanu Meridian Logistics \u2014 Freight Quote Request\n\n';
+    inputs.forEach(inp => {
+      if (inp.type === 'submit' || !inp.value) return;
+      const label = inp.placeholder || inp.getAttribute('aria-label') || inp.name || '';
+      if (label) body += label + ': ' + inp.value + '\n';
+    });
+    const mailto = 'mailto:logistics@kikanu.com?subject='
+      + encodeURIComponent('Kikanu Meridian Logistics \u2014 Freight Quote Request')
+      + '&body=' + encodeURIComponent(body);
+    window.location.href = mailto;
+    const btn = form.querySelector('button[type="submit"]');
+    if (btn) {
+      btn.textContent = 'Opening email client \u2713';
+      btn.disabled = true;
+      setTimeout(() => { btn.disabled = false; btn.textContent = 'Send \u2713'; }, 3000);
+    }
+  }
+
+  /* ================================================================
+     KIKANU MERIDIAN LOGISTICS — PAGE-SPECIFIC JAVASCRIPT
+     Shared logic (theme, nav, progress bar, reveal, cursor, ripple,
+     divider draw) is handled by js/main.js (deferred).
+     Meridian uses id="pb" and class/id="cd"/"cr"; main.js targets both.
+  ================================================================ */
+
+  /* ── LIVE EAT CLOCK ──────────────────────────────────────── */
+  function updateClock() {
+    const el = document.getElementById('hero-time');
+    if (!el) return;
+    const n = new Date();
+    el.textContent = `EAT ${String(n.getHours()).padStart(2,'0')}:${String(n.getMinutes()).padStart(2,'0')}:${String(n.getSeconds()).padStart(2,'0')}`;
+  }
+  updateClock();
+  setInterval(updateClock, 1000);
+
+  /* ── TERMINAL STATS — flickering live feel ───────────────── */
+  const vehicles = document.getElementById('stat-vehicles');
+  const routes   = document.getElementById('stat-routes');
+  if (vehicles && routes) {
+    setInterval(() => {
+      const d = Math.random() > .7 ? (Math.random() > .5 ? 1 : -1) : 0;
+      const cur = parseInt(vehicles.textContent);
+      const next = Math.max(18, Math.min(32, cur + d));
+      if (next !== cur) vehicles.textContent = next;
+    }, 4200);
+    setInterval(() => {
+      routes.textContent = [6,7,7,7,8][Math.floor(Math.random() * 5)];
+    }, 7000);
+  }
+
+  /* ── UPTIME COUNTER ──────────────────────────────────────── */
+  (function() {
+    const launchDate = new Date('2022-01-01T00:00:00Z');
+    function updateUptime() {
+      const el = document.getElementById('stat-uptime');
+      if (!el) return;
+      const diff = Date.now() - launchDate;
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      el.textContent = `${d}d ${h}h ${m}m`;
+    }
+    updateUptime();
+    setInterval(updateUptime, 60000);
+  })();
+
+  /* ── METRIC COUNTERS ─────────────────────────────────────── */
+  function animMetric(el, target, suffix, dur) {
+    const start = performance.now();
+    const num   = parseFloat(target);
+    function step(now) {
+      const p    = Math.min((now - start) / dur, 1);
+      const ease = 1 - Math.pow(1 - p, 3);
+      const val  = ease * num;
+      el.textContent = (Number.isInteger(num) ? Math.round(val) : val.toFixed(1)) + suffix;
+      if (p < 1) requestAnimationFrame(step);
+      else el.textContent = target + suffix;
+    }
+    requestAnimationFrame(step);
+  }
+  const metricObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('.metric-num[data-target]').forEach(el => {
+          animMetric(el, el.dataset.target, el.dataset.suffix || '', 1600);
+        });
+        metricObs.unobserve(e.target);
+      }
+    });
+  }, {threshold: .3});
+  document.querySelectorAll('.metrics-bar').forEach(el => metricObs.observe(el));
+
+  /* ── TRACKING TERMINAL ───────────────────────────────────── */
+  const mockShipments = {
+    'KML-0041': {
+      status: 'IN_TRANSIT',
+      steps: [
+        {time:'2026-03-14 08:15 EAT', icon:'\u{1F4E6}', desc:'Shipment collected \u2014 Mbarara Depot', active:false},
+        {time:'2026-03-14 14:30 EAT', icon:'\u{1F69B}', desc:'In transit \u2014 Kampala Northern Bypass', active:false},
+        {time:'2026-03-15 06:45 EAT', icon:'\u{1F6C3}', desc:'Customs cleared \u2014 Malaba Border', active:false},
+        {time:'2026-03-15 16:20 EAT', icon:'\u{1F69B}', desc:'In transit \u2014 Nakuru, Kenya (ETA Nairobi: +2h)', active:true},
+        {time:'Est. 2026-03-15 19:00 EAT', icon:'\u{1F4CD}', desc:'Delivery to consignee \u2014 Nairobi Industrial Area', active:false},
+      ]
+    },
+    'KMA-0022': {
+      status: 'DELIVERED',
+      steps: [
+        {time:'2026-03-10 10:00 EAT', icon:'\u{1F4E6}', desc:'Airside acceptance \u2014 Entebbe (EBB)', active:false},
+        {time:'2026-03-10 22:30 GST', icon:'\u{2708}\uFE0F', desc:'Departed EBB \u2192 DXB (Emirates SkyCargo)', active:false},
+        {time:'2026-03-11 04:15 GST', icon:'\u{1F3ED}', desc:'Transhipment \u2014 Dubai World Central', active:false},
+        {time:'2026-03-12 09:45 EAT', icon:'\u2705', desc:'Delivered to consignee \u2014 Kampala CBD', active:true},
+      ]
+    },
+    'KMS-0038': {
+      status: 'CUSTOMS_HOLD',
+      steps: [
+        {time:'2026-03-05 00:00', icon:'\u{1F6A2}', desc:'Vessel departed Mombasa (MSC Nairobi)', active:false},
+        {time:'2026-03-12 14:00 EAT', icon:'\u2693', desc:'Vessel arrived Mombasa Port', active:false},
+        {time:'2026-03-13 09:30 EAT', icon:'\u26A0\uFE0F', desc:'Customs examination requested \u2014 KPA Yard 4', active:true},
+        {time:'Pending', icon:'\u{1F4CB}', desc:'Awaiting additional documentation (Form C.32)', active:false},
+      ]
+    }
+  };
+
+  function runTrack() {
+    const ref      = document.getElementById('track-input').value.trim().toUpperCase();
+    const result   = document.getElementById('track-result');
+    const shipment = mockShipments[ref];
+
+    if (!shipment) {
+      result.innerHTML = `
+        <div class="track-line"><span class="prompt">meridian@kla:~$</span> <span class="cmd"> track ${ref}</span></div>
+        <div class="track-line"><span style="color:#e05555;">ERROR:</span> <span class="info"> Reference not found. Try KML-0041, KMA-0022, or KMS-0038</span></div>
+        <div class="track-line"><span class="prompt">meridian@kla:~$</span> <span class="track-cursor"></span></div>
+      `;
+      return;
+    }
+
+    const statusColor = shipment.status === 'DELIVERED' ? 'var(--teal)' : shipment.status === 'CUSTOMS_HOLD' ? 'var(--gold)' : 'var(--teal)';
+    let html = `
+      <div class="track-line"><span class="prompt">meridian@kla:~$</span> <span class="cmd"> track ${ref}</span></div>
+      <div class="track-line"><span class="ok">REF: </span><span class="cmd">${ref}</span> <span style="margin-left:1rem;font-size:.65rem;padding:.15rem .5rem;border:1px solid ${statusColor};color:${statusColor};">${shipment.status}</span></div>
+      <div class="shipment-timeline">
+    `;
+    shipment.steps.forEach(step => {
+      html += `
+        <div class="tl-step ${step.active ? 'active' : ''}">
+          <div class="tl-icon">${step.icon}</div>
+          <div class="tl-content">
+            <div class="tl-time">${step.time}</div>
+            <div class="tl-desc">${step.desc}</div>
+          </div>
+        </div>
+      `;
+    });
+    html += `</div><div class="track-line" style="margin-top:.5rem;"><span class="prompt">meridian@kla:~$</span> <span class="track-cursor"></span></div>`;
+    result.innerHTML = html;
+  }
+
+  document.getElementById('track-input').addEventListener('keydown', e => {
+    if (e.key === 'Enter') runTrack();
+  });
+
+  /* ── HERO CANVAS — animated connectivity lines ───────────── */
+  (function() {
+    const canvas = document.getElementById('hero-canvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    let w, h, nodes = [], animId;
+
+    function resize() {
+      w = canvas.width  = canvas.offsetWidth;
+      h = canvas.height = canvas.offsetHeight;
+    }
+    window.addEventListener('resize', resize, {passive:true});
+    resize();
+
+    const nodePositions = [
+      {x:.5,y:.45},  // Kampala centre
+      {x:.72,y:.2},  // Dubai
+      {x:.28,y:.08}, // London
+      {x:.88,y:.18}, // Shanghai
+      {x:.1,y:.22},  // Americas
+      {x:.62,y:.58}, // Mombasa
+      {x:.55,y:.65}, // Dar
+      {x:.42,y:.52}, // Kigali
+    ];
+
+    function initNodes() {
+      nodes = nodePositions.map(p => ({
+        x: p.x * w, y: p.y * h,
+        vx: (Math.random() - .5) * .18,
+        vy: (Math.random() - .5) * .18,
+        r: 2 + Math.random() * 2,
+        alpha: .3 + Math.random() * .5
+      }));
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, w, h);
+      for (let i = 0; i < nodes.length; i++) {
+        for (let j = i + 1; j < nodes.length; j++) {
+          const a = nodes[i], b = nodes[j];
+          const dist = Math.hypot(a.x - b.x, a.y - b.y);
+          if (dist < w * .45) {
+            const alpha = (1 - dist / (w * .45)) * .15;
+            ctx.beginPath();
+            ctx.strokeStyle = `rgba(0,200,180,${alpha})`;
+            ctx.lineWidth = .8;
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.stroke();
+          }
+        }
+      }
+      nodes.forEach(n => {
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(0,200,180,${n.alpha})`;
+        ctx.fill();
+        n.x += n.vx; n.y += n.vy;
+        if (n.x < 0 || n.x > w) n.vx *= -1;
+        if (n.y < 0 || n.y > h) n.vy *= -1;
+      });
+      animId = requestAnimationFrame(draw);
+    }
+
+    initNodes();
+    draw();
+    window.addEventListener('resize', () => { cancelAnimationFrame(animId); initNodes(); draw(); }, {passive:true});
+  })();
+
+  /* ── HERO PARALLAX ───────────────────────────────────────── */
+  window.addEventListener('scroll', () => {
+    const s = window.scrollY;
+    if (s < window.innerHeight) {
+      const hl = document.querySelector('.hero-headline');
+      const lk = document.querySelector('.hero-lockup');
+      if (hl) hl.style.transform = `translateY(${s * .07}px)`;
+      if (lk) lk.style.transform = `translateY(${s * .10}px)`;
+    }
+  }, {passive:true});
+
+  /* ── STAGGER ANIMATIONS ──────────────────────────────────── */
+  // Service cards
+  const svcObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('.service-card').forEach((c, i) => {
+          c.style.opacity = '0'; c.style.transform = 'translateY(18px)';
+          setTimeout(() => {
+            c.style.transition = 'opacity .7s ease, transform .7s cubic-bezier(.16,1,.3,1)';
+            c.style.opacity = '1'; c.style.transform = 'translateY(0)';
+          }, i * 85);
+        });
+        svcObs.unobserve(e.target);
+      }
+    });
+  }, {threshold: .06});
+  document.querySelectorAll('.services-grid').forEach(el => svcObs.observe(el));
+
+  // Trust cards
+  const trustObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('.trust-card').forEach((c, i) => {
+          c.style.opacity = '0'; c.style.transform = 'translateX(-16px)';
+          setTimeout(() => {
+            c.style.transition = 'opacity .7s ease, transform .7s cubic-bezier(.16,1,.3,1)';
+            c.style.opacity = '1'; c.style.transform = 'translateX(0)';
+          }, i * 100);
+        });
+        trustObs.unobserve(e.target);
+      }
+    });
+  }, {threshold: .1});
+  document.querySelectorAll('.trust-grid').forEach(el => trustObs.observe(el));
+
+  // Partner logos
+  const pObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('.partner-logo').forEach((l, i) => {
+          l.style.opacity = '0'; l.style.transform = 'scale(.8) rotate(-8deg)';
+          setTimeout(() => {
+            l.style.transition = 'opacity .5s ease, transform .5s cubic-bezier(.34,1.56,.64,1)';
+            l.style.opacity = '1'; l.style.transform = 'scale(1) rotate(0)';
+          }, 50 + i * 70);
+        });
+        pObs.unobserve(e.target);
+      }
+    });
+  }, {threshold: .2});
+  document.querySelectorAll('.partners-grid').forEach(el => pObs.observe(el));
+
+  // Testimonials
+  const tObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('.testi-card').forEach((c, i) => {
+          c.style.opacity = '0'; c.style.transform = 'scale(.96)';
+          setTimeout(() => {
+            c.style.transition = 'opacity .6s ease, transform .6s cubic-bezier(.34,1.56,.64,1)';
+            c.style.opacity = '1'; c.style.transform = 'scale(1)';
+          }, i * 110);
+        });
+        tObs.unobserve(e.target);
+      }
+    });
+  }, {threshold: .1});
+  document.querySelectorAll('.testi-grid').forEach(el => tObs.observe(el));
+
+  // Route entries
+  const rObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('.route-entry').forEach((r, i) => {
+          r.style.opacity = '0'; r.style.transform = 'translateX(-14px)';
+          setTimeout(() => {
+            r.style.transition = 'opacity .6s ease, transform .6s cubic-bezier(.16,1,.3,1)';
+            r.style.opacity = '1'; r.style.transform = 'translateX(0)';
+          }, i * 90);
+        });
+        rObs.unobserve(e.target);
+      }
+    });
+  }, {threshold: .1});
+  document.querySelectorAll('.route-legend').forEach(el => rObs.observe(el));
+
+</script>
+
+
+<!-- ================================================================
+     HEADER + FOOTER INJECTION
+================================================================ -->
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    fetch('./header.html')
+      .then(function(r) { return r.text(); })
+      .then(function(html) {
+        document.getElementById('header-container'

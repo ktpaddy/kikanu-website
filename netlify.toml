@@ -1,0 +1,81 @@
+# ================================================================
+#  KIKANU GROUP — NETLIFY CONFIGURATION
+#  netlify.toml
+# ================================================================
+
+# ── BUILD SETTINGS ──────────────────────────────────────────────
+[build]
+  command = "node build.js"
+  publish = "."
+
+# ── DOMAIN REDIRECTS ────────────────────────────────────────────
+# Each subsidiary domain serves its own page transparently
+# (no ugly URL change — the domain stays as-is)
+
+[[redirects]]
+  from   = "https://kikanucapital.com/*"
+  to     = "/capital.html"
+  status = 200
+
+[[redirects]]
+  from   = "https://www.kikanucapital.com/*"
+  to     = "/capital.html"
+  status = 200
+
+[[redirects]]
+  from   = "https://kikanuadvocates.com/*"
+  to     = "/advocates.html"
+  status = 200
+
+[[redirects]]
+  from   = "https://www.kikanuadvocates.com/*"
+  to     = "/advocates.html"
+  status = 200
+
+[[redirects]]
+  from   = "https://kikanuagro.com/*"
+  to     = "/agro-farms.html"
+  status = 200
+
+[[redirects]]
+  from   = "https://www.kikanuagro.com/*"
+  to     = "/agro-farms.html"
+  status = 200
+
+[[redirects]]
+  from   = "https://kikanuproperties.com/*"
+  to     = "/real-estate.html"
+  status = 200
+
+[[redirects]]
+  from   = "https://www.kikanuproperties.com/*"
+  to     = "/real-estate.html"
+  status = 200
+
+[[redirects]]
+  from   = "https://kikanufoundation.org/*"
+  to     = "/foundation.html"
+  status = 200
+
+[[redirects]]
+  from   = "https://www.kikanufoundation.org/*"
+  to     = "/foundation.html"
+  status = 200
+
+[[redirects]]
+  from   = "https://kikanumeridian.com/*"
+  to     = "/meridian-logistics.html"
+  status = 200
+
+[[redirects]]
+  from   = "https://www.kikanumeridian.com/*"
+  to     = "/meridian-logistics.html"
+  status = 200
+
+# ── SECURITY HEADERS ────────────────────────────────────────────
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options        = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy        = "strict-origin-when-cross-origin"
