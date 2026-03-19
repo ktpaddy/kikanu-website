@@ -1,0 +1,224 @@
+<!-- shared/header.html — injected via fetch() into #header-container -->
+<!-- Progress bar + cursors (IDs used by main.js) -->
+<div id="progress-bar" role="progressbar" aria-hidden="true"></div>
+<div class="cursor-dot"  id="cursor-dot"  aria-hidden="true"></div>
+<div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+
+<!-- ── capital ─────────────────────────────────────────── -->
+<div data-nav="capital" style="display:none">
+<nav id="navbar" role="navigation" aria-label="Kikanu Capital navigation">
+  <div class="nav-logo">
+    <span class="nav-logo-group">&#8592; Kikanu Group</span>
+    <a href="./index.html"><span class="nav-logo-mark">Kikanu Capital</span></a>
+  </div>
+  <ul class="nav-links" role="list">
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#markets">Markets</a></li>
+    <li><a href="#founder">Leadership</a></li>
+    <li><a href="#connect">Connect</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="./index.html" class="nav-back" aria-label="Back to Kikanu Group">&#8592; Group</a>
+    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+      <span class="theme-toggle-thumb" id="theme-thumb">&#9790;</span>
+    </button>
+    <button class="nav-ham" id="nav-hamburger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<nav class="nav-mobile" id="nav-mobile" aria-label="Mobile navigation">
+  <a href="#overview" onclick="closeMobileNav()">Overview</a>
+  <a href="#services" onclick="closeMobileNav()">Services</a>
+  <a href="#markets" onclick="closeMobileNav()">Markets</a>
+  <a href="#founder" onclick="closeMobileNav()">Leadership</a>
+  <a href="#connect" onclick="closeMobileNav()">Connect</a>
+  <a href="./index.html" style="font-size:1.1rem;color:var(--gold);margin-top:.5rem;">&#8592; Kikanu Group</a>
+</nav>
+</div>
+
+<!-- ── advocates ─────────────────────────────────────────── -->
+<div data-nav="advocates" style="display:none">
+<nav id="navbar" role="navigation" aria-label="Kikanu &amp; Co. Advocates navigation">
+  <div class="nav-logo">
+    <span class="nav-logo-group">&#8592; Kikanu Group</span>
+    <a href="./index.html"><span class="nav-logo-mark">Kikanu &amp; Co. Advocates</span></a>
+  </div>
+  <ul class="nav-links" role="list">
+    <li><a href="#about">About</a></li>
+    <li><a href="#practice">Practice Areas</a></li>
+    <li><a href="#team">Our Counsel</a></li>
+    <li><a href="#insights">Insights</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="./index.html" class="nav-back" aria-label="Back to Kikanu Group">&#8592; Group</a>
+    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+      <span class="theme-thumb" id="theme-thumb">&#9790;</span>
+    </button>
+    <button class="nav-ham" id="hamburger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<nav class="nav-mobile" id="nav-mobile" aria-label="Mobile navigation">
+  <a href="#about" onclick="closeNav()">About</a>
+  <a href="#practice" onclick="closeNav()">Practice Areas</a>
+  <a href="#team" onclick="closeNav()">Our Counsel</a>
+  <a href="#insights" onclick="closeNav()">Insights</a>
+  <a href="#contact" onclick="closeNav()">Contact</a>
+  <a href="./index.html" style="font-size:1.1rem;color:var(--gold);margin-top:.5rem;">&#8592; Kikanu Group</a>
+</nav>
+</div>
+
+<!-- ── agro-farms ─────────────────────────────────────────── -->
+<div data-nav="agro-farms" style="display:none">
+<nav id="navbar" role="navigation" aria-label="Kikanu Agro-Farms navigation">
+  <div class="nav-logo">
+    <span class="nav-logo-group">&#8592; Kikanu Group</span>
+    <a href="./index.html"><span class="nav-logo-mark">Kikanu Agro-Farms</span></a>
+  </div>
+  <ul class="nav-links" role="list">
+    <li><a href="#overview">Our Story</a></li>
+    <li><a href="#estates">Estates</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#sustainability">Impact</a></li>
+    <li><a href="#invest">Invest</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="./index.html" class="nav-back" aria-label="Back to Kikanu Group">&#8592; Group</a>
+    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+      <span class="theme-thumb" id="theme-thumb">&#9790;</span>
+    </button>
+    <button class="nav-ham" id="hamburger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<nav class="nav-mobile" id="nav-mobile" aria-label="Mobile navigation">
+  <a href="#overview" onclick="closeNav()">Our Story</a>
+  <a href="#estates" onclick="closeNav()">Estates</a>
+  <a href="#products" onclick="closeNav()">Products</a>
+  <a href="#sustainability" onclick="closeNav()">Impact</a>
+  <a href="#invest" onclick="closeNav()">Invest</a>
+  <a href="./index.html" style="font-size:1.1rem;color:var(--sage, #7ab87a);margin-top:.5rem;">&#8592; Kikanu Group</a>
+</nav>
+</div>
+
+<!-- ── real-estate ─────────────────────────────────────────── -->
+<div data-nav="real-estate" style="display:none">
+<nav id="navbar" role="navigation" aria-label="Kikanu Real Estate navigation">
+  <div class="nav-logo">
+    <span class="nav-logo-group">&#8592; Kikanu Group</span>
+    <a href="./index.html"><span class="nav-logo-mark">Kikanu Real Estate</span></a>
+  </div>
+  <ul class="nav-links" role="list">
+    <li><a href="#overview">About</a></li>
+    <li><a href="#developments">Developments</a></li>
+    <li><a href="#expertise">Expertise</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#contact">Enquire</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="./index.html" class="nav-back" aria-label="Back to Kikanu Group">&#8592; Group</a>
+    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+      <span class="theme-thumb" id="theme-thumb">&#9790;</span>
+    </button>
+    <button class="nav-ham" id="hamburger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<nav class="nav-mobile" id="nav-mobile" aria-label="Mobile navigation">
+  <a href="#overview" onclick="closeNav()">About</a>
+  <a href="#developments" onclick="closeNav()">Developments</a>
+  <a href="#expertise" onclick="closeNav()">Expertise</a>
+  <a href="#gallery" onclick="closeNav()">Gallery</a>
+  <a href="#contact" onclick="closeNav()">Enquire</a>
+  <a href="./index.html" style="font-size:1.1rem;color:var(--gold);margin-top:.5rem;">&#8592; Kikanu Group</a>
+</nav>
+</div>
+
+<!-- ── foundation ─────────────────────────────────────────── -->
+<div data-nav="foundation" style="display:none">
+<nav id="navbar" role="navigation" aria-label="Kikanu Foundation navigation">
+  <div class="nav-logo">
+    <span class="nav-logo-group">&#8592; Kikanu Group</span>
+    <a href="./index.html"><span class="nav-logo-mark">Kikanu Foundation</span></a>
+  </div>
+  <ul class="nav-links" role="list">
+    <li><a href="#pillars">What We Do</a></li>
+    <li><a href="#impact">Our Impact</a></li>
+    <li><a href="#grants">Grants</a></li>
+    <li><a href="#partnerships">Partners</a></li>
+    <li><a href="#who">Who We Are</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="./index.html" class="nav-back" aria-label="Back to Kikanu Group">&#8592; Group</a>
+    <button class="donate-nav" onclick="document.getElementById('impact').scrollIntoView({behavior:'smooth'})">Donate &#9829;</button>
+    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+      <span class="theme-thumb" id="theme-thumb">&#9790;</span>
+    </button>
+    <button class="nav-ham" id="hamburger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<nav class="nav-mobile" id="nav-mobile" aria-label="Mobile navigation">
+  <a href="#pillars" onclick="closeNav()">What We Do</a>
+  <a href="#work" onclick="closeNav()">Our Work</a>
+  <a href="#impact" onclick="closeNav()">Our Impact</a>
+  <a href="#grants" onclick="closeNav()">Grants</a>
+  <a href="#partnerships" onclick="closeNav()">Partners</a>
+  <a href="#who" onclick="closeNav()">Who We Are</a>
+  <a href="./index.html" style="font-size:1.1rem;color:var(--terra-light, #E8902A);margin-top:.5rem;">&#8592; Kikanu Group</a>
+</nav>
+</div>
+
+<!-- ── meridian-logistics ─────────────────────────────────────────── -->
+<div data-nav="meridian-logistics" style="display:none">
+<nav id="navbar" role="navigation" aria-label="Kikanu Meridian Logistics navigation">
+  <div class="nav-logo">
+    <span class="nav-logo-group">&#8592; Kikanu Group</span>
+    <a href="./index.html"><span class="nav-logo-mark">Meridian Logistics</span></a>
+  </div>
+  <ul class="nav-links" role="list">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#tracking">Track</a></li>
+    <li><a href="#routemap">Routes</a></li>
+    <li><a href="#quote">Get Quote</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="./index.html" class="nav-back" aria-label="Back to Kikanu Group">&#8592; Group</a>
+    <button class="track-btn" onclick="document.getElementById('tracking').scrollIntoView({behavior:'smooth'})"><span class="mono-sm">&#9654; TRACK</span></button>
+    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+      <span class="theme-thumb" id="theme-thumb">&#9790;</span>
+    </button>
+    <button class="nav-ham" id="hamburger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<nav class="nav-mobile" id="nav-mobile" aria-label="Mobile navigation">
+  <a href="#about" onclick="closeNav()">About</a>
+  <a href="#services" onclick="closeNav()">Services</a>
+  <a href="#tracking" onclick="closeNav()">Track Shipment</a>
+  <a href="#routemap" onclick="closeNav()">Routes</a>
+  <a href="#sustainability" onclick="closeNav()">Sustainability</a>
+  <a href="#quote" onclick="closeNav()">Get a Quote</a>
+  <a href="./index.html" style="font-size:1.1rem;color:var(--teal, #00c8b4);margin-top:.5rem;">&#8592; Kikanu Group</a>
+</nav>
+</div>
+
+<!-- Show only the nav block matching the current page's data-page attribute -->
+<script>
+(function() {
+  var page = document.documentElement.getAttribute('data-page') || '';
+  var blocks = document.querySelectorAll('[data-nav]');
+  blocks.forEach(function(b) {
+    b.style.display = (b.getAttribute('data-nav') === page) ? 'block' : 'none';
+  });
+})();
+</script>
